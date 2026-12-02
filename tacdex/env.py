@@ -133,7 +133,9 @@ class BoxEnv:
             if ids is None
             else torch.as_tensor(ids, device=self.device).reshape(-1)
         )
-        pts = torch.as_tensor(points_world, dtype=torch.float32, device=self.device)
+        pts = torch.as_tensor(
+            points_world, dtype=torch.float32, device=self.device
+        ).detach()
         if pts.ndim == 2:
             pts = pts.expand(len(ids), -1, -1)
         if pts.shape != (len(ids), 128, 3):

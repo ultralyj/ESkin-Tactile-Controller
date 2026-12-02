@@ -44,6 +44,8 @@ def tracking(path, config):
 
 def run(n, updates, path, resume=None):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
+    if n < 1 or updates < 1:
+        raise ValueError("并行环境数和新增 PPO 更新数都必须大于零")
     path.mkdir(parents=True, exist_ok=True)
     if (path / "metrics.jsonl").exists() and not resume:
         raise FileExistsError(f"输出目录已包含实验，请指定新的目录或 --resume: {path}")
@@ -67,7 +69,6 @@ def run(n, updates, path, resume=None):
         checkpoints_kept=KEEP,
         video_interval=VIDEO_EVERY,
     )
-    (path / "config.json").write_text(json.dumps(config, indent=2))
     obs = env.get_observations()
     alg = PPO.construct_algorithm(obs, env, copy.deepcopy(cfg), env.device)
     first = 0
@@ -85,6 +86,7 @@ def run(n, updates, path, resume=None):
                 raise ValueError(
                     "该目录已有更晚更新。请指定新的 --out，以保留已有训练历史。"
                 )
+    (path / "config.json").write_text(json.dumps(config, indent=2))
     log = tracking(path, config)
     if log.url:
         (path / "wandb-url.txt").write_text(log.url)

@@ -60,6 +60,19 @@ class CloudTests(unittest.TestCase):
 
 
 class ScheduleTests(unittest.TestCase):
+    def test_resumed_tracking_slots(self):
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            folder = root / "checkpoints"
+            sessions = [root / "wandb" / f"offline-run-{s}" / "files" for s in (1, 2)]
+            for i in range(500, 3001, 500):
+                checkpoint_step(folder, i, {"iteration": i}, sessions[int(i > 1500)])
+            self.assertEqual(list((sessions[0] / "checkpoints").glob("*.pt")), [])
+            self.assertEqual(
+                sorted(torch.load(p)["iteration"] for p in folder.glob("*.pt")),
+                [2000, 2500, 3000],
+            )
+
     def test_retention_and_boundary(self):
         """检查累计步边界、最近三个检查点与 W&B 三个槽位。"""
         with tempfile.TemporaryDirectory() as t:

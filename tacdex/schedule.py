@@ -43,6 +43,13 @@ def checkpoint_step(folder, iteration, state, wandb_dir=None):
         key=lambda p: int(p.stem[5:]),
     )
     for old in files[:-KEEP]:
+        # 一次续训可能新建 W&B 离线会话；同步轮换本实验旧会话中指向同一文件的硬链接。
+        old_iteration = int(old.stem[5:])
+        slot_id = (old_iteration // SAVE_EVERY - 1) % KEEP + 1
+        pattern = f"wandb/*/files/checkpoints/slot_{slot_id}.pt"
+        for copy in folder.parent.glob(pattern):
+            if copy.exists() and copy.samefile(old):
+                copy.unlink()
         old.unlink()
     return path
 

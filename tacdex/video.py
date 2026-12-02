@@ -1,0 +1,94 @@
+"""每 200 次更新，用独立环境录制确定性策略的完整回合。"""
+import argparse
+import io
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+
+def record(payload, dest):
+    """将一次真实闭环回放保存为 MP4，蓝色为当前观测，红色为固定目标。"""
+    import mujoco
+    from PIL import Image, ImageDraw
+    from .env import BoxEnv
+    from .policy import CloudModel
+
+    env=BoxEnv(1,seed=42,auto_reset=False)
+    # 固定同一目标，便于按训练进度比较录像；策略只读取点云和本体状态。
+    size=env.size.new_tensor([[.45,.35,.60]])
+    pos=size.new_tensor([[0.,-1.05,.3001]])
+    goal=size.new_tensor([[.25,-1.25,.54]])
+    rot=torch.eye(3,device=env.device).unsqueeze(0)
+    env.reset(env.ids,(size,pos,size[:,0]*0,goal,rot))
+    obs=env.get_observations()
+    args=payload["actor_config"].copy()
+    args.pop("class_name")
+    actor=CloudModel(obs,payload["groups"],"actor",14,**args).to(env.device)
+    actor.load_state_dict(payload["weights"])
+    actor.eval()
+    m=env.p.host
+    d=mujoco.MjData(m)
+    cam=mujoco.MjvCamera()
+    cam.lookat[:]=[0,-.70,.82]
+    cam.distance,cam.azimuth,cam.elevation=3.45,30.,-20.
+    dst=Path(dest)
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    tmp=dst.with_suffix(".tmp.mp4")
+    sphere=mujoco.mjtGeom.mjGEOM_SPHERE
+    identity=np.eye(3).reshape(-1)
+    radius=np.full(3,.004)
+    blue=np.array([.1,.7,1,.95],np.float32)
+    red=np.array([1,.2,.1,.9],np.float32)
+    target=env.target_world[0].cpu().numpy().astype(float)
+    with mujoco.Renderer(m,height=480,width=640) as renderer, torch.inference_mode(), subprocess.Popen(
+            ["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","640x480",
+             "-r","25","-i","-","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",str(tmp)],
+            stdin=subprocess.PIPE) as pipe:
+        for tick in range(env.max_episode_length):
+            if tick%2==0:
+                d.qpos[:]=env.p.q[0].cpu().numpy()
+                mujoco.mj_kinematics(m,d)
+                renderer.update_scene(d,camera=cam)
+                scene=renderer.scene
+                r=d.xmat[env.p.base].reshape(3,3)
+                yaw=np.arctan2(r[1,0],r[0,0])
+                c,s=np.cos(yaw),np.sin(yaw)
+                frame=np.array([[c,-s,0],[s,c,0],[0,0,1]])
+                current=obs["cloud"][0,0,:,:3].cpu().numpy()@frame.T+d.xpos[env.p.base]
+                for pts,color in ((current,blue),(target,red)):
+                    for v in pts:
+                        g=scene.geoms[scene.ngeom]
+                        mujoco.mjv_initGeom(g,sphere,radius,v,identity,color)
+                        scene.ngeom+=1
+                for axis,color in zip(np.eye(3),np.eye(3)):
+                    g=scene.geoms[scene.ngeom]
+                    mujoco.mjv_initGeom(g,mujoco.mjtGeom.mjGEOM_CAPSULE,np.zeros(3),np.zeros(3),
+                                        identity,np.r_[color,1].astype(np.float32))
+                    origin=goal[0].cpu().numpy().astype(float)
+                    mujoco.mjv_connector(g,mujoco.mjtGeom.mjGEOM_CAPSULE,.002,origin,origin+.08*axis)
+                    scene.ngeom+=1
+                im=Image.fromarray(renderer.render())
+                ImageDraw.Draw(im).text((10,10),f"iter {payload['iteration']}   {tick/50:.2f}s   blue: current    red: goal",
+                                        fill="white",stroke_width=1,stroke_fill="black")
+                pipe.stdin.write(np.asarray(im).tobytes())
+            obs,_,done,_=env.step(actor(obs))
+            if done.item():
+                break
+        pipe.stdin.close()
+        if pipe.wait()!=0:
+            raise RuntimeError("ffmpeg 录像未完成")
+    tmp.replace(dst)
+
+
+if __name__=="__main__":
+    os.environ.setdefault("MUJOCO_GL","egl")
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output",type=Path)
+    out=parser.parse_args().output
+    checkpoint=torch.load(io.BytesIO(sys.stdin.buffer.read()),
+                          map_location="cpu",weights_only=False)
+    record(checkpoint,out)

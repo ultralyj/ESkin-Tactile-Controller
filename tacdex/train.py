@@ -16,6 +16,7 @@ from rsl_rl.algorithms import PPO
 
 from .env import BoxEnv
 from .policy import ppo_config
+from .schedule import KEEP, SAVE_EVERY, VIDEO_EVERY, checkpoint_step, record_step
 
 
 def tracking(path, config):
@@ -36,13 +37,6 @@ def tracking(path, config):
         return wandb.init(**options, mode="offline")
 
 
-def checkpoint(path, alg, it, config):
-    """原子写入策略、价值网络、优化器、训练步和复现实验的配置。"""
-    tmp = path.with_suffix(".tmp")
-    torch.save(dict(algorithm=alg.save(), iteration=it, config=config), tmp)
-    tmp.replace(path)
-
-
 def run(n, updates, path, resume=None):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     path.mkdir(parents=True,exist_ok=True)
@@ -57,14 +51,15 @@ def run(n, updates, path, resume=None):
     cfg = ppo_config(n)
     commit = subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip()
     config = dict(num_envs=n, seed=seed, env=env.cfg, ppo=cfg, git=commit,
-                  gpu=torch.cuda.get_device_name(), control_hz=50)
+                  gpu=torch.cuda.get_device_name(), control_hz=50,
+                  checkpoint_interval=SAVE_EVERY, checkpoints_kept=KEEP, video_interval=VIDEO_EVERY)
     (path/"config.json").write_text(json.dumps(config,indent=2))
     obs = env.get_observations()
     alg = PPO.construct_algorithm(obs,env,copy.deepcopy(cfg),env.device)
     first = 0
     if resume:
         state = torch.load(resume,map_location=env.device,weights_only=False)
-        alg.load(state["algorithm"])
+        alg.load(state["algorithm"], load_cfg=None, strict=True)
         first = state["iteration"]
     log = tracking(path,config)
     if log.url:
@@ -106,12 +101,20 @@ def run(n, updates, path, resume=None):
                 raise RuntimeError(f"训练产生非有限指标: {metrics}")
             with (path/"metrics.jsonl").open("a") as stream:
                 print(json.dumps(metrics),file=stream)
-            log.log(metrics, step=it)
+            upload = dict(metrics)
+            if it % SAVE_EVERY == 0:
+                saved = checkpoint_step(path/"checkpoints", it, dict(algorithm=alg.save(), iteration=it,
+                                        config=config), log.dir)
+                slot = (it // SAVE_EVERY - 1) % KEEP + 1
+                log.save(f"checkpoints/slot_{slot}.pt", base_path=log.dir, policy="now")
+                upload["latest_checkpoint"] = str(saved)
+            if it % VIDEO_EVERY == 0:
+                movie = record_step(path/"videos",it,alg.get_policy(),cfg)
+                upload["policy_video"] = wandb.Video(str(movie),format="mp4")
+            log.log(upload, step=it)
             print(json.dumps(metrics),flush=True)
             duration.append(end-start)
             last=it
-            if it == first+1 or it % 10 == 0 or it == first+updates:
-                checkpoint(path/"last.pt",alg,it,config)
         # 丢弃首个更新的优化器预热时间，两档使用相同计时边界。
         elapsed = duration[1:] or duration
         summary = dict(num_envs=n, updates=updates, iteration=last,
@@ -119,10 +122,6 @@ def run(n, updates, path, resume=None):
                        overflow=False)
         (path/"result.json").write_text(json.dumps(summary,indent=2))
         log.summary.update(summary)
-        if not path.name.startswith("bench"):
-            artifact = wandb.Artifact(f"tacdex-{path.name}",type="model")
-            artifact.add_file(str(path/"last.pt"))
-            log.log_artifact(artifact)
     finally:
         log.finish()
 

@@ -1,0 +1,51 @@
+"""构建 RML63 地面抱箱场景及其执行器配置。"""
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+import mujoco
+import numpy as np
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ARMS = [f"{side}_joint{i}" for side in ("l", "r") for i in range(1, 7)]
+NOMINAL = np.array([0.45, 0.35, 0.60])
+RADIUS, TRACK = 0.0845, 0.34375
+
+
+def build_model(native_pid=False):
+    """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
+    robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
+    scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
+    robot.find("compiler").set("meshdir", str(ASSETS / "meshes"))
+    for mesh in robot.findall(".//mesh[@file]"):
+        mesh.set("file", Path(mesh.get("file")).name)
+    for geom in scene.find("worldbody"):
+        robot.find("worldbody").insert(0, geom)
+    robot.find("asset").extend(scene.find("asset"))
+    for tag in ("statistic", "visual"):
+        robot.append(scene.find(tag))
+    # 触点是无质量的可视标记，训练不读取；裁去可节省每步 1072 个坐标变换。
+    for body in robot.iter("body"):
+        for site in body.findall("site"):
+            body.remove(site)
+    box = ET.SubElement(robot.find("worldbody"), "body", name="box", pos="0 -0.8 0.3")
+    ET.SubElement(box, "freejoint", name="box_joint")
+    inert = (np.sum(NOMINAL**2) - NOMINAL**2) / 12
+    ET.SubElement(box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert)))
+    ET.SubElement(box, "geom", name="carton", type="box", size=".225 .175 .30",
+                  friction=".8 .005 .0001", rgba=".72 .41 .17 1")
+    rates = []
+    for actuator in robot.findall("actuator/pid"):
+        rates.append(float(actuator.attrib["slewmax"]))
+        if not native_pid:
+            actuator.tag = "position"
+            for key in ("input", "slewmax"):
+                del actuator.attrib[key]
+    model = mujoco.MjModel.from_xml_string(ET.tostring(robot, encoding="unicode"))
+    return model, np.array(rates)
+
+
+def wheels(v, w):
+    """将前向速度（m/s）与逆时针角速度（rad/s）转为左右轮目标角速度。"""
+    left, right = -(v - w * TRACK / 2) / RADIUS, (v + w * TRACK / 2) / RADIUS
+    scale = np.maximum(1., np.maximum(np.abs(left), np.abs(right)) / 10)
+    return left / scale, right / scale

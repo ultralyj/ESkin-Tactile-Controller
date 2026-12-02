@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="RML63 - rigid armor tactile RL">
+  <include file="robot_tactile.xml" />
+  <compiler meshdir="lod/fast/meshes_rl" />
+  <statistic center="0 -0.07 1.24" extent="1.16" />
+  <visual>
+    <global azimuth="81" elevation="-10" offwidth="1440" offheight="960" />
+    <headlight ambient="0.45 0.45 0.45" />
+  </visual>
+  <asset>
+    <texture name="studio" type="skybox" builtin="gradient" width="128" height="768" rgb1="0.11 0.17 0.21" rgb2="0.31 0.38 0.41" />
+    <texture name="tiles" type="2d" builtin="checker" width="128" height="128" rgb1="0.24 0.29 0.32" rgb2="0.33 0.38 0.41" />
+    <material name="floor" texture="tiles" texrepeat="2 2" texuniform="true" />
+  </asset>
+  <worldbody>
+    <light pos="0 -2 4" dir="0 0.4 -1" directional="true" />
+    <geom name="floor" type="plane" size="5 5 0.1" material="floor" />
+  </worldbody>
+</mujoco>

@@ -1,0 +1,137 @@
+"""执行完整 GPU rollout 和 PPO 更新，保存可恢复检查点与 W&B 数据。"""
+import argparse
+import copy
+import json
+import math
+import os
+from pathlib import Path
+import random
+import subprocess
+import time
+
+import numpy as np
+import torch
+import wandb
+from rsl_rl.algorithms import PPO
+
+from .env import BoxEnv
+from .policy import ppo_config
+
+
+def tracking(path, config):
+    """用当前账号记录 tacdex 项目；无登录状态时写入可同步的离线运行。"""
+    mode = os.environ.get("WANDB_MODE")
+    if not mode:
+        try:
+            key = wandb.api.api_key
+        except Exception:
+            key = None
+        mode = "online" if key else "offline"
+    options = dict(project="tacdex", name=path.name, dir=str(path.resolve()), config=config)
+    try:
+        return wandb.init(**options, mode=mode, settings=wandb.Settings(init_timeout=25))
+    except wandb.Error:
+        if mode != "online":
+            raise
+        return wandb.init(**options, mode="offline")
+
+
+def checkpoint(path, alg, it, config):
+    """原子写入策略、价值网络、优化器、训练步和复现实验的配置。"""
+    tmp = path.with_suffix(".tmp")
+    torch.save(dict(algorithm=alg.save(), iteration=it, config=config), tmp)
+    tmp.replace(path)
+
+
+def run(n, updates, path, resume=None):
+    """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
+    path.mkdir(parents=True,exist_ok=True)
+    if (path/"metrics.jsonl").exists() and not resume:
+        raise FileExistsError(f"输出目录已包含实验，请指定新的目录或 --resume: {path}")
+    seed = 42
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.set_float32_matmul_precision("highest")
+    env = BoxEnv(n,seed)
+    cfg = ppo_config(n)
+    commit = subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip()
+    config = dict(num_envs=n, seed=seed, env=env.cfg, ppo=cfg, git=commit,
+                  gpu=torch.cuda.get_device_name(), control_hz=50)
+    (path/"config.json").write_text(json.dumps(config,indent=2))
+    obs = env.get_observations()
+    alg = PPO.construct_algorithm(obs,env,copy.deepcopy(cfg),env.device)
+    first = 0
+    if resume:
+        state = torch.load(resume,map_location=env.device,weights_only=False)
+        alg.load(state["algorithm"])
+        first = state["iteration"]
+    log = tracking(path,config)
+    if log.url:
+        (path/"wandb-url.txt").write_text(log.url)
+    alg.train_mode()
+    duration = []
+    last = first
+    try:
+        for it in range(first+1,first+updates+1):
+            torch.cuda.synchronize()
+            start = time.perf_counter()
+            sample, episodes = {}, {}
+            with torch.inference_mode():
+                for _ in range(cfg["num_steps_per_env"]):
+                    action = alg.act(obs)
+                    obs, reward, done, extra = env.step(action)
+                    alg.process_env_step(obs,reward,done,extra)
+                    for key,t in {**extra["metrics"],"reward":reward}.items():
+                        sample.setdefault(key,[]).append(t.mean())
+                    for key,t in extra.get("episodes",{}).items():
+                        episodes.setdefault(key,[]).append(t)
+                alg.compute_returns(obs)
+            torch.cuda.synchronize()
+            mid = time.perf_counter()
+            losses = alg.update()
+            torch.cuda.synchronize()
+            end = time.perf_counter()
+            if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
+                raise RuntimeError("物理状态非有限或约束缓冲区溢出")
+            metrics = {k:torch.stack(v).mean().item() for k,v in sample.items()}
+            metrics.update({f"episode/{k}":torch.cat(v).float().mean().item() for k,v in episodes.items()})
+            metrics.update({f"ppo/{k}":float(v) for k,v in losses.items()})
+            total, free = torch.cuda.mem_get_info()[1], torch.cuda.mem_get_info()[0]
+            metrics.update(iteration=it, env_steps=it*n*cfg["num_steps_per_env"],
+                           steps_per_s=n*cfg["num_steps_per_env"]/(end-start),
+                           rollout_s=mid-start, update_s=end-mid, gpu_used_gib=(total-free)/2**30,
+                           torch_peak_gib=torch.cuda.max_memory_allocated()/2**30)
+            if not all(math.isfinite(v) for v in metrics.values()):
+                raise RuntimeError(f"训练产生非有限指标: {metrics}")
+            with (path/"metrics.jsonl").open("a") as stream:
+                print(json.dumps(metrics),file=stream)
+            log.log(metrics, step=it)
+            print(json.dumps(metrics),flush=True)
+            duration.append(end-start)
+            last=it
+            if it == first+1 or it % 10 == 0 or it == first+updates:
+                checkpoint(path/"last.pt",alg,it,config)
+        # 丢弃首个更新的优化器预热时间，两档使用相同计时边界。
+        elapsed = duration[1:] or duration
+        summary = dict(num_envs=n, updates=updates, iteration=last,
+                       steps_per_s=n*cfg["num_steps_per_env"]*len(elapsed)/sum(elapsed),
+                       overflow=False)
+        (path/"result.json").write_text(json.dumps(summary,indent=2))
+        log.summary.update(summary)
+        if not path.name.startswith("bench"):
+            artifact = wandb.Artifact(f"tacdex-{path.name}",type="model")
+            artifact.add_file(str(path/"last.pt"))
+            log.log_artifact(artifact)
+    finally:
+        log.finish()
+
+
+if __name__ == "__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--envs",type=int,required=True)
+    parser.add_argument("--updates",type=int,required=True)
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--resume",type=Path)
+    args=parser.parse_args()
+    run(args.envs,args.updates,args.out,args.resume)

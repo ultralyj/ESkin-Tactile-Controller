@@ -1,0 +1,42 @@
+# TacDex · RML63 单箱 PPO
+
+目标是让移动双臂机器人按照目标点云搬动地面的箱子。训练使用一个固定任务分布、种子 42、50 Hz 策略和 2 ms 物理步长。GPU 后端使用 MuJoCo Warp 3.11，参考轨迹由原生 MuJoCo 4.0.1 生成。铠甲接触外扩为 0 mm，启用多点 CCD。各碰撞形状对的接触点数取决于 Warp 支持的窄相位算法。
+
+## 工程和运行
+
+在阿里云进入 `/opt/luoyiji/code/projects/tacdex`。工程使用 Python 3.12、CUDA 13、EGL 和系统 ffmpeg。已有的独立环境为 `.venv`。重建环境时用 `uv venv --python 3.12.16` 和 `uv pip sync requirements.lock`，并确保 PyTorch 与 CUDA 13 的驱动兼容。
+
+```bash
+CUDA_VISIBLE_DEVICES=2 .venv/bin/python -m tacdex.train --envs 2048 --updates 500 --out runs/example
+CUDA_VISIBLE_DEVICES=2 .venv/bin/python -m tacdex.train --envs 2048 --updates 500 --out runs/example --resume runs/example/checkpoints/iter_0000500.pt
+CUDA_VISIBLE_DEVICES=2 MUJOCO_GL=egl .venv/bin/python -m tacdex.evaluate runs/example/checkpoints/iter_0001000.pt --out runs/eval-example
+```
+
+`--updates` 是本次新增的 PPO 更新数。恢复会读取策略、价值网络、优化器和累计更新数，并重新抽取仿真回合。若输出目录已有比检查点更晚的指标，使用新的输出目录以保留原分支的实验记录。
+
+- 每 500 次更新原子写入 `checkpoints/iter_XXXXXXX.pt`，按迭代号保留最近三份。W&B 的三个槽位记录相同的模型。运行在非 500 的倍数结束时，最新可恢复状态为上一个保存点。
+- 每 200 次更新录制固定场景的完整回合。录像在独立进程执行，使用刚更新的确定性 actor，保存到 `videos/iter_XXXXXXX.mp4`，同时记入 W&B。分辨率 640 × 480，25 fps。蓝色为当前点云，红色为目标点云。
+- 每个运行保存 `config.json`、`metrics.jsonl` 和结束时的 `result.json`。吞吐包含物理、点云、策略采样及 PPO 更新。录像及写盘时间单列在训练计算之外。
+- W&B 项目为 `tacdex`。已登录账号时使用在线模式。离线运行保存在实验目录下的 `wandb/offline-run-*`，登录后可以用 `.venv/bin/python -m wandb sync <离线运行目录>` 同步。
+
+## 控制和观测
+
+每回合在标称长宽高 0.45、0.35、0.60 m 的 ±10% 内独立抽取三边。标称质量为 1 kg，按相同等效密度更新碰撞尺寸、包围盒、质量、转动惯量和求解器参考逆权重。箱子从距底盘 0.98–1.60 m 的地面随机方位起步。目标同时覆盖水平移动、抬升和旋转，其中 20% 是地面目标。
+
+`BoxEnv.get_observations()` 返回 `cloud[B,2,128,6]` 和 `proprio[B,47]`。两份表面云按面面积独立采样，当前云每控制步刷新。每点为底盘偏航系坐标和三维对数最近邻位移，尺度为 0.02 m。本体状态包含臂关节位置和速度、底盘速度与倾姿、上一拍动作。三维力、接近信号和奖励评分点均保留在策略输入之外。
+
+`BoxEnv.set_target(points_world, ids=None)` 接收世界系米单位的箱面点。可传 `[128,3]` 或 `[B,128,3]`，切换目标时重新建立奖励进展和保持计时基线。首版外部目标支持无噪声、同一尺寸、表面覆盖充足的长方体点云。原始目标点直接进入策略；仿真评分用几何拟合恢复的长方体坐标系。多目标执行可创建 `auto_reset=False` 的环境。
+
+动作顺序为左臂六轴、右臂六轴、底盘前向速度、底盘偏航角速度。接口输入归一化至 ±1，按关节范围转换为绝对关节角，底盘上限为 0.35 m/s 和 0.8 rad/s。零臂动作对应双臂张开的待机姿态。每个物理子步执行原模型的目标角限速。
+
+## 成功与验证
+
+奖励云由每回合 32 个随机表面点的四个长方体对称姿态生成。双向最近邻的平均对数误差用于奖励进展，原始双向均距小于 2 cm 即为到达，连续 25 个控制步为保持成功。固定留出评估包含 24 个场景，每类 8 个，报告抬起、跨距离搬运和空中转向的成功、掉箱、侧翻与最大离地高度。评估同时写出逐场景 JSON、可重放轨迹和三任务同屏视频。
+
+```bash
+PYTHONPATH=. .venv/bin/python tests/contracts.py
+CUDA_VISIBLE_DEVICES=2 PYTHONPATH=. .venv/bin/python tests/environment.py
+CUDA_VISIBLE_DEVICES=2 PYTHONPATH=. .venv/bin/python tests/parity.py
+```
+
+`tests/reference.py` 用原生 MuJoCo 4.0.1 生成已入库的独立参考轨迹。对照覆盖自由挥臂、底盘圆弧和脚本双臂夹持抬升。脚本位姿仅用于验证物理，并未作为 PPO 演示输入。

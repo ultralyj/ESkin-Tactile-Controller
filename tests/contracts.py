@@ -4,7 +4,6 @@ from pathlib import Path
 import tempfile
 import unittest
 
-import numpy as np
 import torch
 from tacdex.cloud import (
     box_rotation,

@@ -62,9 +62,10 @@ def verify():
             box_peak_z_m=float(state[:, i, -5].max()),
             reference_box_peak_z_m=float(baseline[:, -5].max()),
         )
-    yaw = lambda v: np.arctan2(
-        2 * (v[3] * v[6] + v[4] * v[5]), 1 - 2 * (v[5] ** 2 + v[6] ** 2)
-    )
+    def yaw(v):
+        return np.arctan2(
+            2 * (v[3] * v[6] + v[4] * v[5]), 1 - 2 * (v[5] ** 2 + v[6] ** 2)
+        )
     report["drive"]["final_yaw_diff_rad"] = float(
         abs(yaw(state[-1, 0]) - yaw(ref["drive_q"][-1]))
     )

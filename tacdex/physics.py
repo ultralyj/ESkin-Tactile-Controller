@@ -1,4 +1,5 @@
 """RML63 单卡批量动力学；张量与 Warp 共用 CUDA stream。"""
+
 import mujoco
 import mujoco_warp as mjw
 import torch
@@ -41,13 +42,25 @@ class Physics:
         self.arm_q = [int(m.joint(k).qposadr[0]) for k in ARMS]
         self.arm_v = [int(m.joint(k).dofadr[0]) for k in ARMS]
         assert [m.actuator(k).id for k in ARMS] == list(range(2, 14))
-        self.limits = torch.as_tensor(m.actuator_ctrlrange[2:].copy(), device=device).float()
-        fields = ("body_mass", "body_inertia", "geom_size", "geom_aabb", "geom_rbound",
-                  "body_subtreemass", "body_invweight0", "dof_invweight0")
+        self.limits = torch.as_tensor(
+            m.actuator_ctrlrange[2:].copy(), device=device
+        ).float()
+        fields = (
+            "body_mass",
+            "body_inertia",
+            "geom_size",
+            "geom_aabb",
+            "geom_rbound",
+            "body_subtreemass",
+            "body_invweight0",
+            "dof_invweight0",
+        )
         self.m = mjw.put_model(m, batch_sizes=dict.fromkeys(fields, n))
         self.d = mjw.make_data(m, nworld=n, nconmax=72, nccdmax=72, njmax=256)
         self.fields = {k: wp.to_torch(getattr(self.m, k)) for k in fields}
-        self.q, self.v, self.ctrl = (wp.to_torch(getattr(self.d, k)) for k in ("qpos", "qvel", "ctrl"))
+        self.q, self.v, self.ctrl = (
+            wp.to_torch(getattr(self.d, k)) for k in ("qpos", "qvel", "ctrl")
+        )
         self.pos, self.rot = wp.to_torch(self.d.xpos), wp.to_torch(self.d.xmat)
         self.q0 = torch.as_tensor(m.qpos0.copy(), device=device).float()
         self.targets = torch.zeros(n, 12, device=device)
@@ -56,11 +69,13 @@ class Physics:
         rate = wp.array(rates, dtype=float)
         self.rate = rate
         self.wtargets = wp.from_torch(self.targets)
+
         # 捕获同一个子步，十次重放期间每步都更新限速位置指令。
         def substep():
             wp.launch(_servo, (n, 12), [self.wtargets, self.d.ctrl, rate])
             mjw.step(self.m, self.d)
             wp.launch(_track_overflow, n, [self.d.overflow, self.history])
+
         substep()
         wp.synchronize()
         with wp.ScopedCapture() as capture:
@@ -81,7 +96,9 @@ class Physics:
     def resize(self, ids, size):
         """按箱体三边全长（m）更新各世界的碰撞边界、质量和惯量。"""
         mass = size.prod(1) / float(NOMINAL.prod())
-        inertia = mass[:, None] * (size.square().sum(1, keepdim=True) - size.square()) / 12
+        inertia = (
+            mass[:, None] * (size.square().sum(1, keepdim=True) - size.square()) / 12
+        )
         inv_rot = inertia.reciprocal().mean(1)
         f, b, g = self.fields, self.box, self.geom
         f["geom_size"][ids, g] = size / 2
@@ -103,7 +120,10 @@ class Physics:
     def command(self, arm, forward, yaw):
         """设置双臂绝对角（rad）和底盘前向/偏航速度（m/s、rad/s）。"""
         self.targets.copy_(arm)
-        left, right = -(forward - yaw * TRACK / 2) / RADIUS, (forward + yaw * TRACK / 2) / RADIUS
+        left, right = (
+            -(forward - yaw * TRACK / 2) / RADIUS,
+            (forward + yaw * TRACK / 2) / RADIUS,
+        )
         divisor = (torch.maximum(left.abs(), right.abs()) / 10).clamp_min(1)
         self.ctrl[:, 0] = right / divisor
         self.ctrl[:, 1] = left / divisor

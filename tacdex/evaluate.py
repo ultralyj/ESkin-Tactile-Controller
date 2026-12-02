@@ -1,4 +1,5 @@
 """固定留出场景评估与三类动作的同屏物理回放。"""
+
 import argparse
 import copy
 import json
@@ -23,25 +24,32 @@ LABELS = ("Lift", "Carry", "Rotate")
 def fixed_cases(env):
     """构造 24 个固定场景，各 8 个抬箱、搬运或空中旋转目标。"""
     dev = env.device
-    i=torch.arange(24,device=dev)
-    j=i.remainder(8)
-    group=i//8
-    size=i.new_tensor(NOMINAL,dtype=torch.float32)*torch.stack(
-        [(.9+.2*((j*k+group)%8)/7) for k in (1,3,5)],1)
-    phi=j*(math.pi/4)-math.pi/2
-    r=torch.where(group==0,.99,1.28+.035*j)
-    pos=torch.stack((r*phi.cos(),r*phi.sin(),size[:,2]/2+.0001),1)
-    yaw=.37*j
-    goal=pos.clone()
-    angle=phi+.7
-    travel=torch.where(group==1,.85+.03*j,torch.where(group==2,.24,.08))
-    goal[:,0]+=angle.cos()*travel
-    goal[:,1]+=angle.sin()*travel
-    roll=torch.where(group==2,(.65+.08*j)*torch.where(j%2==0,1.,-1.),0.)
-    pitch=torch.where(group==2,.3+.08*j,0.)
-    rot=box_rotation(roll,pitch,yaw+torch.where(group==2,1.1,.06))
-    goal[:,2]=(rot[:,2].abs()*size/2).sum(1)+torch.where(group==0,.15+.01*j,.18)
-    return size,pos,yaw,goal,rot
+    i = torch.arange(24, device=dev)
+    j = i.remainder(8)
+    group = i // 8
+    size = i.new_tensor(NOMINAL, dtype=torch.float32) * torch.stack(
+        [(0.9 + 0.2 * ((j * k + group) % 8) / 7) for k in (1, 3, 5)], 1
+    )
+    phi = j * (math.pi / 4) - math.pi / 2
+    r = torch.where(group == 0, 0.99, 1.28 + 0.035 * j)
+    pos = torch.stack((r * phi.cos(), r * phi.sin(), size[:, 2] / 2 + 0.0001), 1)
+    yaw = 0.37 * j
+    goal = pos.clone()
+    angle = phi + 0.7
+    travel = torch.where(
+        group == 1, 0.85 + 0.03 * j, torch.where(group == 2, 0.24, 0.08)
+    )
+    goal[:, 0] += angle.cos() * travel
+    goal[:, 1] += angle.sin() * travel
+    roll = torch.where(
+        group == 2, (0.65 + 0.08 * j) * torch.where(j % 2 == 0, 1.0, -1.0), 0.0
+    )
+    pitch = torch.where(group == 2, 0.3 + 0.08 * j, 0.0)
+    rot = box_rotation(roll, pitch, yaw + torch.where(group == 2, 1.1, 0.06))
+    goal[:, 2] = (rot[:, 2].abs() * size / 2).sum(1) + torch.where(
+        group == 0, 0.15 + 0.01 * j, 0.18
+    )
+    return size, pos, yaw, goal, rot
 
 
 def render(trace, output):
@@ -49,115 +57,196 @@ def render(trace, output):
     import mujoco
     from PIL import Image, ImageDraw
 
-    m,_=build_model()
-    g=m.geom("carton").id
-    rows=[0,8,16]
-    width,height=432,336
-    renderer=mujoco.Renderer(m,height=height,width=width)
-    data=mujoco.MjData(m)
-    with subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo",
-                           "-pix_fmt","rgb24","-s",f"{3*width}x{height}","-r","12.5","-i","-",
-                           "-an","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",
-                           str(output)],stdin=subprocess.PIPE) as pipe:
-        for t,states in enumerate(trace["qpos"]):
-            images=[]
-            for name,k in zip(LABELS,rows):
-                m.geom_size[g]=trace["size"][k]/2
-                m.geom_rbound[g]=np.linalg.norm(m.geom_size[g])
-                data.qpos[:]=states[k]
-                mujoco.mj_forward(m,data)
-                cam=mujoco.MjvCamera()
-                cam.lookat[:]=[(states[k,0]+trace["goal"][k,0])/2,
-                               (states[k,1]+trace["goal"][k,1])/2,.75]
-                cam.azimuth=38
-                cam.elevation=-22
-                cam.distance=3.9
-                renderer.update_scene(data,camera=cam)
-                scene=renderer.scene
-                ghost=scene.geoms[scene.ngeom]
-                mujoco.mjv_initGeom(ghost,mujoco.mjtGeom.mjGEOM_BOX,m.geom_size[g],
-                                    trace["goal"][k].astype(float),
-                                    trace["rotation"][k].astype(float).flatten(),
-                                    np.array([.25,.95,.42,.23],dtype=np.float32))
-                scene.ngeom+=1
-                image=Image.fromarray(renderer.render())
-                ImageDraw.Draw(image).text((8,8),f"{name}    {t*.08:.1f} s    goal in green",
-                                           fill=(255,255,255),stroke_width=1,stroke_fill=(20,20,20))
+    m, _ = build_model()
+    g = m.geom("carton").id
+    rows = [0, 8, 16]
+    width, height = 432, 336
+    renderer = mujoco.Renderer(m, height=height, width=width)
+    data = mujoco.MjData(m)
+    with subprocess.Popen(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-s",
+            f"{3 * width}x{height}",
+            "-r",
+            "12.5",
+            "-i",
+            "-",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(output),
+        ],
+        stdin=subprocess.PIPE,
+    ) as pipe:
+        for t, states in enumerate(trace["qpos"]):
+            images = []
+            for name, k in zip(LABELS, rows):
+                m.geom_size[g] = trace["size"][k] / 2
+                m.geom_rbound[g] = np.linalg.norm(m.geom_size[g])
+                data.qpos[:] = states[k]
+                mujoco.mj_forward(m, data)
+                cam = mujoco.MjvCamera()
+                cam.lookat[:] = [
+                    (states[k, 0] + trace["goal"][k, 0]) / 2,
+                    (states[k, 1] + trace["goal"][k, 1]) / 2,
+                    0.75,
+                ]
+                cam.azimuth = 38
+                cam.elevation = -22
+                cam.distance = 3.9
+                renderer.update_scene(data, camera=cam)
+                scene = renderer.scene
+                ghost = scene.geoms[scene.ngeom]
+                mujoco.mjv_initGeom(
+                    ghost,
+                    mujoco.mjtGeom.mjGEOM_BOX,
+                    m.geom_size[g],
+                    trace["goal"][k].astype(float),
+                    trace["rotation"][k].astype(float).flatten(),
+                    np.array([0.25, 0.95, 0.42, 0.23], dtype=np.float32),
+                )
+                scene.ngeom += 1
+                image = Image.fromarray(renderer.render())
+                ImageDraw.Draw(image).text(
+                    (8, 8),
+                    f"{name}    {t * 0.08:.1f} s    goal in green",
+                    fill=(255, 255, 255),
+                    stroke_width=1,
+                    stroke_fill=(20, 20, 20),
+                )
                 images.append(np.asarray(image))
-            pipe.stdin.write(np.concatenate(images,axis=1).tobytes())
+            pipe.stdin.write(np.concatenate(images, axis=1).tobytes())
         pipe.stdin.close()
-        if pipe.wait()!=0:
+        if pipe.wait() != 0:
             raise RuntimeError("ffmpeg 生成回放失败")
     renderer.close()
 
 
 def evaluate(checkpoint, out, video=True):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
-    out.mkdir(exist_ok=True,parents=True)
-    state=torch.load(checkpoint,map_location="cpu",weights_only=False)
-    env=BoxEnv(24,seed=42,auto_reset=False)
-    cases=fixed_cases(env)
-    env.reset(env.ids,cases)
-    obs=env.get_observations()
-    cfg=copy.deepcopy(state["config"]["ppo"])
-    alg=PPO.construct_algorithm(obs,env,cfg,env.device)
-    alg.load(state["algorithm"],load_cfg=dict(actor=True,critic=True,optimizer=False,iteration=False),strict=True)
+    out.mkdir(exist_ok=True, parents=True)
+    state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    env = BoxEnv(24, seed=42, auto_reset=False)
+    cases = fixed_cases(env)
+    env.reset(env.ids, cases)
+    obs = env.get_observations()
+    cfg = copy.deepcopy(state["config"]["ppo"])
+    alg = PPO.construct_algorithm(obs, env, cfg, env.device)
+    alg.load(
+        state["algorithm"],
+        load_cfg=dict(actor=True, critic=True, optimizer=False, iteration=False),
+        strict=True,
+    )
     alg.eval_mode()
-    actor=alg.get_policy()
-    done=torch.zeros(24,device=env.device,dtype=torch.bool)
-    ended=torch.full((24,),env.max_episode_length,device=env.device)
-    record={}
-    frames=[]
-    last_q=env.p.q.clone()
+    actor = alg.get_policy()
+    done = torch.zeros(24, device=env.device, dtype=torch.bool)
+    ended = torch.full((24,), env.max_episode_length, device=env.device)
+    record = {}
+    frames = []
+    last_q = env.p.q.clone()
     with torch.inference_mode():
         for step in range(env.max_episode_length):
-            obs,_,terminal,extra=env.step(actor(obs))
-            active=~done
+            obs, _, terminal, extra = env.step(actor(obs))
+            active = ~done
             if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
                 raise RuntimeError("评估物理溢出或状态异常")
-            for key,arr in {**extra["metrics"], **{k:getattr(env,k) for k in
-                ("reached","held","tipped","dropped","max_height","max_travel")}}.items():
+            for key, arr in {
+                **extra["metrics"],
+                **{
+                    k: getattr(env, k)
+                    for k in (
+                        "reached",
+                        "held",
+                        "tipped",
+                        "dropped",
+                        "max_height",
+                        "max_travel",
+                    )
+                },
+            }.items():
                 if key not in record:
-                    record[key]=torch.zeros_like(arr)
-                record[key]=torch.where(active,arr,record[key])
-            last_q[active]=env.p.q[active]
-            if step%4==0:
+                    record[key] = torch.zeros_like(arr)
+                record[key] = torch.where(active, arr, record[key])
+            last_q[active] = env.p.q[active]
+            if step % 4 == 0:
                 frames.append(last_q.cpu().numpy().copy())
-            ended[active&terminal]=step+1
+            ended[active & terminal] = step + 1
             done |= terminal
             if done.all():
                 break
-    rows=[]
+    rows = []
     for i in range(24):
-        row={k:v[i].item() for k,v in record.items()}
-        rows.append(dict(case=i,task=LABELS[i//8],seconds=.02*ended[i].item(),**row))
-    summary={}
-    for label in (*LABELS,"all"):
-        items=[r for r in rows if label=="all" or r["task"]==label]
-        summary[label]={k:float(np.mean([r[k] for r in items])) for k in
-                        ("reached","held","tipped","dropped","max_height","max_travel","error_m","log_error")}
-        summary[label]["count"]=len(items)
-    payload=dict(checkpoint=str(checkpoint),trained_updates=state["iteration"],summary=summary,cases=rows)
-    (out/"evaluation.json").write_text(json.dumps(payload,indent=2))
-    trace=dict(qpos=np.stack(frames),size=cases[0].cpu().numpy(),goal=cases[3].cpu().numpy(),
-               rotation=cases[4].cpu().numpy())
-    np.savez_compressed(out/"replay.npz",**trace)
+        row = {k: v[i].item() for k, v in record.items()}
+        rows.append(
+            dict(case=i, task=LABELS[i // 8], seconds=0.02 * ended[i].item(), **row)
+        )
+    summary = {}
+    for label in (*LABELS, "all"):
+        items = [r for r in rows if label == "all" or r["task"] == label]
+        summary[label] = {
+            k: float(np.mean([r[k] for r in items]))
+            for k in (
+                "reached",
+                "held",
+                "tipped",
+                "dropped",
+                "max_height",
+                "max_travel",
+                "error_m",
+                "log_error",
+            )
+        }
+        summary[label]["count"] = len(items)
+    payload = dict(
+        checkpoint=str(checkpoint),
+        trained_updates=state["iteration"],
+        summary=summary,
+        cases=rows,
+    )
+    (out / "evaluation.json").write_text(json.dumps(payload, indent=2))
+    trace = dict(
+        qpos=np.stack(frames),
+        size=cases[0].cpu().numpy(),
+        goal=cases[3].cpu().numpy(),
+        rotation=cases[4].cpu().numpy(),
+    )
+    np.savez_compressed(out / "replay.npz", **trace)
     if video:
-        render(trace,out/"replay.mp4")
-    log=tracking(out,dict(training=state["config"],updates=state["iteration"],split="held_out"))
-    values={f"{label}/{k}":v for label,metrics in summary.items() for k,v in metrics.items()}
+        render(trace, out / "replay.mp4")
+    log = tracking(
+        out,
+        dict(training=state["config"], updates=state["iteration"], split="held_out"),
+    )
+    values = {
+        f"{label}/{k}": v
+        for label, metrics in summary.items()
+        for k, v in metrics.items()
+    }
     if video:
-        values["replay"]=wandb.Video(str(out/"replay.mp4"),format="mp4")
+        values["replay"] = wandb.Video(str(out / "replay.mp4"), format="mp4")
     log.log(values)
     log.finish()
-    print(json.dumps(summary),flush=True)
+    print(json.dumps(summary), flush=True)
 
 
-if __name__=="__main__":
-    os.environ.setdefault("MUJOCO_GL","egl")
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("checkpoint",type=Path)
-    parser.add_argument("--out",type=Path,required=True)
-    parser.add_argument("--no-video",action="store_true")
-    a=parser.parse_args()
-    evaluate(a.checkpoint,a.out,not a.no_video)
+if __name__ == "__main__":
+    os.environ.setdefault("MUJOCO_GL", "egl")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--no-video", action="store_true")
+    a = parser.parse_args()
+    evaluate(a.checkpoint, a.out, not a.no_video)

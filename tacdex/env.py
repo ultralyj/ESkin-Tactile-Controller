@@ -1,11 +1,21 @@
 """单课程、无触觉的 RML63 箱体位姿跟踪环境。"""
+
 import math
 
 import numpy as np
 import torch
 from tensordict import TensorDict
 
-from .cloud import box_rotation, errors, log_vectors, recover_box, residuals, score_template, surface, transform
+from .cloud import (
+    box_rotation,
+    errors,
+    log_vectors,
+    recover_box,
+    residuals,
+    score_template,
+    surface,
+    transform,
+)
 from .model import NOMINAL
 from .physics import Physics
 
@@ -18,41 +28,65 @@ class BoxEnv:
 
     def __init__(self, num_envs, seed=42, auto_reset=True, device="cuda:0"):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
-        self.cfg = dict(seed=seed, dt=.002, decimation=10, d0=.02, points=128,
-                        size_range=[.9, 1.1], threshold=.02, hold_steps=25)
+        self.cfg = dict(
+            seed=seed,
+            dt=0.002,
+            decimation=10,
+            d0=0.02,
+            points=128,
+            size_range=[0.9, 1.1],
+            threshold=0.02,
+            hold_steps=25,
+        )
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.p = Physics(num_envs, device)
         self.ids = torch.arange(num_envs, device=device)
+
         def zeros(*shape, dtype=torch.float):
             return torch.zeros(num_envs, *shape, device=device, dtype=dtype)
+
         self.size, self.goal, self.goal_rot = zeros(3), zeros(3), zeros(3, 3)
-        self.template, self.target_world, self.score_world = (zeros(128, 3) for _ in range(3))
-        self.episode_length_buf, self.streak = (zeros(dtype=torch.long) for _ in range(2))
-        self.reached, self.held, self.lifted, self.dropped, self.tipped = (zeros(dtype=torch.bool) for _ in range(5))
-        self.max_height, self.max_travel, self.prev_error, self.prev_approach = (zeros() for _ in range(4))
+        self.template, self.target_world, self.score_world = (
+            zeros(128, 3) for _ in range(3)
+        )
+        self.episode_length_buf, self.streak = (
+            zeros(dtype=torch.long) for _ in range(2)
+        )
+        self.reached, self.held, self.lifted, self.dropped, self.tipped = (
+            zeros(dtype=torch.bool) for _ in range(5)
+        )
+        self.max_height, self.max_travel, self.prev_error, self.prev_approach = (
+            zeros() for _ in range(4)
+        )
         self.previous = zeros(14)
-        self.arm_bodies = [self.p.host.body(f"{s}_link{i}").id for s in ("l", "r") for i in (4, 6)]
-        self.ready = zeros(12).new_tensor([-.55,-1.3,-1.,0.,0.,0., .55,-1.3,-1.,0.,0.,0.])
+        self.arm_bodies = [
+            self.p.host.body(f"{s}_link{i}").id for s in ("l", "r") for i in (4, 6)
+        ]
+        self.ready = zeros(12).new_tensor(
+            [-0.55, -1.3, -1.0, 0.0, 0.0, 0.0, 0.55, -1.3, -1.0, 0.0, 0.0, 0.0]
+        )
         self.reset(self.ids)
 
     def reset(self, ids, cases=None):
         """重置指定世界；cases 可提供固定评估的尺寸、起点、目标和姿态。"""
         p, n = self.p, len(ids)
         u = torch.rand(n, 12, generator=self.rng, device=self.device)
-        size = u.new_tensor(NOMINAL) * (.9 + .2*u[:, :3])
-        phi, radius = u[:, 3]*2*math.pi, .98+.62*u[:, 4]
-        pos = torch.stack((phi.cos()*radius, phi.sin()*radius, size[:, 2]/2+.0001), dim=1)
-        yaw = (2*u[:, 5]-1)*math.pi
-        heading, travel = 2*math.pi*u[:, 6], .12 + .98*u[:, 7]
+        size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
+        phi, radius = u[:, 3] * 2 * math.pi, 0.98 + 0.62 * u[:, 4]
+        pos = torch.stack(
+            (phi.cos() * radius, phi.sin() * radius, size[:, 2] / 2 + 0.0001), dim=1
+        )
+        yaw = (2 * u[:, 5] - 1) * math.pi
+        heading, travel = 2 * math.pi * u[:, 6], 0.12 + 0.98 * u[:, 7]
         goal = pos.clone()
-        goal[:, 0] += heading.cos()*travel
-        goal[:, 1] += heading.sin()*travel
-        floor = u[:, 8] < .2
-        pitch = torch.where(floor, 0., (2*u[:, 9]-1)*math.pi/2)
-        roll = torch.where(floor, 0., (2*u[:, 10]-1)*math.pi)
-        rot = box_rotation(roll, pitch, yaw + (2*u[:, 11]-1)*math.pi)
-        clearance = torch.where(floor, 0., .10+.25*(u[:, 8]-.2)/.8)
-        goal[:, 2] = (rot[:, 2].abs()*size/2).sum(1)+clearance
+        goal[:, 0] += heading.cos() * travel
+        goal[:, 1] += heading.sin() * travel
+        floor = u[:, 8] < 0.2
+        pitch = torch.where(floor, 0.0, (2 * u[:, 9] - 1) * math.pi / 2)
+        roll = torch.where(floor, 0.0, (2 * u[:, 10] - 1) * math.pi)
+        rot = box_rotation(roll, pitch, yaw + (2 * u[:, 11] - 1) * math.pi)
+        clearance = torch.where(floor, 0.0, 0.10 + 0.25 * (u[:, 8] - 0.2) / 0.8)
+        goal[:, 2] = (rot[:, 2].abs() * size / 2).sum(1) + clearance
         if cases is not None:
             size, pos, yaw, goal, rot = cases
         p.reset(ids)
@@ -61,20 +95,26 @@ class BoxEnv:
         p.ctrl[ids, 2:] = self.ready
         p.targets[ids] = self.ready
         p.q[ids, -7:-4] = pos
-        p.q[ids, -4:] = torch.stack(((yaw/2).cos(), yaw*0, yaw*0, (yaw/2).sin()), 1)
+        p.q[ids, -4:] = torch.stack(
+            ((yaw / 2).cos(), yaw * 0, yaw * 0, (yaw / 2).sin()), 1
+        )
         p.refresh()
         self.size[ids] = size
         self.template[ids] = score_template(size, self.rng)
         self.episode_length_buf[ids] = 0
         for attr in (self.reached, self.held, self.lifted, self.dropped, self.tipped):
             attr[ids] = False
-        self.max_height[ids], self.max_travel[ids] = 0., 0.
-        self.previous[ids] = 0.
+        self.max_height[ids], self.max_travel[ids] = 0.0, 0.0
+        self.previous[ids] = 0.0
         target = transform(surface(size, generator=self.rng), goal, rot)
         self._set_goal(ids, target, goal, rot)
 
     def _set_goal(self, ids, points, origin, rotation):
-        self.target_world[ids], self.goal[ids], self.goal_rot[ids] = points, origin, rotation
+        self.target_world[ids], self.goal[ids], self.goal_rot[ids] = (
+            points,
+            origin,
+            rotation,
+        )
         self.score_world[ids] = transform(self.template[ids], origin, rotation)
         _, self.prev_error[ids] = self._error(ids)
         self.prev_approach[ids] = self._approach(ids)
@@ -88,13 +128,20 @@ class BoxEnv:
             points_world: 单一 [128, 3] 或按环境排列的 [B, 128, 3]，单位 m。
             ids: 要更新的世界索引，默认全部。单一目标只适用于相同尺寸的箱子。
         """
-        ids = self.ids if ids is None else torch.as_tensor(ids, device=self.device).reshape(-1)
+        ids = (
+            self.ids
+            if ids is None
+            else torch.as_tensor(ids, device=self.device).reshape(-1)
+        )
         pts = torch.as_tensor(points_world, dtype=torch.float32, device=self.device)
         if pts.ndim == 2:
             pts = pts.expand(len(ids), -1, -1)
         if pts.shape != (len(ids), 128, 3):
             raise ValueError("目标形状应为 [B,128,3]")
-        fits = [recover_box(a, s) for a, s in zip(pts.cpu().numpy(), self.size[ids].cpu().numpy())]
+        fits = [
+            recover_box(a, s)
+            for a, s in zip(pts.cpu().numpy(), self.size[ids].cpu().numpy())
+        ]
         origin, rot = [pts.new_tensor(np.stack(v)) for v in zip(*fits)]
         self._set_goal(ids, pts, origin, rot)
 
@@ -107,7 +154,7 @@ class BoxEnv:
         p = self.p
         arms = p.pos[ids][:, self.arm_bodies]
         local = (arms - p.pos[ids, p.box, None]) @ p.rot[ids, p.box]
-        dist = (local.abs()-self.size[ids,None]/2).clamp_min(0).norm(dim=2)
+        dist = (local.abs() - self.size[ids, None] / 2).clamp_min(0).norm(dim=2)
         return dist.reshape(-1, 2, 2).amin(2).mean(1)
 
     def get_observations(self):
@@ -115,54 +162,93 @@ class BoxEnv:
         p = self.p
         pos, rot = p.pos[:, p.base], p.rot[:, p.base]
         yaw = torch.atan2(rot[:, 1, 0], rot[:, 0, 0])
-        frame = box_rotation(yaw*0, yaw*0, yaw)
-        current = transform(surface(self.size, generator=self.rng), p.pos[:, p.box], p.rot[:, p.box])
-        a = (current-pos[:, None]) @ frame
-        b = (self.target_world-pos[:, None]) @ frame
-        x, y = residuals(a,b)
-        clouds = torch.stack([torch.cat((s,log_vectors(v,self.cfg["d0"])),2) for s,v in ((a,x),(b,y))],1)
-        lin = torch.bmm(p.v[:, None, :3],frame).squeeze(1)
-        proprio = torch.cat((p.q[:,p.arm_q], p.v[:,p.arm_v], lin, p.v[:,3:6],
-                             rot[:,2], self.previous),1)
-        return TensorDict(dict(cloud=clouds, proprio=proprio), batch_size=[self.num_envs])
+        frame = box_rotation(yaw * 0, yaw * 0, yaw)
+        current = transform(
+            surface(self.size, generator=self.rng), p.pos[:, p.box], p.rot[:, p.box]
+        )
+        a = (current - pos[:, None]) @ frame
+        b = (self.target_world - pos[:, None]) @ frame
+        x, y = residuals(a, b)
+        clouds = torch.stack(
+            [
+                torch.cat((s, log_vectors(v, self.cfg["d0"])), 2)
+                for s, v in ((a, x), (b, y))
+            ],
+            1,
+        )
+        lin = torch.bmm(p.v[:, None, :3], frame).squeeze(1)
+        proprio = torch.cat(
+            (
+                p.q[:, p.arm_q],
+                p.v[:, p.arm_v],
+                lin,
+                p.v[:, 3:6],
+                rot[:, 2],
+                self.previous,
+            ),
+            1,
+        )
+        return TensorDict(
+            dict(cloud=clouds, proprio=proprio), batch_size=[self.num_envs]
+        )
 
     def step(self, actions):
         """执行一拍并返回观测、奖励、结束标记与本回合指标。"""
         p = self.p
-        a = actions.clamp(-1,1)
+        a = actions.clamp(-1, 1)
         # 零动作对应舒展的待机姿态，两侧量程覆盖完整绝对关节范围。
-        span = torch.where(a[:,:12]>=0, p.limits[:,1]-self.ready, self.ready-p.limits[:,0])
-        p.command(self.ready+a[:,:12]*span, .35*a[:,12], .8*a[:,13])
-        delta = (a-self.previous).square().mean(1)
+        span = torch.where(
+            a[:, :12] >= 0, p.limits[:, 1] - self.ready, self.ready - p.limits[:, 0]
+        )
+        p.command(self.ready + a[:, :12] * span, 0.35 * a[:, 12], 0.8 * a[:, 13])
+        delta = (a - self.previous).square().mean(1)
         self.previous.copy_(a)
         p.advance()
         self.episode_length_buf += 1
         raw, err = self._error(self.ids)
         approach = self._approach(self.ids)
         arrived = raw < self.cfg["threshold"]
-        self.streak = torch.where(arrived, self.streak+1, 0)
+        self.streak = torch.where(arrived, self.streak + 1, 0)
         self.reached |= arrived
         stable = self.streak >= self.cfg["hold_steps"]
         new_hold = stable & ~self.held
         self.held |= stable
-        height = p.pos[:,p.box,2]-(p.rot[:,p.box,2].abs()*self.size/2).sum(1)
-        travel = p.pos[:,p.base,:2].norm(dim=1)
-        self.max_height = torch.maximum(self.max_height,height)
-        self.max_travel = torch.maximum(self.max_travel,travel)
-        self.lifted |= height>.05
-        self.dropped |= self.lifted & (height<.012) & (p.v[:,-4]<-.25)
-        self.tipped |= p.rot[:,p.base,2,2] < math.cos(math.radians(48))
-        reward = (self.prev_error-err + .18*(self.prev_approach-approach)
-                  + .02*arrived + new_hold.float() - .0002*delta - .5*self.tipped)
+        height = p.pos[:, p.box, 2] - (p.rot[:, p.box, 2].abs() * self.size / 2).sum(1)
+        travel = p.pos[:, p.base, :2].norm(dim=1)
+        self.max_height = torch.maximum(self.max_height, height)
+        self.max_travel = torch.maximum(self.max_travel, travel)
+        self.lifted |= height > 0.05
+        self.dropped |= self.lifted & (height < 0.012) & (p.v[:, -4] < -0.25)
+        self.tipped |= p.rot[:, p.base, 2, 2] < math.cos(math.radians(48))
+        reward = (
+            self.prev_error
+            - err
+            + 0.18 * (self.prev_approach - approach)
+            + 0.02 * arrived
+            + new_hold.float()
+            - 0.0002 * delta
+            - 0.5 * self.tipped
+        )
         self.prev_error.copy_(err)
         self.prev_approach.copy_(approach)
         timeout = self.episode_length_buf >= self.max_episode_length
         done = timeout | self.held | self.tipped
-        extras = dict(time_outs=timeout & ~self.held & ~self.tipped,
-                      metrics=dict(error_m=raw, log_error=err, height_m=height, travel_m=travel))
+        extras = dict(
+            time_outs=timeout & ~self.held & ~self.tipped,
+            metrics=dict(error_m=raw, log_error=err, height_m=height, travel_m=travel),
+        )
         if self.auto_reset and (ids := done.nonzero().flatten()).numel():
-            extras["episodes"] = {k: getattr(self,k)[ids].clone() for k in
-                                   ("reached","held","dropped","tipped","max_height","max_travel")}
+            extras["episodes"] = {
+                k: getattr(self, k)[ids].clone()
+                for k in (
+                    "reached",
+                    "held",
+                    "dropped",
+                    "tipped",
+                    "max_height",
+                    "max_travel",
+                )
+            }
             if p.history_t[ids].any():
                 raise RuntimeError("MuJoCo Warp 接触或约束缓冲区溢出")
             self.reset(ids)

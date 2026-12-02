@@ -1,4 +1,5 @@
 """按全局 PPO 更新数管理检查点保留和视频录制。"""
+
 import io
 import os
 from pathlib import Path
@@ -23,22 +24,24 @@ def checkpoint_step(folder, iteration, state, wandb_dir=None):
     """
     if iteration <= 0 or iteration % SAVE_EVERY:
         return None
-    folder=Path(folder)
-    folder.mkdir(parents=True,exist_ok=True)
-    path=folder/f"iter_{iteration:07d}.pt"
-    tmp=path.with_suffix(".tmp")
-    torch.save(state,tmp)
-    os.replace(tmp,path)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"iter_{iteration:07d}.pt"
+    tmp = path.with_suffix(".tmp")
+    torch.save(state, tmp)
+    os.replace(tmp, path)
     if wandb_dir:
-        slots=Path(wandb_dir)/"checkpoints"
-        slots.mkdir(parents=True,exist_ok=True)
-        slot=slots/f"slot_{(iteration//SAVE_EVERY-1)%KEEP+1}.pt"
-        link=slot.with_suffix(".tmp")
+        slots = Path(wandb_dir) / "checkpoints"
+        slots.mkdir(parents=True, exist_ok=True)
+        slot = slots / f"slot_{(iteration // SAVE_EVERY - 1) % KEEP + 1}.pt"
+        link = slot.with_suffix(".tmp")
         link.unlink(missing_ok=True)
-        os.link(path,link)
-        os.replace(link,slot)
-    files=sorted((p for p in folder.glob("iter_*.pt") if p.stem[5:].isdigit()),
-                 key=lambda p:int(p.stem[5:]))
+        os.link(path, link)
+        os.replace(link, slot)
+    files = sorted(
+        (p for p in folder.glob("iter_*.pt") if p.stem[5:].isdigit()),
+        key=lambda p: int(p.stem[5:]),
+    )
     for old in files[:-KEEP]:
         old.unlink()
     return path
@@ -48,10 +51,21 @@ def record_step(folder, iteration, model, config):
     """将本次更新后的 actor 通过内存传给独立渲染进程。"""
     if iteration <= 0 or iteration % VIDEO_EVERY:
         return None
-    path=Path(folder)/f"iter_{iteration:07d}.mp4"
-    buf=io.BytesIO()
-    torch.save(dict(iteration=iteration,weights=model.state_dict(), actor_config=config["actor"],
-                    groups=config["obs_groups"]),buf)
-    subprocess.run([sys.executable,"-m","tacdex.video",str(path)],input=buf.getvalue(),
-                   env={**os.environ,"MUJOCO_GL":"egl"},check=True)
+    path = Path(folder) / f"iter_{iteration:07d}.mp4"
+    buf = io.BytesIO()
+    torch.save(
+        dict(
+            iteration=iteration,
+            weights=model.state_dict(),
+            actor_config=config["actor"],
+            groups=config["obs_groups"],
+        ),
+        buf,
+    )
+    subprocess.run(
+        [sys.executable, "-m", "tacdex.video", str(path)],
+        input=buf.getvalue(),
+        env={**os.environ, "MUJOCO_GL": "egl"},
+        check=True,
+    )
     return path

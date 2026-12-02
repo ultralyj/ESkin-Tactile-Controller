@@ -1,4 +1,5 @@
 """构建 RML63 地面抱箱场景及其执行器配置。"""
+
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -30,9 +31,18 @@ def build_model(native_pid=False):
     box = ET.SubElement(robot.find("worldbody"), "body", name="box", pos="0 -0.8 0.3")
     ET.SubElement(box, "freejoint", name="box_joint")
     inert = (np.sum(NOMINAL**2) - NOMINAL**2) / 12
-    ET.SubElement(box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert)))
-    ET.SubElement(box, "geom", name="carton", type="box", size=".225 .175 .30",
-                  friction=".8 .005 .0001", rgba=".72 .41 .17 1")
+    ET.SubElement(
+        box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert))
+    )
+    ET.SubElement(
+        box,
+        "geom",
+        name="carton",
+        type="box",
+        size=".225 .175 .30",
+        friction=".8 .005 .0001",
+        rgba=".72 .41 .17 1",
+    )
     rates = []
     for actuator in robot.findall("actuator/pid"):
         rates.append(float(actuator.attrib["slewmax"]))
@@ -47,5 +57,5 @@ def build_model(native_pid=False):
 def wheels(v, w):
     """将前向速度（m/s）与逆时针角速度（rad/s）转为左右轮目标角速度。"""
     left, right = -(v - w * TRACK / 2) / RADIUS, (v + w * TRACK / 2) / RADIUS
-    scale = np.maximum(1., np.maximum(np.abs(left), np.abs(right)) / 10)
+    scale = np.maximum(1.0, np.maximum(np.abs(left), np.abs(right)) / 10)
     return left / scale, right / scale

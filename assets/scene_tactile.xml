@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="RML63 - rigid armor tactile RL">
   <include file="robot_tactile.xml" />
-  <compiler meshdir="lod/fast/meshes_rl" />
+  <compiler meshdir="meshes" />
   <statistic center="0 -0.07 1.24" extent="1.16" />
   <visual>
     <global azimuth="81" elevation="-10" offwidth="1440" offheight="960" />

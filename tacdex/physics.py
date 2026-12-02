@@ -34,7 +34,7 @@ class Physics:
         wp.set_stream(self.wp_stream)
         self.device, self.n = device, n
         m, rates = build_model()
-        m.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
+        m.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
         self.host = m
         self.box, self.geom = m.body("box").id, m.geom("carton").id
         self.base = m.body("base_link").id

@@ -62,22 +62,27 @@ def fit(
         if initial is None
         else json.loads(Path(initial).read_text())["rounds"][-1][:5]
     )
+    fixed = None
+    if candidates is not None:
+        fixed = env.ready.new_tensor(json.loads(Path(candidates).read_text()))
+        if fixed.shape not in ((64, 6), (64, 15)):
+            raise ValueError("候选列表必须是 64 个同长度的六维或十五维姿态")
     history = []
     for r in range(rounds):
-        u = seq.draw(64).to(env.device)
-        profiles = lo + (hi - lo) * u
-        for j, parent in enumerate(elite[:5]):
-            start = 9 * j
-            center = env.ready.new_tensor(parent["profile"])
-            profiles[start : start + 9] = (
-                center
-                + (u[start : start + 9] - 0.5) * (hi - lo) * (0.40 if r < 2 else 0.23)
-            ).clamp(lo, hi)
-            profiles[start] = center
-        if candidates is not None:
-            profiles = env.ready.new_tensor(json.loads(Path(candidates).read_text()))
-            if profiles.shape not in ((64, 6), (64, 15)):
-                raise ValueError("候选列表必须是 64 个同长度的六维或十五维姿态")
+        profiles = fixed
+        if profiles is None:
+            u = seq.draw(64).to(env.device)
+            profiles = lo + (hi - lo) * u
+            for j, parent in enumerate(elite[:5]):
+                start = 9 * j
+                center = env.ready.new_tensor(parent["profile"])
+                profiles[start : start + 9] = (
+                    center
+                    + (u[start : start + 9] - 0.5)
+                    * (hi - lo)
+                    * (0.40 if r < 2 else 0.23)
+                ).clamp(lo, hi)
+                profiles[start] = center
         env.feedback.use_armor(profiles.repeat_interleave(32, dim=0))
         cases = tuple(
             x[32:64].repeat((64,) + (1,) * (x.ndim - 1))

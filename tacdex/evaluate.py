@@ -85,7 +85,7 @@ def unseen_cases(env):
     return size, pos, yaw, goal, rot
 
 
-def render(trace, output):
+def render(trace, output, selected=None):
     """将真实物理轨迹与半透明目标箱体渲染为 MP4。"""
     import mujoco
     from PIL import Image, ImageDraw
@@ -93,7 +93,7 @@ def render(trace, output):
     m, _ = build_model()
     g = m.geom("carton").id
     group = len(trace["size"]) // 3
-    rows = [0, group, 2 * group]
+    rows = [0, group, 2 * group] if selected is None else [selected]
     width, height = 432, 336
     renderer = mujoco.Renderer(m, height=height, width=width)
     data = mujoco.MjData(m)
@@ -109,7 +109,7 @@ def render(trace, output):
             "-pix_fmt",
             "rgb24",
             "-s",
-            f"{3 * width}x{height}",
+            f"{len(rows) * width}x{height}",
             "-r",
             "12.5",
             "-i",
@@ -127,7 +127,10 @@ def render(trace, output):
     ) as pipe:
         for t, states in enumerate(trace["qpos"]):
             images = []
-            for name, k in zip(LABELS, rows):
+            if selected is not None and t * 0.08 > trace["seconds"][selected] + 0.08:
+                break
+            for k in rows:
+                name = LABELS[k // group]
                 m.geom_size[g] = trace["size"][k] / 2
                 m.geom_rbound[g] = np.linalg.norm(m.geom_size[g])
                 data.qpos[:] = states[k]
@@ -154,9 +157,11 @@ def render(trace, output):
                 )
                 scene.ngeom += 1
                 image = Image.fromarray(renderer.render())
+                box_rot = data.body("box").xmat.reshape(3, 3)
+                clearance = states[k, -5] - abs(box_rot[2]) @ m.geom_size[g]
                 ImageDraw.Draw(image).text(
                     (8, 8),
-                    f"{name}    {t * 0.08:.1f} s    goal in green",
+                    f"{name} #{k}   {min(t * 0.08, trace['seconds'][k]):.1f} s   clearance {100 * clearance:.1f} cm   goal in green",
                     fill=(255, 255, 255),
                     stroke_width=1,
                     stroke_fill=(20, 20, 20),
@@ -341,6 +346,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     (out / "evaluation.json").write_text(json.dumps(payload, indent=2))
     trace = dict(
         qpos=np.stack(frames),
+        seconds=ended.cpu().numpy() * 0.02,
         size=cases[0].cpu().numpy(),
         goal=cases[3].cpu().numpy(),
         rotation=cases[4].cpu().numpy(),
@@ -349,6 +355,12 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     np.savez_compressed(out / "replay.npz", **trace)
     if video:
         render(trace, out / "replay.mp4")
+        first = next(
+            (r["case"] for r in rows if r["task"] == "Carry" and r["carried_to_goal"]),
+            None,
+        )
+        if first is not None:
+            render(trace, out / f"carry_case_{first}.mp4", selected=first)
     log = tracking(
         out,
         dict(training=state["config"], updates=state["iteration"], split="held_out"),

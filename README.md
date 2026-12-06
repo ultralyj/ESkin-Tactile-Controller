@@ -54,3 +54,33 @@ CUDA_VISIBLE_DEVICES=2 PYTHONPATH=. .venv/bin/python tests/parity.py
 上述模块用 `.venv/bin/python -m` 启动。评估输出的 `held` 要求 2 cm 原始双向均距连续保持 0.5 秒。长距离任务的 `carried_to_goal` 还要求箱底连续高于地面 5 cm 的同一段运动中，沿目的地方向净前进至少 0.5 m，并在悬空中保持目标。每例同时保存终点误差、连续悬空位移、对齐期间的双臂接触步数。录像中绿色半透明箱子表示目标，箱底高度由真实物理姿态计算。
 
 默认评估的三个任务各 8 例。`--split unseen` 使用独立固定的 96 个连续随机化姿态，含 32 个 0.70–1.10 m 的长距离搬运目标。用于报告的示例录像选取按案例编号排序后第一个满足严格搬运条件的轨迹。
+
+## 双腕任务空间策略
+
+学生网络从当前箱面云、目标云及接近阶段的几何记忆，预测双腕中心、半腕距、相对旋转和底盘指令。机器人雅可比把预测腕姿转换为 12 个绝对关节角。阶段记忆使用已观测到的箱面位置、底盘航向和夹持后的时间。示教器在训练时提供腕部动作标签，部署时执行学生网络及 PPO 学到的关节和底盘修正。
+
+在工程根目录执行以下命令可复现单种子流程。蒸馏使用 512 个世界收集示教。PPO 的 1024 和 2048 档均能完成 rollout 及更新，5 次更新的对照选用了 2048 档。
+
+```bash
+.venv/bin/python -m tacdex.distill --out runs/cartesian-student-s42
+.venv/bin/python -m tacdex.train --envs 2048 --updates 500 --alignment-reward \
+  --resume runs/cartesian-student-s42/initial.pt --out runs/cartesian-align-s42
+.venv/bin/python -m tacdex.evaluate runs/cartesian-align-s42/checkpoints/iter_0000500.pt \
+  --split verification --out runs/cartesian-align-s42/evaluation-verification
+.venv/bin/python tests/audit_carry.py runs/cartesian-align-s42/evaluation-verification
+```
+
+`--alignment-reward` 使用评分点云对数误差的逐步改善。箱心首次平移超过 2 cm 或箱体旋转超过 5° 后，关闭小权重的接近辅助项。到位和持稳仍按 2 cm、25 拍判断。`--split verification` 使用同一固定 Sobol 序列的后续 96 个场景。评估从外部世界系点云设置目标，在 `replay.npz` 中保存 50 Hz 箱体姿态、评分点及左右臂接触。独立复核程序使用 CPU 最近邻树逐例重算搬运结果。
+
+在策略循环中，每拍提供 128 个当前箱面点和 47 维本体状态。目标点只在换目标时更新。以下示例中张量的首维是机器人实例数。
+
+```python
+from tacdex.inference import BoxController
+
+controller = BoxController(checkpoint_path, worlds=1, device="cuda:0")
+controller.set_target(target_points_world)
+action = controller.act(current_points_world, base_xyz_world, base_yaw_rad, proprio)
+arm_angles_rad, forward_m_s, yaw_rad_s = controller.physical_targets(action)
+```
+
+原生引擎的闭环对照在 MuJoCo 4.0.1 和带 PyTorch、rsl_rl 的独立环境中执行。它从地面重新运行 8 个固定搬运场景，使用原生 PID、独立随机点云和每拍重新计算的策略动作。先用 `--split fixed` 生成固定回放，再执行 `PYTHONPATH=. python tests/native_policy.py CHECKPOINT FIXED_REPLAY.npz --device cuda:0 --out native-fixed.json`。

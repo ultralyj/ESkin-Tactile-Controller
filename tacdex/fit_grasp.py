@@ -12,8 +12,14 @@ from .evaluate import unseen_cases
 
 
 @torch.inference_mode()
-def run(checkpoint, destination):
-    """用 2048 个物理世界比较 32 组参数，每组共用 64 个场景。"""
+def run(checkpoint, destination, pose_file=None):
+    """比较 32 组控制参数，每组共享 64 个开发场景。
+
+    Args:
+        checkpoint: 提供学习策略权重的可信检查点。
+        destination: 保存参数和逐轮碰撞、覆盖与成功计数的 JSON 路径。
+        pose_file: 首轮夹持参数搜索输出。提供时固定六个夹持参数，仅搜索四个运输参数。
+    """
     torch.manual_seed(42)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     e = BoxEnv(
@@ -35,7 +41,18 @@ def run(checkpoint, destination):
     actor.eval()
     lower = e.ready.new_tensor([0.045, -0.085, -0.010, -0.025, -1.2, -1.45])
     upper = e.ready.new_tensor([0.105, 0.12, 0.038, 0.085, 1.2, 1.45])
-    seq = torch.quasirandom.SobolEngine(6, scramble=True, seed=42)
+    pose = None
+    initial = [0.075, 0, 0, 0, 0, 0]
+    skip = 384
+    if pose_file is not None:
+        pose = json.loads(pose_file.read_text())["profile"]
+        if len(pose) != 6:
+            raise ValueError("运输参数搜索需要已固定的六项夹持参数")
+        lower = e.ready.new_tensor([0.19, 0.48, 0.35, 0.025])
+        upper = e.ready.new_tensor([0.36, 1.0, 1.0, 0.2])
+        initial = [0.30, 0.8, 0.65, 0.06]
+        skip = 864
+    seq = torch.quasirandom.SobolEngine(len(initial), scramble=True, seed=42)
     indices = torch.cat(
         (torch.arange(16), torch.arange(32, 64), torch.arange(64, 80))
     ).to(e.device)
@@ -50,11 +67,14 @@ def run(checkpoint, destination):
             ).clamp(lower, upper)
             profiles[0] = best
         else:
-            profiles[0] = e.ready.new_tensor([0.075, 0, 0, 0, 0, 0])
-        e.feedback.profile = profiles.repeat_interleave(64, dim=0)
+            profiles[0] = e.ready.new_tensor(initial)
+        full_profiles = profiles if pose is None else torch.cat(
+            (e.ready.new_tensor(pose).expand(32, -1), profiles), dim=1
+        )
+        e.feedback.use_grasp_profile(full_profiles.repeat_interleave(64, dim=0))
         cases = tuple(
             x[indices].repeat((32,) + (1,) * (x.ndim - 1))
-            for x in unseen_cases(e, skip=384 + 96 * iteration)
+            for x in unseen_cases(e, skip=skip + 96 * iteration)
         )
         e.reset(e.ids, cases)
         e.template.copy_(e.template[:64].repeat(32, 1, 1))
@@ -115,7 +135,7 @@ def run(checkpoint, destination):
         best = e.ready.new_tensor(rows[0]["profile"])
         destination.parent.mkdir(exist_ok=True, parents=True)
         destination.write_text(
-            json.dumps(dict(rounds=all_results, profile=best.tolist()), indent=2)
+            json.dumps(dict(rounds=all_results, profile=(pose or []) + best.tolist()), indent=2)
         )
         print(json.dumps(rows[:3]), flush=True)
 
@@ -124,5 +144,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--pose", type=Path, help="已完成的六项夹持姿态搜索 JSON")
     args = parser.parse_args()
-    run(args.checkpoint, args.out)
+    run(args.checkpoint, args.out, args.pose)

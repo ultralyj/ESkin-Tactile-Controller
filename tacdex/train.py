@@ -7,7 +7,6 @@ import math
 import os
 from pathlib import Path
 import random
-import subprocess
 import time
 
 import numpy as np
@@ -15,6 +14,7 @@ import torch
 import wandb
 from rsl_rl.algorithms import PPO
 
+from . import source_revision
 from .env import BoxEnv
 from .policy import ppo_config
 from .schedule import KEEP, SAVE_EVERY, VIDEO_EVERY, checkpoint_step, record_step
@@ -81,7 +81,7 @@ def run(n, updates, path, resume=None, feedback=False, anchor=False):
         cfg["actor"]["distribution_cfg"].update(init_std=0.028, std_range=[0.012, 0.09])
         cfg["algorithm"].update(learning_rate=0.0001, desired_kl=0.013)
     cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    commit = source_revision()
     config = dict(
         num_envs=n,
         seed=seed,

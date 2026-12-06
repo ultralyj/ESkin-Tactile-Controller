@@ -4,11 +4,11 @@ import argparse
 import copy
 from pathlib import Path
 import json
-import subprocess
 import torch
 from rsl_rl.algorithms import PPO
 
 from .demonstrator import Expert
+from . import source_revision
 from .env import BoxEnv
 from .policy import ppo_config
 
@@ -37,7 +37,7 @@ def learn(folder, n=512, rounds=6, memory=False):
         ppo=cfg,
         seed=42,
         bootstrap="demonstrations",
-        git=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        git=source_revision(),
     )
     xs = []
     ys = []

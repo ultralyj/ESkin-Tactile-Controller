@@ -14,6 +14,7 @@ import wandb
 from rsl_rl.algorithms import PPO
 
 from .cloud import box_rotation
+from . import source_revision
 from .env import BoxEnv
 from .model import NOMINAL, build_model
 from .train import tracking
@@ -336,9 +337,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         trained_updates=state["iteration"],
         split=split,
         policy="reference_only" if reference_only else "checkpoint",
-        evaluation_git=subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip(),
+        evaluation_git=source_revision(),
         geometry=state["config"]["env"].get("geometry", False),
         summary=summary,
         cases=rows,

@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from scipy.spatial import cKDTree
 
+from tacdex.armor import GROUPS, surface_groups, summarize
 from tacdex.cloud import surface
 from tacdex.inference import BoxController
 from tacdex.model import ARMS, NOMINAL, build_model, wheels
@@ -102,6 +103,10 @@ def evaluate(checkpoint, cases, destination, device):
     airborne_steps = np.zeros(n, int)
     takeoff = start[:, :2].copy()
     done = np.zeros(n, bool)
+    groups = surface_groups(model)
+    loads = np.zeros((1000,n,len(GROUPS),2))
+    in_air = np.zeros((1000,n),bool)
+    armor_area = np.zeros((1000,n))
     rows = [None] * n
     for tick in range(1000):
         points = surface(dimensions, generator=rng).numpy()
@@ -140,6 +145,15 @@ def evaluate(checkpoint, cases, destination, device):
             for _ in range(10):
                 mujoco.mj_step(m, d)
                 pairs = d.contact.geom
+                for cid in np.flatnonzero((pairs == geom).any(1)):
+                    pair = pairs[cid]
+                    other = pair[0] if pair[1] == geom else pair[1]
+                    sign = 1 if pair[1] == geom else -1
+                    force = np.empty(6)
+                    mujoco.mj_contactForce(m,d,int(cid),force)
+                    if force[0] > .001:
+                        loads[tick,i,groups[other],0] += .002 * force[0]
+                        loads[tick,i,groups[other],1] += .002 * sign * (force[:3] @ d.contact[cid].frame.reshape(3,3)[:,2])
                 touched = (pairs == geom).any(1) & (d.contact.dist <= 0)
                 if touched.any() and np.isin(pairs[touched], list(chassis_geoms)).any():
                     chassis_touched[i] = True
@@ -166,6 +180,8 @@ def evaluate(checkpoint, cases, destination, device):
             sides = set()
             loaded_sides = set()
             cells = {}
+            shell_cells = {}
+            shell_sides = set()
             for cid, contact in enumerate(d.contact):
                 if geom in (contact.geom1, contact.geom2) and contact.dist <= 0.0005:
                     other = contact.geom2 if contact.geom1 == geom else contact.geom1
@@ -192,6 +208,12 @@ def evaluate(checkpoint, cases, destination, device):
                         * size[i, v]
                         / (surface_bins[u] * surface_bins[v])
                     )
+                    if groups[other] < 4:
+                        cell = (axis, loc[axis] >= 0, tile[u], tile[v])
+                        shell_cells[cell] = cells[cell]
+                        shell_sides.add(groups[other] % 2)
+            in_air[tick,i] = height > .05
+            armor_area[tick,i] = sum(shell_cells.values()) if len(shell_sides)==2 else 0
             if height > 0.05:
                 air_count[i] += 1
                 if len(loaded_sides) == 2:
@@ -219,7 +241,12 @@ def evaluate(checkpoint, cases, destination, device):
             }
         if done.all():
             break
+    for i,row in enumerate(rows):
+        steps=round(row["seconds"]*50)
+        row.update(summarize(loads[:steps,i],armor_area[:steps,i],in_air[:steps,i],row["carried_to_goal"] and not row["chassis_touched"],worlds[i][0].body_mass[box]*9.81))
     payload = {
+        "armor_carry": sum(r["armor_carry"] for r in rows),
+        "endpoint_incidents": sum(r["endpoint_loaded"] for r in rows),
         "mujoco": mujoco.__version__,
         "checkpoint": str(checkpoint),
         "count": n,

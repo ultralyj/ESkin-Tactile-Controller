@@ -178,6 +178,9 @@ def render(trace, output, selected=None):
                     stroke_width=1,
                     stroke_fill=(20, 20, 20),
                 )
+                if selected is not None and "armor_impulse_Ns" in trace:
+                    normal = trace["armor_impulse_Ns"][min(t*4,len(trace["armor_impulse_Ns"])-1),k,:,0] / .02
+                    ImageDraw.Draw(image).text((8, 26), f"Arm armor L/R: {normal[0]+normal[2]:.1f} / {normal[1]+normal[3]:.1f} N    Wrist ends: {normal[5]:.1f} N",fill="white",stroke_width=1,stroke_fill="black")
                 images.append(np.asarray(image))
             pipe.stdin.write(np.concatenate(images, axis=1).tobytes())
         pipe.stdin.close()
@@ -426,8 +429,9 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     np.savez_compressed(out / "replay.npz", **trace)
     if video:
         render(trace, out / "replay.mp4")
+        criterion = "armor_carry" if env.cfg["armor_profile"] is not None else "clear_carry"
         first = next(
-            (r["case"] for r in rows if r["task"] == "Carry" and r["clear_carry"]),
+            (r["case"] for r in rows if r["task"] == "Carry" and r[criterion]),
             None,
         )
         if first is not None:

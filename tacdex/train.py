@@ -16,7 +16,7 @@ from rsl_rl.algorithms import PPO
 
 from . import source_revision
 from .env import BoxEnv
-from .deployment import CARRY_PROFILE
+from .deployment import CARRY_PROFILE, load_policy
 from .policy import ppo_config
 from .schedule import KEEP, SAVE_EVERY, VIDEO_EVERY, checkpoint_step, record_step
 
@@ -53,6 +53,7 @@ def run(
     alignment_reward=False,
     grasp_reward=False,
     grasp_profile=None,
+    armor_profile=None,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -66,7 +67,7 @@ def run(
     torch.manual_seed(seed)
     torch.set_float32_matmul_precision("highest")
     state = (
-        torch.load(resume, map_location="cpu", weights_only=False) if resume else None
+        load_policy(resume) if resume else None
     )
     use_geometry = state["config"]["env"].get("geometry", False) if state else False
     if feedback:
@@ -83,6 +84,10 @@ def run(
         grasp_profile = list(CARRY_PROFILE)
     if grasp_profile is not None and use_geometry != "cartesian":
         raise ValueError("大面积抓取参数需要双腕任务空间策略")
+    if armor_profile is None and state:
+        armor_profile = state["config"]["env"].get("armor_profile")
+    if armor_profile is not None:
+        grasp_reward = True
     env = BoxEnv(
         n,
         seed,
@@ -90,6 +95,7 @@ def run(
         alignment_reward=alignment_reward or grasp_reward,
         grasp_reward=grasp_reward,
         grasp_profile=grasp_profile,
+        armor_profile=armor_profile,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -220,6 +226,7 @@ def run(
                     cfg,
                     env.geometry,
                     grasp_profile,
+                    armor_profile,
                 )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
@@ -252,6 +259,7 @@ if __name__ == "__main__":
     parser.add_argument("--alignment-reward", action="store_true")
     parser.add_argument("--grasp-reward", action="store_true")
     parser.add_argument("--grasp-profile", type=float, nargs="+")
+    parser.add_argument("--armor-profile", type=float, nargs=6)
     args = parser.parse_args()
     run(
         args.envs,
@@ -263,4 +271,5 @@ if __name__ == "__main__":
         args.alignment_reward,
         args.grasp_reward,
         args.grasp_profile,
+        args.armor_profile,
     )

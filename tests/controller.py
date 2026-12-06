@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 from rsl_rl.utils import resolve_callable
 
+from tacdex.deployment import load_policy
 from tacdex.cloud import box_rotation
 from tacdex.env import BoxEnv
 from tacdex.inference import BoxController
@@ -13,7 +14,7 @@ from tacdex.inference import BoxController
 
 def verify(checkpoint):
     """检查输入坐标、14 路输出、目标更新和状态重置。"""
-    state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    state = load_policy(checkpoint)
     cfg = state["config"]
     env = BoxEnv(
         16,

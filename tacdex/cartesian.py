@@ -26,6 +26,7 @@ class CartesianObservation(ObservedKinematics):
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
         self.profile = None
+        self.placement = None
         self.transport = None
         self.reach = torch.zeros_like(self.yaw)
         self.previous_gap = torch.full_like(self.yaw, torch.nan)
@@ -42,8 +43,10 @@ class CartesianObservation(ObservedKinematics):
             profile: 前六项依次为停车净空、腕高、额外夹紧、腕深（m）、
                 屈腕及前臂滚转（rad）。可追加运输箱底参考高度（m）、
                 线/角速度上限比例和每拍速度变化上限比例，形状 [6]、[10]
-                或按世界排列的 [B,6]、[B,10]。五项历史格式默认零滚转。
+                或按世界排列的对应张量。十四项格式再追加末段净空（m）、转速比例、
+                减速距离（m）及姿态积分限幅（rad）。五项历史格式默认零滚转。
         """
+        self.placement = None
         self.transport = None
         self.profile = None
         if profile is not None:
@@ -52,12 +55,15 @@ class CartesianObservation(ObservedKinematics):
             )
             if (
                 value.ndim not in (1, 2)
-                or value.shape[-1] not in (5, 6, 10)
+                or value.shape[-1] not in (5, 6, 10, 14)
                 or not torch.isfinite(value).all()
             ):
-                raise ValueError("夹持配置需要 5、6 或 10 个有限数值")
+                raise ValueError("夹持配置需要 5、6、10 或 14 个有限数值")
             if value.ndim == 2 and value.shape[0] not in (1, len(self.yaw)):
                 raise ValueError("夹持参数的行数与环境个数不一致")
+            if value.shape[-1] == 14:
+                self.placement = value[..., 10:].expand(len(self.yaw), 4)
+                value = value[..., :10]
             if value.shape[-1] == 10:
                 self.transport = value[..., 6:].expand(len(self.yaw), 4)
                 value = value[..., :6]
@@ -209,7 +215,17 @@ class CartesianObservation(ObservedKinematics):
         )
         yaw_error = wrap(target_heading - yaw)
         park_R = box_rotation(0 * yaw, 0 * yaw, yaw_error)
-        park = target[:, :2] - (park_R[:, :2, :2] @ self.anchor[:, :2, None]).squeeze(2)
+        offset = self.anchor[:, :2]
+        if self.placement is not None:
+            # 预留落箱与最终转动的空间，将停车点与双腕参考同步向外移。
+            final_rel = park_R.transpose(1, 2) @ to_local @ goal_R
+            reach_needed = 0.30 + (final_rel[:, 1].abs() * size).sum(1) / 2
+            widen = (
+                reach_needed + self.placement[:, 0] - self.anchor[:, 1].abs()
+            ).clamp(0, 0.13)
+            widen += self.placement[:, 0] * 0.5
+            offset = torch.stack((offset[:, 0], offset[:, 1] - widen), 1)
+        park = target[:, :2] - (park_R[:, :2, :2] @ offset[:, :, None]).squeeze(2)
         distance = park.norm(dim=1)
         bearing = torch.atan2(box[:, 0], -box[:, 1])
         approach_distance = box[:, :2].norm(dim=1)
@@ -241,6 +257,16 @@ class CartesianObservation(ObservedKinematics):
             park_turn = torch.where(distance > 0.050, angle, 3.2 * yaw_error).clamp(
                 -1, 1
             )
+        if self.placement is not None:
+            damping = ((distance - 0.035) / self.placement[:, 2]).clamp(0, 1)
+            final_turn = (2.2 * yaw_error).clamp(
+                -self.placement[:, 1], self.placement[:, 1]
+            )
+            park_turn = damping * park_turn + (1 - damping) * final_turn
+            park_speed = damping * park_speed + (1 - damping) * (
+                -3.4 * park[:, 1]
+            ).clamp(-0.45, 0.45)
+            near = carry & (distance < 0.08)
         placement = target - box
         self.integral[:, 2] += torch.where(carry, 0.025 * placement[:, 2], 0)
         self.integral[:, :2] += torch.where(
@@ -258,6 +284,9 @@ class CartesianObservation(ObservedKinematics):
         aligning = carry & (distance < 0.14)
         self.spin += 0.020 * angular * aligning[:, None]
         self.spin.clamp_(-1.15, 1.15)
+        if self.placement is not None:
+            limit_angle = self.placement[:, 3] + (1 - goal_R[:, 2, 2].abs()) * 0.7
+            self.spin = self.spin.clamp(-limit_angle[:, None], limit_angle[:, None])
         # 预抓取、夹紧和运输是同一固定任务内的时间观测。没有将示教的腕目标传给策略。
         context = torch.cat(
             (
@@ -321,6 +350,8 @@ class CartesianObservation(ObservedKinematics):
         if self.profile is not None:
             self.reach[dock] = -box[dock, 1] - 0.50
             reach = torch.where(docked, self.reach, dock_radius - 0.52)
+            if self.placement is not None:
+                reach = reach + widen * lift
             # 附加量的列序依次为腕伸距、腕高、夹紧量、腕深、屈腕、横纵隙、
             # 箱心 y、进场线/角速度、箱心 x、分离轴净空、箱底高度、前臂滚转、预测净空。
             self.adjust = torch.cat(

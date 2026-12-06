@@ -1,11 +1,10 @@
 """仅用外部点云和本体感知运行训练好的单箱策略。"""
 
-from pathlib import Path
-
 import torch
 from rsl_rl.utils import resolve_callable
 from tensordict import TensorDict
 
+from .deployment import load_policy
 from .cloud import box_rotation, encode_pair
 from .model import build_model
 
@@ -17,11 +16,11 @@ class BoxController:
         """载入策略和机器人静态运动学。
 
         Args:
-            checkpoint: 本工程生成的受信任检查点路径。
+            checkpoint: 本工程生成的受信任检查点或部署 JSON 路径。
             worlds: 独立机器人实例数。
             device: PyTorch 推理设备。
         """
-        state = torch.load(Path(checkpoint), map_location="cpu", weights_only=False)
+        state = load_policy(checkpoint)
         self.device = torch.device(device)
         self.worlds = worlds
         self.cfg = state["config"]["ppo"]

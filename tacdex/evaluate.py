@@ -13,6 +13,7 @@ import torch
 import wandb
 from rsl_rl.algorithms import PPO
 
+from .deployment import load_policy
 from .cloud import box_rotation
 from . import source_revision
 from .env import BoxEnv
@@ -187,7 +188,7 @@ def render(trace, output, selected=None):
 def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
-    state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    state = load_policy(checkpoint)
     n = 24 if split == "fixed" else 96
     env = BoxEnv(
         n,

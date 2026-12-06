@@ -18,7 +18,7 @@ def run(checkpoint, destination, pose_file=None):
     Args:
         checkpoint: 提供学习策略权重的可信检查点。
         destination: 保存参数和逐轮碰撞、覆盖与成功计数的 JSON 路径。
-        pose_file: 首轮夹持参数搜索输出。提供时固定六个夹持参数，仅搜索四个运输参数。
+        pose_file: 上一阶段的搜索输出。六项夹持参数用于搜索运输参数，十项参数用于搜索末段放置参数。
     """
     torch.manual_seed(42)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
@@ -46,12 +46,18 @@ def run(checkpoint, destination, pose_file=None):
     skip = 384
     if pose_file is not None:
         pose = json.loads(pose_file.read_text())["profile"]
-        if len(pose) != 6:
-            raise ValueError("运输参数搜索需要已固定的六项夹持参数")
-        lower = e.ready.new_tensor([0.19, 0.48, 0.35, 0.025])
-        upper = e.ready.new_tensor([0.36, 1.0, 1.0, 0.2])
-        initial = [0.30, 0.8, 0.65, 0.06]
-        skip = 864
+        if len(pose) == 6:
+            lower = e.ready.new_tensor([0.19, 0.48, 0.35, 0.025])
+            upper = e.ready.new_tensor([0.36, 1.0, 1.0, 0.2])
+            initial = [0.30, 0.8, 0.65, 0.06]
+            skip = 864
+        elif len(pose) == 10:
+            lower = e.ready.new_tensor([0.015, 0.28, 0.08, 0.45])
+            upper = e.ready.new_tensor([0.125, 0.90, 0.28, 1.15])
+            initial = [0.075, 0.5, 0.16, 0.75]
+            skip = 2016
+        else:
+            raise ValueError("上一阶段输出应包含六项或十项控制参数")
     seq = torch.quasirandom.SobolEngine(len(initial), scramble=True, seed=42)
     indices = torch.cat(
         (torch.arange(16), torch.arange(32, 64), torch.arange(64, 80))
@@ -148,6 +154,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--pose", type=Path, help="已完成的六项夹持姿态搜索 JSON")
+    parser.add_argument("--pose", type=Path, help="上一阶段的夹持或运输配置 JSON")
     args = parser.parse_args()
     run(args.checkpoint, args.out, args.pose)

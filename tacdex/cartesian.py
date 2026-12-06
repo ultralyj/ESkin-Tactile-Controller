@@ -62,9 +62,13 @@ class CartesianObservation(ObservedKinematics):
             if value.ndim == 2 and value.shape[0] not in (1, len(self.yaw)):
                 raise ValueError("夹持参数的行数与环境个数不一致")
             if value.shape[-1] == 14:
+                if (value[..., 12] <= 0).any() or (value[..., 11:14] < 0).any():
+                    raise ValueError("放置减速距离须为正，速度与角度限幅须非负")
                 self.placement = value[..., 10:].expand(len(self.yaw), 4)
                 value = value[..., :10]
             if value.shape[-1] == 10:
+                if (value[..., 7:10] <= 0).any():
+                    raise ValueError("运输速度及每拍速度变化限幅须为正")
                 self.transport = value[..., 6:].expand(len(self.yaw), 4)
                 value = value[..., :6]
             if value.shape[-1] == 5:

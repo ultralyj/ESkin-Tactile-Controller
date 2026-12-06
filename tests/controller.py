@@ -38,7 +38,8 @@ def verify(checkpoint):
                 env.set_target(env.target_world.clone())
                 obs = env.get_observations()
             controller.set_target(env.target_world)
-            for _ in range(120):
+            steps = 600 if cfg["env"].get("grasp_profile") else 120
+            for _ in range(steps):
                 p = env.p
                 yaw = torch.atan2(p.rot[:, p.base, 1, 0], p.rot[:, p.base, 0, 0])
                 frame = box_rotation(yaw * 0, yaw * 0, yaw)

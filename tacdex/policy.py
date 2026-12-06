@@ -124,3 +124,26 @@ class FeedbackModel(MLPModel):
             self.distribution.update(mean)
             return self.distribution.sample()
         return self.distribution.deterministic_output(mean)
+
+
+class AnchoredCarryModel(CarryModel):
+    """在固定的神经网络示教先验上学习有界关节和底盘修正。"""
+
+    def __init__(self, *args, **kwargs):
+        import copy
+
+        super().__init__(*args, **kwargs)
+        self.base_mlp = copy.deepcopy(self.mlp).requires_grad_(False)
+        final = [m for m in self.mlp.modules() if isinstance(m, nn.Linear)][-1]
+        nn.init.zeros_(final.weight)
+        nn.init.zeros_(final.bias)
+        self.register_buffer(
+            "correction_limit", torch.tensor([0.075] * 12 + [0.25, 0.25])
+        )
+
+    def mean_action(self, features):
+        q = features[:, -47:-35] - self.home
+        angles = q / torch.where(q >= 0, self.upper - self.home, self.home - self.lower)
+        prior = self.base_mlp(features)
+        prior = torch.cat((prior[:, :12] + angles, prior[:, 12:]), 1)
+        return prior + self.correction_limit * self.mlp(features).tanh()

@@ -42,7 +42,7 @@ def tracking(path, config):
         return wandb.init(**options, mode="offline")
 
 
-def run(n, updates, path, resume=None, feedback=False):
+def run(n, updates, path, resume=None, feedback=False, anchor=False):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
         raise ValueError("并行环境数和新增 PPO 更新数都必须大于零")
@@ -61,6 +61,8 @@ def run(n, updates, path, resume=None, feedback=False):
     if feedback:
         use_geometry = "feedback"
     env = BoxEnv(n, seed, geometry=use_geometry)
+    env.terminate_on_success = False
+    env.cfg["terminate_on_success"] = False
     cfg = (
         copy.deepcopy(state["config"]["ppo"])
         if state and use_geometry
@@ -72,6 +74,12 @@ def run(n, updates, path, resume=None, feedback=False):
             cfg["obs_groups"][role] = ["geometry", "proprio", "reference"]
         cfg["actor"]["distribution_cfg"].update(init_std=0.018, std_range=[0.008, 0.05])
         cfg["algorithm"].update(learning_rate=0.00007, desired_kl=0.012)
+    if anchor:
+        if not state or state["config"]["env"].get("geometry") != "memory":
+            raise ValueError("需要带夹持记忆的示教初始化")
+        cfg["actor"]["class_name"] = "tacdex.policy:AnchoredCarryModel"
+        cfg["actor"]["distribution_cfg"].update(init_std=0.028, std_range=[0.012, 0.09])
+        cfg["algorithm"].update(learning_rate=0.0001, desired_kl=0.013)
     cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     config = dict(
@@ -90,7 +98,13 @@ def run(n, updates, path, resume=None, feedback=False):
     alg = PPO.construct_algorithm(obs, env, copy.deepcopy(cfg), env.device)
     first = 0
     if resume:
-        alg.load(state["algorithm"], load_cfg=None, strict=True)
+        if anchor:
+            weights = state["algorithm"]["actor_state_dict"]
+            alg.get_policy().base_mlp.load_state_dict(
+                {k[4:]: v for k, v in weights.items() if k.startswith("mlp.")}
+            )
+        else:
+            alg.load(state["algorithm"], load_cfg=None, strict=True)
         first = state["iteration"]
         history = path / "metrics.jsonl"
         if history.exists():
@@ -199,5 +213,6 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--feedback", action="store_true")
+    parser.add_argument("--anchor", action="store_true")
     args = parser.parse_args()
-    run(args.envs, args.updates, args.out, args.resume, args.feedback)
+    run(args.envs, args.updates, args.out, args.resume, args.feedback, args.anchor)

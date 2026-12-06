@@ -45,6 +45,7 @@ class BoxEnv:
             from .geometry import GraspMemory
 
             self.memory = GraspMemory(num_envs, device)
+        self.terminate_on_success = True
         self.geometry = geometry
         self.cfg["geometry"] = geometry
         self.rng = torch.Generator(device=device).manual_seed(seed)
@@ -290,8 +291,17 @@ class BoxEnv:
         # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
         shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
         shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
-        if self.feedback is not None:
-            shaping += 4 * lift * torch.exp(-0.8 * err)
+        if self.geometry in ("feedback", "memory"):
+            clearance = self.goal[:, 2] - (
+                self.goal_rot[:, 2].abs() * self.size / 2
+            ).sum(1)
+            support = torch.where(
+                clearance > 0.05,
+                (height / 0.07).clamp(0, 1),
+                torch.exp(-20 * height.clamp_min(0)),
+            )
+            shaping += 4 * support * torch.exp(-0.8 * err)
+
         reward = (
             shaping
             + self.prev_error
@@ -305,9 +315,10 @@ class BoxEnv:
         self.prev_error.copy_(err)
         self.prev_approach.copy_(approach)
         timeout = self.episode_length_buf >= self.max_episode_length
-        done = timeout | self.held | self.tipped
+        success_end = self.held & self.terminate_on_success
+        done = timeout | success_end | self.tipped
         extras = dict(
-            time_outs=timeout & ~self.held & ~self.tipped,
+            time_outs=timeout & ~success_end & ~self.tipped,
             metrics=dict(
                 error_m=raw,
                 log_error=err,

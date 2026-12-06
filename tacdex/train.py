@@ -42,7 +42,7 @@ def tracking(path, config):
         return wandb.init(**options, mode="offline")
 
 
-def run(n, updates, path, resume=None):
+def run(n, updates, path, resume=None, feedback=False):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
         raise ValueError("并行环境数和新增 PPO 更新数都必须大于零")
@@ -58,8 +58,20 @@ def run(n, updates, path, resume=None):
         torch.load(resume, map_location="cpu", weights_only=False) if resume else None
     )
     use_geometry = state["config"]["env"].get("geometry", False) if state else False
+    if feedback:
+        use_geometry = "feedback"
     env = BoxEnv(n, seed, geometry=use_geometry)
-    cfg = copy.deepcopy(state["config"]["ppo"]) if use_geometry else ppo_config(n)
+    cfg = (
+        copy.deepcopy(state["config"]["ppo"])
+        if state and use_geometry
+        else ppo_config(n)
+    )
+    if feedback and state is None:
+        for role in ("actor", "critic"):
+            cfg[role].update(class_name="tacdex.policy:FeedbackModel")
+            cfg["obs_groups"][role] = ["geometry", "proprio", "reference"]
+        cfg["actor"]["distribution_cfg"].update(init_std=0.018, std_range=[0.008, 0.05])
+        cfg["algorithm"].update(learning_rate=0.00007, desired_kl=0.012)
     cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     config = dict(
@@ -157,7 +169,9 @@ def run(n, updates, path, resume=None):
                 )
                 upload["latest_checkpoint"] = str(saved)
             if it % VIDEO_EVERY == 0:
-                movie = record_step(path / "videos", it, alg.get_policy(), cfg, env.geometry)
+                movie = record_step(
+                    path / "videos", it, alg.get_policy(), cfg, env.geometry
+                )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
             print(json.dumps(metrics), flush=True)
@@ -184,5 +198,6 @@ if __name__ == "__main__":
     parser.add_argument("--updates", type=int, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--feedback", action="store_true")
     args = parser.parse_args()
-    run(args.envs, args.updates, args.out, args.resume)
+    run(args.envs, args.updates, args.out, args.resume, args.feedback)

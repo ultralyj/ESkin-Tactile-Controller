@@ -74,10 +74,20 @@ class BoxEnv:
         self.ready = zeros(12).new_tensor(
             [-0.55, -1.3, -1.0, 0.0, 0.0, 0.0, 0.55, -1.3, -1.0, 0.0, 0.0, 0.0]
         )
+        self.feedback = None
+        self.cached = None
+        if geometry == "feedback":
+            from .feedback import ObservedFeedback
+
+            self.feedback = ObservedFeedback(
+                num_envs, device, self.p.host, self.ready, self.p.limits
+            )
         self.reset(self.ids)
 
     def reset(self, ids, cases=None):
         """重置指定世界；cases 可提供固定评估的尺寸、起点、目标和姿态。"""
+        if self.feedback is not None:
+            self.feedback.reset(ids)
         if self.memory is not None:
             self.memory.reset(ids)
         p, n = self.p, len(ids)
@@ -121,6 +131,7 @@ class BoxEnv:
         self._set_goal(ids, target, goal, rot)
 
     def _set_goal(self, ids, points, origin, rotation):
+        self.cached = None
         self.target_world[ids], self.goal[ids], self.goal_rot[ids] = (
             points,
             origin,
@@ -188,6 +199,8 @@ class BoxEnv:
     def get_observations(self):
         """取得两组独立箱面点及本体状态，以底盘的位置和偏航为共同参考。"""
         p = self.p
+        if self.cached is not None:
+            return self.cached
         pos, rot = p.pos[:, p.base], p.rot[:, p.base]
         yaw = torch.atan2(rot[:, 1, 0], rot[:, 0, 0])
         frame = box_rotation(yaw * 0, yaw * 0, yaw)
@@ -216,6 +229,18 @@ class BoxEnv:
             ),
             1,
         )
+        if self.feedback is not None:
+            features, reference = self.feedback.observe(clouds, proprio)
+            self.cached = TensorDict(
+                dict(
+                    cloud=clouds,
+                    geometry=features,
+                    proprio=proprio,
+                    reference=reference,
+                ),
+                batch_size=[self.num_envs],
+            )
+            return self.cached
         if self.geometry:
             from .geometry import box_features
 
@@ -242,6 +267,7 @@ class BoxEnv:
         delta = (a - self.previous).square().mean(1)
         self.previous.copy_(a)
         p.advance()
+        self.cached = None
         self.episode_length_buf += 1
         raw, err = self._error(self.ids)
         approach = self._approach(self.ids)
@@ -264,6 +290,8 @@ class BoxEnv:
         # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
         shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
         shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
+        if self.feedback is not None:
+            shaping += 4 * lift * torch.exp(-0.8 * err)
         reward = (
             shaping
             + self.prev_error

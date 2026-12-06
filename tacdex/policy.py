@@ -102,3 +102,25 @@ class CarryModel(MLPModel):
             self.distribution.update(output)
             return self.distribution.sample()
         return self.distribution.deterministic_output(output)
+
+
+class FeedbackModel(MLPModel):
+    """点云几何反馈上的残差 PPO，输出完整的 14 维绝对指令。"""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.distribution is not None:
+            final = [m for m in self.mlp.modules() if isinstance(m, nn.Linear)][-1]
+            nn.init.zeros_(final.weight)
+            nn.init.zeros_(final.bias)
+        self.register_buffer("scale", torch.tensor([0.04] * 12 + [0.12, 0.12]))
+
+    def forward(self, obs, masks=None, hidden_state=None, stochastic_output=False):
+        output = self.mlp(self.get_latent(obs))
+        if self.distribution is None:
+            return output
+        mean = obs["reference"] + self.scale * output.tanh()
+        if stochastic_output:
+            self.distribution.update(mean)
+            return self.distribution.sample()
+        return self.distribution.deterministic_output(mean)

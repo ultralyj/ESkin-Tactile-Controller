@@ -3,7 +3,7 @@
 import torch
 
 
-def box_features(cloud):
+def box_features(cloud, poses=False):
     """从 [B,2,128,6] 点及其最近邻对数位移生成策略特征，不读取物体真值。"""
     pts = cloud[..., :3].flatten(0, 1).contiguous()
     local = pts - pts.mean(1, keepdim=True)
@@ -34,9 +34,21 @@ def box_features(cloud):
     tensors = axes[:, :, :, None] * axes[:, :, None, :]
     signature = tensors[:, :, [0, 1, 2, 0, 0, 1], [0, 1, 2, 1, 2, 2]].flatten(1)
     vec = cloud[..., 3:].flatten(0, 1)
-    return torch.cat(
+    features = torch.cat(
         (center, lengths, signature, vec.mean(1), vec.amin(1), vec.amax(1)), 1
     ).reshape(len(cloud), -1)
+    if not poses:
+        return features
+    zaxis = axes[:, 2] * torch.where(axes[:, 2, 2:] >= 0, 1.0, -1.0)
+    xaxis = axes[:, 1]
+    yaxis = torch.linalg.cross(zaxis, xaxis)
+    frames = torch.stack((xaxis, yaxis, zaxis), dim=2)
+    return (
+        features,
+        center.reshape(-1, 2, 3),
+        lengths[:, [1, 0, 2]].reshape(-1, 2, 3),
+        frames.reshape(-1, 2, 3, 3),
+    )
 
 
 class GraspMemory:

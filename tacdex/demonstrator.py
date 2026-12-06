@@ -17,39 +17,77 @@ class Expert:
             [[p.host.body(f"{s}_link{i}").id for i in range(1, 7)] for s in "lr"],
             device=e.device,
         )
-        self.mode = torch.zeros_like(e.ids)
+        self.law = FeedbackLaw(e.num_envs, e.device, e.ready, p.limits)
+
+    def action(self):
+        """以可访问真值的仿真示教器产生训练标签。"""
+        e = self.e
+        p = e.p
+        return self.law.command(
+            p.q[:, p.arm_q].reshape(-1, 2, 6),
+            p.pos[:, p.base],
+            p.rot[:, p.base],
+            p.pos[:, p.box],
+            p.rot[:, p.box],
+            e.goal,
+            e.goal_rot,
+            e.size,
+            p.pos[:, self.bids],
+            p.rot[:, self.bids, :, -1],
+            p.rot[:, self.bids[:, 5]],
+        )
+
+
+class FeedbackLaw:
+    """双腕的闭环几何参照；允许用真实观测重建的位姿或示教真值驱动。"""
+
+    def __init__(self, n, device, ready, limits):
+        self.ready, self.limits = ready, limits
+        self.ids = torch.arange(n, device=device)
+        self.mode = torch.zeros(n, dtype=torch.long, device=device)
         self.tick = self.mode.clone()
-        self.grasp_center = torch.zeros_like(e.goal)
-        self.grasp_offset = torch.zeros_like(e.goal)
-        self.integral = torch.zeros_like(e.goal)
-        self.ang_integral = torch.zeros_like(e.goal)
-        self.hand_ref = torch.eye(3, device=e.device).repeat(e.num_envs, 2, 1, 1)
+        self.grasp_center = torch.zeros(n, 3, device=device)
+        self.grasp_offset = torch.zeros(n, 3, device=device)
+        self.integral = torch.zeros(n, 3, device=device)
+        self.ang_integral = torch.zeros(n, 3, device=device)
+        self.hand_ref = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.heading = torch.zeros_like(self.tick).float()
         self.yaw0 = self.heading.clone()
         self.clip = lambda x: x.clamp(-1.0, 1.0)
 
-    def action(self):
-        e = self.e
-        p = e.p
-        b = p.box
-        ix = e.ids
-        q = p.q[:, p.arm_q].reshape(-1, 2, 6)
-        base = p.pos[:, p.base]
-        R = p.rot[:, p.base]
+    def reset(self, ids):
+        for t in (
+            self.mode,
+            self.tick,
+            self.grasp_center,
+            self.grasp_offset,
+            self.integral,
+            self.ang_integral,
+            self.heading,
+            self.yaw0,
+        ):
+            t[ids] = 0
+        self.hand_ref[ids] = torch.eye(3, device=self.mode.device)
+
+    def command(
+        self, q, base, R, obj, objrot, desired_pos, desired_rot, size, links, axes, tipR
+    ):
+        """按估计状态生成 12 个绝对关节角与两路底盘速度的归一化参照。"""
+        ix = self.ids
         yaw = torch.atan2(R[:, 1, 0], R[:, 0, 0])
         frame = box_rotation(0 * yaw, 0 * yaw, yaw)
 
         def local(x):
             return ((x - base)[:, None] @ frame).squeeze(1)
 
-        box = local(p.pos[:, b])
+        box = local(obj)
         box[:, 2] += base[:, 2]
-        goal = local(e.goal)
+        goal = local(desired_pos)
         goal[:, 2] += base[:, 2]
-        relrot = frame.transpose(1, 2) @ p.rot[:, b]
+        relrot = frame.transpose(1, 2) @ objrot
         sel = relrot[:, 0, :2].abs().argmax(1)
         axis = relrot[ix, :, sel] * relrot[ix, 0, sel].sign()[:, None]
-        off = axis * e.size[ix, sel, None] / 2
+        off = axis * size[ix, sel, None] / 2
         # 从任意方向张开双臂接近；到位后暂时固定腕夹持坐标，避免追逐滑落的箱子。
         dock = (
             (self.mode == 0)
@@ -59,7 +97,7 @@ class Expert:
         self.grasp_center[dock] = box[dock]
         self.grasp_offset[dock] = off[dock]
         self.heading[dock] = yaw[dock]
-        byaw = torch.atan2(p.rot[:, b, 1, 0], p.rot[:, b, 0, 0])
+        byaw = torch.atan2(objrot[:, 1, 0], objrot[:, 0, 0])
         self.yaw0[dock] = byaw[dock]
         self.mode[dock] = 1
         self.tick[dock] = 0
@@ -86,20 +124,19 @@ class Expert:
             torch.stack((0.47 + 0 * yaw, 0 * yaw, 0 * yaw), 1),
             offset,
         )
-        height = p.pos[:, b, 2] - (p.rot[:, b, 2].abs() * e.size * 0.5).sum(1)
         lift = ((self.tick.float() - 70) / 50).clamp(0, 1) * (self.mode > 0)
-        land = e.goal[:, 2] - 0.5 * e.size[:, 2]
+        land = desired_pos[:, 2] - 0.5 * size[:, 2]
         cen[:, 2] += lift * land.clamp(0.12, 0.35)
         carry = (self.mode > 0) & (self.tick >= 120)
         # 稳定搬运时，先把差速底盘开到目标驻车点，再原地调整目标航向。
-        gyaw = torch.atan2(e.goal_rot[:, 1, 0], e.goal_rot[:, 0, 0])
+        gyaw = torch.atan2(desired_rot[:, 1, 0], desired_rot[:, 0, 0])
         dyaw = wrap(gyaw - self.yaw0)
         dyaw = 0.5 * torch.atan2((2 * dyaw).sin(), (2 * dyaw).cos())
         desired = self.heading + dyaw
         df = box_rotation(0 * yaw, 0 * yaw, desired)
-        park = e.goal[:, :2] - (df[:, :2, :2] @ self.grasp_center[:, :2, None]).squeeze(
-            -1
-        )
+        park = desired_pos[:, :2] - (
+            df[:, :2, :2] @ self.grasp_center[:, :2, None]
+        ).squeeze(-1)
         to_park = park - base[:, :2]
         dis = to_park.norm(dim=1)
         angle = wrap(torch.atan2(to_park[:, 1], to_park[:, 0]) + math.pi / 2 - yaw)
@@ -129,8 +166,8 @@ class Expert:
         cen[:, 2] += torch.where(carry, 0.9 * correction[:, 2].clamp(-0.06, 0.06), 0.0)
         # 转动夹持轴，补偿载荷绕竖直轴的微滑。
         sym = q.new_tensor([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
-        candidates = (e.goal_rot[:, None] * sym[None, :, None, :]) @ p.rot[
-            :, None, b
+        candidates = (desired_rot[:, None] * sym[None, :, None, :]) @ objrot[
+            :, None
         ].transpose(-1, -2)
         E = candidates[ix, candidates.diagonal(dim1=-2, dim2=-1).sum(-1).argmax(1)]
         vec = (
@@ -155,7 +192,7 @@ class Expert:
         zero = x * 0
         skew = torch.stack((zero, -z, y, z, zero, -x, -y, x, zero), 1).view(-1, 3, 3)
         turn = (
-            torch.eye(3, device=e.device)
+            torch.eye(3, device=q.device)
             + angle.sin()[:, None, None] * skew
             + (1 - angle.cos())[:, None, None] * (skew @ skew)
         )
@@ -163,8 +200,6 @@ class Expert:
         wrist = cen[:, None] + torch.stack((offset, -offset), 1)
         wrist[:, :, 2] -= base[:, None, 2]
         world = wrist @ frame.transpose(1, 2) + base[:, None]
-        links = p.pos[:, self.bids]
-        axes = p.rot[:, self.bids, :, -1]
         J = torch.cross(
             axes[:, :, :3], links[:, :, 5:6] - links[:, :, :3], dim=-1
         ).transpose(-1, -2)
@@ -172,13 +207,12 @@ class Expert:
         dq = (
             J.transpose(-1, -2)
             @ torch.linalg.solve(
-                J @ J.transpose(-1, -2) + torch.eye(3, device=e.device) * 0.0008, err
+                J @ J.transpose(-1, -2) + torch.eye(3, device=q.device) * 0.0008, err
             )
         ).squeeze(-1)
         pos_target = torch.cat(
             (q[:, :, :3] + dq.clamp(-0.4, 0.4), torch.zeros_like(q[:, :, 3:])), 2
         )
-        tipR = p.rot[:, self.bids[:, 5]]
         snap = (self.mode > 0) & (self.tick == 65)
         self.hand_ref[snap] = (frame.transpose(1, 2)[:, None] @ tipR)[snap]
         desired_R = (frame @ turn)[:, None] @ self.hand_ref
@@ -200,7 +234,7 @@ class Expert:
         delta = (
             full.transpose(-1, -2)
             @ torch.linalg.solve(
-                full @ full.transpose(-1, -2) + 0.0008 * torch.eye(6, device=e.device),
+                full @ full.transpose(-1, -2) + 0.0008 * torch.eye(6, device=q.device),
                 res,
             )
         ).squeeze(-1)
@@ -209,13 +243,15 @@ class Expert:
             q + delta.clamp(-0.4, 0.4),
             pos_target,
         ).flatten(1)
-        a = target - e.ready
+        a = target - self.ready
         self.tick += 1
         return torch.cat(
             (
                 a
                 / torch.where(
-                    a >= 0, p.limits[:, 1] - e.ready, e.ready - p.limits[:, 0]
+                    a >= 0,
+                    self.limits[:, 1] - self.ready,
+                    self.ready - self.limits[:, 0],
                 ),
                 v[:, None],
                 w[:, None],

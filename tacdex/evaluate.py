@@ -155,6 +155,10 @@ def evaluate(checkpoint, out, video=True):
     done = torch.zeros(24, device=env.device, dtype=torch.bool)
     ended = torch.full((24,), env.max_episode_length, device=env.device)
     record = {}
+    box_xy = env.p.pos[:, env.p.box, :2]
+    takeoff = box_xy.clone()
+    air_previous = torch.zeros_like(done)
+    max_carry = torch.zeros_like(ended, dtype=torch.float32)
     frames = []
     last_q = env.p.q.clone()
     with torch.inference_mode():
@@ -163,7 +167,15 @@ def evaluate(checkpoint, out, video=True):
             active = ~done
             if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
                 raise RuntimeError("评估物理溢出或状态异常")
+            # 只累计同一段连续离地超过 5 cm 的水平净位移，落地即重置段起点。
+            air = extra["metrics"]["height_m"] > .05
+            takeoff = torch.where((air & ~air_previous)[:, None], box_xy, takeoff)
+            distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.)
+            max_carry = torch.maximum(max_carry, distance)
+            air_previous = air
             for key, arr in {
+                "airborne_travel_m": max_carry,
+                "carried_to_goal": env.held & (max_carry >= .50),
                 **extra["metrics"],
                 **{
                     k: getattr(env, k)
@@ -207,6 +219,8 @@ def evaluate(checkpoint, out, video=True):
                 "max_travel",
                 "error_m",
                 "log_error",
+                "airborne_travel_m",
+                "carried_to_goal",
             )
         }
         summary[label]["count"] = len(items)

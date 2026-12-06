@@ -16,7 +16,8 @@ def verify(checkpoint):
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
     cfg = state["config"]
     env = BoxEnv(
-        16, seed=42, auto_reset=False, geometry=cfg["env"].get("geometry", False)
+        16, seed=42, auto_reset=False, geometry=cfg["env"].get("geometry", False),
+        grasp_profile=cfg["env"].get("grasp_profile"),
     )
     controller = BoxController(checkpoint, 16, env.device)
     obs = env.get_observations()

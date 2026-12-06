@@ -55,6 +55,57 @@ class CartesianObservation(ObservedKinematics):
         self.anchor_yaw[ids] = self.heading[ids] = 0
         self.wrist_frame[ids] = torch.eye(3, device=self.yaw.device)
 
+    def _park_at_face(self, box, rel, size, frame, to_local):
+        """用箱面法线引导差速底盘进场，两臂沿箱侧合拢。"""
+        # 在首次观测时选择朝向机器人的箱面，将其外法线保存在里程计系。
+        # 箱面正对底盘时，两小臂可贴合一对平行侧面，箱角也更少扫过车体。
+        direction = torch.nn.functional.normalize(-box[:, :2], dim=1)
+        alignment = (direction[:, :, None] * rel[:, :2, :2]).sum(1)
+        face = alignment.abs().argmax(1)
+        normal = rel[self.ids, :2, face] * alignment[self.ids, face, None].sign()
+        normal = torch.nn.functional.normalize(normal, dim=1)
+        initial = self.approach_normal.norm(dim=1) < 0.5
+        measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
+        self.approach_normal = torch.where(initial[:, None], measured, self.approach_normal)
+        normal = (to_local[:, :2, :2] @ self.approach_normal[:, :, None]).squeeze(2)
+        depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
+        dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
+        waypoint = box[:, :2] + normal * dock_radius[:, None]
+        tangent = torch.stack((-normal[:, 1], normal[:, 0]), 1)
+        cross_track = (tangent * waypoint).sum(1)
+        axial = (-normal * waypoint).sum(1)
+        staging = waypoint + 0.34 * normal
+        self.on_approach |= (staging.norm(dim=1) < 0.11) | (
+            (cross_track.abs() < 0.07) & (axial >= -0.03)
+        )
+        aim = torch.where(self.on_approach[:, None], box[:, :2], staging)
+        heading_wp = torch.atan2(aim[:, 0], -aim[:, 1])
+        distance_wp = torch.where(
+            self.on_approach, box[:, :2].norm(dim=1) - dock_radius, staging.norm(dim=1)
+        )
+        approach_speed = (5.0 * distance_wp).clamp(-0.4, 1) * (1 - heading_wp.abs() * 1.7).clamp(0, 1)
+        approach_turn = (3.5 * heading_wp).clamp(-1, 1)
+        dock = (self.ticks < 0) & self.on_approach & (distance_wp.abs() < 0.040) & (heading_wp.abs() < 0.068)
+        return dock_radius, dock, approach_speed, approach_turn
+
+    def _chassis_clearance(self, box, rel, size):
+        """从点云估计箱底高度、水平间隙和 160 ms 后的接近余量，单位 m。"""
+        # 用当前点云拟合的箱体支撑半径和底盘外包围矩形估计平面净空。
+        extent = (rel[:, :2].abs() * size[:, None]).sum(2) / 2
+        gaps = box[:, :2].abs() - extent - box.new_tensor([0.20, 0.28])
+        measured_bottom = box[:, 2] - (rel[:, 2].abs() * size).sum(1) / 2
+        # 采用车轴及箱面水平法线作为分离轴，消除斜对角时投影重叠的假警。
+        axes_xy = torch.nn.functional.normalize(rel[:, :2, :2], dim=1)
+        box_support = ((axes_xy.transpose(1, 2) @ rel[:, :2]).abs() * size[:, None]).sum(2) / 2
+        chassis_support = (axes_xy.abs() * box.new_tensor([0.20, 0.28])[None, :, None]).sum(1)
+        face_gaps = (box[:, :2, None] * axes_xy).sum(1).abs() - box_support - chassis_support
+        separation = torch.maximum(gaps.amax(1), face_gaps.amax(1))
+        rate = torch.nan_to_num((separation - self.previous_gap) / 0.02).clamp(-1.5, 1.5)
+        self.gap_rate = 0.65 * self.gap_rate + 0.35 * rate
+        self.previous_gap = separation
+        forecast = separation + 0.16 * self.gap_rate.clamp(max=0)
+        return gaps, separation, measured_bottom, forecast
+
     def observe(self, cloud, proprio):
         """输出底盘偏航系几何特征和双腕雅可比逆映射，位置单位为米。"""
         shape, state = self.measure(cloud, proprio)
@@ -84,49 +135,10 @@ class CartesianObservation(ObservedKinematics):
         half_side = axis * size[self.ids, axis_id, None] / 2
         dock_radius = 0.52
         if self.profile is not None:
-            # 用当前点云拟合的箱体支撑半径和底盘外包围矩形估计平面净空。
-            extent = (rel[:, :2].abs() * size[:, None]).sum(2) / 2
-            gaps = box[:, :2].abs() - extent - box.new_tensor([0.20, 0.28])
-            # 在首次观测时选择朝向机器人的箱面，将其外法线保存在里程计系。
-            # 箱面正对底盘时，两小臂可贴合一对平行侧面，箱角也更少扫过车体。
-            direction = torch.nn.functional.normalize(-box[:, :2], dim=1)
-            alignment = (direction[:, :, None] * rel[:, :2, :2]).sum(1)
-            face = alignment.abs().argmax(1)
-            normal = rel[self.ids, :2, face] * alignment[self.ids, face, None].sign()
-            normal = torch.nn.functional.normalize(normal, dim=1)
-            initial = self.approach_normal.norm(dim=1) < 0.5
-            measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
-            self.approach_normal = torch.where(initial[:, None], measured, self.approach_normal)
-            normal = (to_local[:, :2, :2] @ self.approach_normal[:, :, None]).squeeze(2)
-            depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
-            dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
-            waypoint = box[:, :2] + normal * dock_radius[:, None]
-            tangent = torch.stack((-normal[:, 1], normal[:, 0]), 1)
-            cross_track = (tangent * waypoint).sum(1)
-            axial = (-normal * waypoint).sum(1)
-            staging = waypoint + 0.34 * normal
-            self.on_approach |= (staging.norm(dim=1) < 0.11) | (
-                (cross_track.abs() < 0.07) & (axial >= -0.03)
+            dock_radius, dock, approach_speed, approach_turn = self._park_at_face(
+                box, rel, size, frame, to_local
             )
-            aim = torch.where(self.on_approach[:, None], box[:, :2], staging)
-            heading_wp = torch.atan2(aim[:, 0], -aim[:, 1])
-            distance_wp = torch.where(
-                self.on_approach, box[:, :2].norm(dim=1) - dock_radius, staging.norm(dim=1)
-            )
-            approach_speed = (5.0 * distance_wp).clamp(-0.4, 1) * (1 - heading_wp.abs() * 1.7).clamp(0, 1)
-            approach_turn = (3.5 * heading_wp).clamp(-1, 1)
-            dock = (self.ticks < 0) & self.on_approach & (distance_wp.abs() < 0.040) & (heading_wp.abs() < 0.068)
-            measured_bottom = box[:, 2] - (rel[:, 2].abs() * size).sum(1) / 2
-            # 采用车轴及箱面水平法线作为分离轴，消除斜对角时投影重叠的假警。
-            axes_xy = torch.nn.functional.normalize(rel[:, :2, :2], dim=1)
-            box_support = ((axes_xy.transpose(1, 2) @ rel[:, :2]).abs() * size[:, None]).sum(2) / 2
-            chassis_support = (axes_xy.abs() * box.new_tensor([0.20, 0.28])[None, :, None]).sum(1)
-            face_gaps = (box[:, :2, None] * axes_xy).sum(1).abs() - box_support - chassis_support
-            separation = torch.maximum(gaps.amax(1), face_gaps.amax(1))
-            rate = torch.nan_to_num((separation - self.previous_gap) / 0.02).clamp(-1.5, 1.5)
-            self.gap_rate = 0.65 * self.gap_rate + 0.35 * rate
-            self.previous_gap = separation
-            forecast = separation + 0.16 * self.gap_rate.clamp(max=0)
+            gaps, separation, measured_bottom, forecast = self._chassis_clearance(box, rel, size)
         else:
             dock = (
                 (self.ticks < 0)
@@ -243,6 +255,8 @@ class CartesianObservation(ObservedKinematics):
         if self.profile is not None:
             self.reach[dock] = -box[dock, 1] - 0.50
             reach = torch.where(docked, self.reach, dock_radius - 0.52)
+            # 附加量的列序依次为腕伸距、腕高、夹紧量、腕深、屈腕、横纵隙、
+            # 箱心 y、进场线/角速度、箱心 x、分离轴净空、箱底高度、前臂滚转、预测净空。
             self.adjust = torch.cat(
                 (reach[:, None], self.profile[:, 1:5], gaps, box[:, 1:2],
                  approach_speed[:, None], approach_turn[:, None], box[:, :1], separation[:, None], measured_bottom[:, None], self.profile[:, 5:6], forecast[:, None]), 1

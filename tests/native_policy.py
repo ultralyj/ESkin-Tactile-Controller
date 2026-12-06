@@ -106,6 +106,7 @@ def evaluate(checkpoint, cases, destination, device):
     groups = surface_groups(model)
     loads = np.zeros((1000, n, len(GROUPS), 2))
     in_air = np.zeros((1000, n), bool)
+    xy_trace = np.zeros((1000, n, 2))
     armor_area = np.zeros((1000, n))
     rows = [None] * n
     for tick in range(1000):
@@ -164,6 +165,7 @@ def evaluate(checkpoint, cases, destination, device):
             mujoco.mj_kinematics(m, d)
             center = d.xpos[box]
             orientation = d.xmat[box].reshape(3, 3)
+            xy_trace[tick, i] = center[:2]
             height = center[2] - np.abs(orientation[2]) @ (size[i] / 2)
             if height > 0.05:
                 if not airborne_steps[i]:
@@ -258,8 +260,34 @@ def evaluate(checkpoint, cases, destination, device):
                 worlds[i][0].body_mass[box] * 9.81,
             )
         )
+        # 原生引擎以每拍两侧实际承载截取连续段，从段首向目标的投影独立计程。
+        load = loads[:steps, i]
+        dual = (load[:, 0, 0] + load[:, 2, 0] > 2e-5) & (
+            load[:, 1, 0] + load[:, 3, 0] > 2e-5
+        )
+        held = np.r_[False, in_air[:steps, i] & dual, False]
+        best = 0.0
+        weight = worlds[i][0].body_mass[box] * 9.81
+        for t0, t1 in np.flatnonzero(held[1:] != held[:-1]).reshape(-1, 2):
+            forces = load[t0:t1].cumsum(0)
+            supported = forces[:, :5, 1].sum(1) >= 0.8 * weight * 0.02 * np.arange(
+                1, t1 - t0 + 1
+            )
+            supported &= forces[:, :5, 0].sum(1) >= 0.9 * forces[:, :8, 0].sum(1)
+            net = (xy_trace[t0:t1, i] - xy_trace[t0, i]) @ direction[i]
+            best = max(best, float(net[supported].max(initial=0)))
+        row.update(
+            armor_progress_m=best,
+            armor_transport=bool(
+                best >= 0.5
+                and not (
+                    row["endpoint_loaded"] or row["chassis_touched"] or row["tipped"]
+                )
+            ),
+        )
     payload = {
         "armor_carry": sum(r["armor_carry"] for r in rows),
+        "armor_transport": sum(r["armor_transport"] for r in rows),
         "endpoint_incidents": sum(r["endpoint_loaded"] for r in rows),
         "mujoco": mujoco.__version__,
         "checkpoint": str(checkpoint),

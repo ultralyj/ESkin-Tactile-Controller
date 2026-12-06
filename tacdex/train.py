@@ -43,7 +43,14 @@ def tracking(path, config):
 
 
 def run(
-    n, updates, path, resume=None, feedback=False, anchor=False, alignment_reward=False
+    n,
+    updates,
+    path,
+    resume=None,
+    feedback=False,
+    anchor=False,
+    alignment_reward=False,
+    grasp_reward=False,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -65,7 +72,16 @@ def run(
     alignment_reward = alignment_reward or bool(
         state and state["config"]["env"].get("alignment_reward")
     )
-    env = BoxEnv(n, seed, geometry=use_geometry, alignment_reward=alignment_reward)
+    grasp_reward = grasp_reward or bool(
+        state and state["config"]["env"].get("grasp_reward")
+    )
+    env = BoxEnv(
+        n,
+        seed,
+        geometry=use_geometry,
+        alignment_reward=alignment_reward or grasp_reward,
+        grasp_reward=grasp_reward,
+    )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
     cfg = (
@@ -220,6 +236,7 @@ if __name__ == "__main__":
     parser.add_argument("--feedback", action="store_true")
     parser.add_argument("--anchor", action="store_true")
     parser.add_argument("--alignment-reward", action="store_true")
+    parser.add_argument("--grasp-reward", action="store_true")
     args = parser.parse_args()
     run(
         args.envs,
@@ -229,4 +246,5 @@ if __name__ == "__main__":
         args.feedback,
         args.anchor,
         args.alignment_reward,
+        args.grasp_reward,
     )

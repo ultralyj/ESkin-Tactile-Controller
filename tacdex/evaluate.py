@@ -195,6 +195,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         auto_reset=False,
         geometry=state["config"]["env"].get("geometry", False),
         alignment_reward=state["config"]["env"].get("alignment_reward", False),
+        monitor_contacts=True,
     )
     cases = (
         fixed_cases(env)
@@ -225,6 +226,11 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     done = torch.zeros(n, device=env.device, dtype=torch.bool)
     ended = torch.full((n,), env.max_episode_length, device=env.device)
     record = {}
+    air_steps = torch.zeros_like(ended)
+    grasp_steps = torch.zeros_like(ended)
+    area_sum = torch.zeros(n, device=env.device)
+    hits = torch.zeros_like(ended)
+    contact_trace = torch.empty(env.max_episode_length, n, 2, device=env.device)
     box_xy = env.p.pos[:, env.p.box, :2]
     takeoff = box_xy.clone()
     travel_axis = torch.nn.functional.normalize(
@@ -263,6 +269,13 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 raise RuntimeError("评估物理溢出或状态异常")
             # 只累计同一段连续离地超过 5 cm 的水平净位移，落地即重置段起点。
             air = extra["metrics"]["height_m"] > 0.05
+            area = extra["metrics"]["bilateral_area_cm2"]
+            hit = extra["metrics"]["chassis_hit"].bool()
+            contact_trace[step] = torch.stack((hit.float(), area), 1)
+            air_steps += (active & air).long()
+            grasp_steps += (active & air & (area > 0)).long()
+            area_sum += active * air * area
+            hits += (active & hit).long()
             takeoff = torch.where((air & ~air_previous)[:, None], box_xy, takeoff)
             distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.0)
             max_carry = torch.maximum(max_carry, distance)
@@ -302,6 +315,13 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 env.streak > 0, both_steps + ((left > 0) & (right > 0)).long(), 0
             )
             for key, arr in {
+                "chassis_touched": hits > 0,
+                "chassis_contact_steps": hits,
+                "clear_carry": carried_to_goal & (hits == 0),
+                "air_area_cm2": area_sum / air_steps.clamp_min(1),
+                "grasp_area_cm2": area_sum / grasp_steps.clamp_min(1),
+                "air_steps": air_steps,
+                "air_grasp_steps": grasp_steps,
                 "airborne_travel_m": max_carry,
                 "carried_to_goal": carried_to_goal,
                 "signed_airborne_progress_m": torch.where(air, progress, 0.0),
@@ -354,6 +374,10 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 "max_travel",
                 "error_m",
                 "log_error",
+                "clear_carry",
+                "chassis_touched",
+                "air_area_cm2",
+                "grasp_area_cm2",
                 "airborne_travel_m",
                 "carried_to_goal",
             )
@@ -379,6 +403,8 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         scoring_points=env.template.cpu().numpy(),
         start=cases[1].cpu().numpy(),
         scoring_goal=env.score_world.cpu().numpy(),
+        chassis_hit_50hz=contact_trace[: step + 1, :, 0].cpu().numpy().astype(bool),
+        bilateral_area_cm2_50hz=contact_trace[: step + 1, :, 1].cpu().numpy(),
         box_pose_50hz=poses[: step + 1].cpu().numpy(),
         arm_contact_50hz=support[: step + 1].cpu().numpy(),
     )

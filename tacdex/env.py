@@ -33,6 +33,8 @@ class BoxEnv:
         device="cuda:0",
         geometry=False,
         alignment_reward=False,
+        grasp_reward=False,
+        monitor_contacts=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -55,7 +57,11 @@ class BoxEnv:
         self.geometry = geometry
         self.cfg["geometry"] = geometry
         self.rng = torch.Generator(device=device).manual_seed(seed)
-        self.p = Physics(num_envs, device)
+        self.cfg["grasp_reward"] = grasp_reward
+        self.p = Physics(
+            num_envs, device, monitor_contacts=monitor_contacts or grasp_reward
+        )
+        self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
         self.ids = torch.arange(num_envs, device=device)
 
         def zeros(*shape, dtype=torch.float):
@@ -108,6 +114,7 @@ class BoxEnv:
             self.feedback.reset(ids)
         if self.memory is not None:
             self.memory.reset(ids)
+        self.chassis_touched[ids] = False
         p, n = self.p, len(ids)
         u = torch.rand(n, 12, generator=self.rng, device=self.device)
         size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
@@ -346,14 +353,33 @@ class BoxEnv:
             - 0.0002 * delta
             - 0.5 * self.tipped
         )
+        contact_metrics = {}
+        if p.grasp is not None:
+            hit = p.grasp.hit_t.bool()
+            first_hit = hit & ~self.chassis_touched
+            self.chassis_touched |= hit
+            area = p.grasp.coverage()
+            contact_metrics = {"chassis_hit": hit.float(), "bilateral_area_cm2": area}
+            if self.cfg["grasp_reward"]:
+                # 只有当前左右臂确实受力时才有覆盖收益。趋近目标的箱子收益更高。
+                coverage = (area / 32.0).clamp(0, 1)
+                reward += (
+                    0.025
+                    * coverage
+                    * (0.2 + 0.8 * torch.exp(-err))
+                    * (~self.chassis_touched)
+                )
+                reward -= 2.0 * first_hit + 0.05 * hit
         self.prev_error.copy_(err)
         self.prev_approach.copy_(approach)
         timeout = self.episode_length_buf >= self.max_episode_length
         success_end = self.held & self.terminate_on_success
-        done = timeout | success_end | self.tipped
+        unsafe_end = self.chassis_touched & self.cfg["grasp_reward"] & self.auto_reset
+        done = timeout | success_end | self.tipped | unsafe_end
         extras = dict(
-            time_outs=timeout & ~success_end & ~self.tipped,
+            time_outs=timeout & ~success_end & ~self.tipped & ~unsafe_end,
             metrics=dict(
+                **contact_metrics,
                 error_m=raw,
                 log_error=err,
                 height_m=height,
@@ -372,6 +398,7 @@ class BoxEnv:
                     "tipped",
                     "max_height",
                     "max_travel",
+                    "chassis_touched",
                 )
             }
             if p.history_t[ids].any():

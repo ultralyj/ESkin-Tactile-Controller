@@ -25,7 +25,7 @@ def _track_overflow(overflow: wp.array[int], history: wp.array[int]):
 class Physics:
     """管理独立的刚体世界、箱体物性和 2 ms 子步。"""
 
-    def __init__(self, n, device="cuda:0"):
+    def __init__(self, n, device="cuda:0", monitor_contacts=False):
         wp.init()
         wp.set_device(device)
         self.wp_stream = wp.Stream(device)
@@ -75,10 +75,18 @@ class Physics:
         self.rate = rate
         self.wtargets = wp.from_torch(self.targets)
 
+        self.grasp = None
+        if monitor_contacts:
+            from .grasp_contact import GraspContacts
+
+            self.grasp = GraspContacts(self)
+
         # 捕获同一个子步，十次重放期间每步都更新限速位置指令。
         def substep():
             wp.launch(_servo, (n, 12), [self.wtargets, self.d.ctrl, rate])
             mjw.step(self.m, self.d)
+            if self.grasp is not None:
+                self.grasp.substep()
             wp.launch(_track_overflow, n, [self.d.overflow, self.history])
 
         substep()
@@ -135,6 +143,8 @@ class Physics:
 
     def advance(self, substeps=10):
         """推进指定个数的 2 ms 物理子步。"""
+        if self.grasp is not None:
+            self.grasp.hit.zero_()
         for _ in range(substeps):
             wp.capture_launch(self.graph)
         self.refresh()

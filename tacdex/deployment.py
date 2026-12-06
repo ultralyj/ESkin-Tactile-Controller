@@ -47,13 +47,32 @@ def load_policy(path):
     if path.suffix.lower() != ".json":
         return torch.load(path, map_location="cpu", weights_only=False)
     spec = json.loads(path.read_text())
-    if spec.get("format") != "tacdex-box-controller-v1":
+    if spec.get("format") not in (
+        "tacdex-box-controller-v1",
+        "tacdex-armor-controller-v1",
+    ):
         raise ValueError("部署配置格式无法识别")
     checkpoint = path.parent / spec["checkpoint"]
     with checkpoint.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != spec["sha256"]:
             raise ValueError("部署配置与检查点校验值不一致")
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    if spec["format"] == "tacdex-armor-controller-v1":
+        env = state["config"]["env"]
+        trained = env.get("armor_profile") or []
+        calibrated = spec["armor_profile"]
+        if (
+            len(trained) != 15
+            or len(calibrated) != 15
+            or not all(math.isfinite(x) for x in calibrated)
+            or not all(
+                math.isclose(x, y, abs_tol=1e-6)
+                for x, y in zip(trained[6:], calibrated[6:])
+            )
+        ):
+            raise ValueError("盔甲标定须来自同一末段控制器，只允许调整六维抱持姿态")
+        env["armor_profile"] = calibrated
+        return state
     profile = spec["grasp_profile"]
     if len(profile) != 14 or not all(math.isfinite(x) for x in profile):
         raise ValueError("放置标定需要十四个有限参数")
@@ -66,15 +85,18 @@ def load_policy(path):
     return state
 
 
-def export(checkpoint, fit, output):
+def export(checkpoint, fit, output, armor=False):
     """绑定指定权重与开发场景中选定的十四维控制参数，写入部署 JSON。
 
     Args:
         checkpoint: 以十维夹持及运输参数训练的可信检查点。
         fit: 可选标定 JSON，profile 含十四项控制参数。为空时使用已冻结的默认标定。
         output: 输出配置路径。权重沿用原文件，配置内保存相对位置。
+        armor: 从十五维开发集结果绑定前臂甲夹持姿态。
     """
     checkpoint, output = Path(checkpoint), Path(output)
+    if armor and fit is None:
+        raise ValueError("盔甲部署导出需要已选定的标定文件")
     profile = (
         json.loads(Path(fit).read_text())["profile"]
         if fit is not None
@@ -84,12 +106,12 @@ def export(checkpoint, fit, output):
     with checkpoint.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
     spec = dict(
-        format="tacdex-box-controller-v1",
+        format="tacdex-armor-controller-v1" if armor else "tacdex-box-controller-v1",
         checkpoint=os.path.relpath(checkpoint, output.parent),
         sha256=digest,
-        grasp_profile=profile,
         calibration_git=source_revision(),
     )
+    spec["armor_profile" if armor else "grasp_profile"] = profile
     with NamedTemporaryFile(
         "w", dir=output.parent, suffix=".json", delete=False
     ) as stream:
@@ -108,5 +130,6 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("fit", type=Path, nargs="?")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--armor", action="store_true", help="绑定盔甲抓取姿态")
     args = parser.parse_args()
-    export(args.checkpoint, args.fit, args.out)
+    export(args.checkpoint, args.fit, args.out, args.armor)

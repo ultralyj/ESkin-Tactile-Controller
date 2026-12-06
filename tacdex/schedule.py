@@ -54,7 +54,7 @@ def checkpoint_step(folder, iteration, state, wandb_dir=None):
     return path
 
 
-def record_step(folder, iteration, model, config):
+def record_step(folder, iteration, model, config, geometry=False):
     """将本次更新后的 actor 通过内存传给独立渲染进程。"""
     if iteration <= 0 or iteration % VIDEO_EVERY:
         return None
@@ -63,6 +63,7 @@ def record_step(folder, iteration, model, config):
     torch.save(
         dict(
             iteration=iteration,
+            geometry=geometry,
             weights=model.state_dict(),
             actor_config=config["actor"],
             groups=config["obs_groups"],

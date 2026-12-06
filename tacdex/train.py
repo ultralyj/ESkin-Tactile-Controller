@@ -157,7 +157,7 @@ def run(n, updates, path, resume=None):
                 )
                 upload["latest_checkpoint"] = str(saved)
             if it % VIDEO_EVERY == 0:
-                movie = record_step(path / "videos", it, alg.get_policy(), cfg)
+                movie = record_step(path / "videos", it, alg.get_policy(), cfg, env.geometry)
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
             print(json.dumps(metrics), flush=True)

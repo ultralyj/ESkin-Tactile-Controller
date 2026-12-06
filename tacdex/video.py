@@ -38,6 +38,23 @@ def record(payload, dest):
     actor = model_cls(obs, payload["groups"], "actor", 14, **args).to(env.device)
     actor.load_state_dict(payload["weights"])
     actor.eval()
+    # 先完整执行策略并复制每帧的真实观测，再创建 EGL 上下文渲染。
+    frames = []
+    with torch.inference_mode():
+        for tick in range(env.max_episode_length):
+            if tick % 2 == 0:
+                frames.append(
+                    (
+                        tick,
+                        env.p.q[0].cpu().numpy().copy(),
+                        obs["cloud"][0, 0, :, :3].cpu().numpy().copy(),
+                    )
+                )
+            obs, _, done, _ = env.step(actor(obs))
+            if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
+                raise RuntimeError("录像回合出现约束溢出或非有限状态")
+            if done.item():
+                break
     m = env.p.host
     d = mujoco.MjData(m)
     cam = mujoco.MjvCamera()
@@ -52,9 +69,9 @@ def record(payload, dest):
     blue = np.array([0.1, 0.7, 1, 0.95], np.float32)
     red = np.array([1, 0.2, 0.1, 0.9], np.float32)
     target = env.target_world[0].cpu().numpy().astype(float)
+    target_center = goal[0].cpu().numpy().astype(float)
     with (
         mujoco.Renderer(m, height=480, width=640) as renderer,
-        torch.inference_mode(),
         subprocess.Popen(
             [
                 "ffmpeg",
@@ -82,56 +99,49 @@ def record(payload, dest):
             stdin=subprocess.PIPE,
         ) as pipe,
     ):
-        for tick in range(env.max_episode_length):
-            if tick % 2 == 0:
-                d.qpos[:] = env.p.q[0].cpu().numpy()
-                mujoco.mj_kinematics(m, d)
-                renderer.update_scene(d, camera=cam)
-                scene = renderer.scene
-                r = d.xmat[env.p.base].reshape(3, 3)
-                yaw = np.arctan2(r[1, 0], r[0, 0])
-                c, s = np.cos(yaw), np.sin(yaw)
-                frame = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-                current = (
-                    obs["cloud"][0, 0, :, :3].cpu().numpy() @ frame.T
-                    + d.xpos[env.p.base]
-                )
-                for pts, color in ((current, blue), (target, red)):
-                    for v in pts:
-                        g = scene.geoms[scene.ngeom]
-                        mujoco.mjv_initGeom(g, sphere, radius, v, identity, color)
-                        scene.ngeom += 1
-                for axis, color in zip(np.eye(3), np.eye(3)):
+        for tick, qpos, sample in frames:
+            d.qpos[:] = qpos
+            mujoco.mj_kinematics(m, d)
+            renderer.update_scene(d, camera=cam)
+            scene = renderer.scene
+            r = d.xmat[env.p.base].reshape(3, 3)
+            yaw = np.arctan2(r[1, 0], r[0, 0])
+            c, s = np.cos(yaw), np.sin(yaw)
+            frame = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+            current = sample @ frame.T + d.xpos[env.p.base]
+            for pts, color in ((current, blue), (target, red)):
+                for v in pts:
                     g = scene.geoms[scene.ngeom]
-                    mujoco.mjv_initGeom(
-                        g,
-                        mujoco.mjtGeom.mjGEOM_CAPSULE,
-                        np.zeros(3),
-                        np.zeros(3),
-                        identity,
-                        np.r_[color, 1].astype(np.float32),
-                    )
-                    origin = goal[0].cpu().numpy().astype(float)
-                    mujoco.mjv_connector(
-                        g,
-                        mujoco.mjtGeom.mjGEOM_CAPSULE,
-                        0.002,
-                        origin,
-                        origin + 0.08 * axis,
-                    )
+                    mujoco.mjv_initGeom(g, sphere, radius, v, identity, color)
                     scene.ngeom += 1
-                im = Image.fromarray(renderer.render())
-                ImageDraw.Draw(im).text(
-                    (10, 10),
-                    f"iter {payload['iteration']}   {tick / 50:.2f}s   blue: current    red: goal",
-                    fill="white",
-                    stroke_width=1,
-                    stroke_fill="black",
+            for axis, color in zip(np.eye(3), np.eye(3)):
+                g = scene.geoms[scene.ngeom]
+                mujoco.mjv_initGeom(
+                    g,
+                    mujoco.mjtGeom.mjGEOM_CAPSULE,
+                    np.zeros(3),
+                    np.zeros(3),
+                    identity,
+                    np.r_[color, 1].astype(np.float32),
                 )
-                pipe.stdin.write(np.asarray(im).tobytes())
-            obs, _, done, _ = env.step(actor(obs))
-            if done.item():
-                break
+                origin = target_center
+                mujoco.mjv_connector(
+                    g,
+                    mujoco.mjtGeom.mjGEOM_CAPSULE,
+                    0.002,
+                    origin,
+                    origin + 0.08 * axis,
+                )
+                scene.ngeom += 1
+            im = Image.fromarray(renderer.render())
+            ImageDraw.Draw(im).text(
+                (10, 10),
+                f"iter {payload['iteration']}   {tick / 50:.2f}s   blue: current    red: goal",
+                fill="white",
+                stroke_width=1,
+                stroke_fill="black",
+            )
+            pipe.stdin.write(np.asarray(im).tobytes())
         pipe.stdin.close()
         if pipe.wait() != 0:
             raise RuntimeError("ffmpeg 录像未完成")

@@ -56,7 +56,12 @@ class Physics:
             "dof_invweight0",
         )
         self.m = mjw.put_model(m, batch_sizes=dict.fromkeys(fields, n))
-        self.d = mjw.make_data(m, nworld=n, nconmax=72, nccdmax=72, njmax=256)
+        # 批量世界可共享接触池；单世界录像需独立容纳两臂同时夹持的峰值。
+        contacts = 256 if n == 1 else 72
+        constraints = 768 if n == 1 else 256
+        self.d = mjw.make_data(
+            m, nworld=n, nconmax=contacts, nccdmax=contacts, njmax=constraints
+        )
         self.fields = {k: wp.to_torch(getattr(self.m, k)) for k in fields}
         self.q, self.v, self.ctrl = (
             wp.to_torch(getattr(self.d, k)) for k in ("qpos", "qvel", "ctrl")

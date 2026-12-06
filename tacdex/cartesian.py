@@ -455,9 +455,9 @@ def decode(plan, kin, home, upper, lower, wrist_flex=None, forearm_roll=None):
     )
     if wrist_flex is not None:
         # 夹紧前调腕，使小臂/腕面的接触姿态可优化；夹住后沿用实测腕姿。
-        first[:, :, 4] += wrist_flex[:, None]
+        first[:, :, 4] += wrist_flex if wrist_flex.ndim == 2 else wrist_flex[:, None]
     if forearm_roll is not None:
-        first[:, :, 3] += forearm_roll[:, None] * plan.new_tensor([1, -1])
+        first[:, :, 3] += (forearm_roll if forearm_roll.ndim == 2 else forearm_roll[:, None] * plan.new_tensor([1, -1]))
     angular = skew_vector(
         twist[:, None]
         @ hold_rot.reshape(-1, 2, 3, 3)
@@ -641,7 +641,11 @@ class CartesianModel(MLPModel):
                 center[:,2] += armor[:,2] * context[:,1]
                 separation = separation + torch.nn.functional.normalize(separation, dim=1) * (armor[:,3] * closing)[:,None]
                 plan = torch.cat((center, separation, plan[:,6:]),1)
-                roll, flex = armor[:,4], armor[:,5]
+                left_roll, left_flex = armor[:,4], armor[:,5]
+                # 两件壳都向各自的局部 -Y 凸出。为使内侧同时对准箱面，右前臂须多转半圈。
+                right_roll = torch.atan2(left_roll.sin(), -left_roll.cos())
+                roll = torch.stack((left_roll, right_roll),1)
+                flex = torch.stack((left_flex, -left_flex),1)
         mean = (
             decode(
                 plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll

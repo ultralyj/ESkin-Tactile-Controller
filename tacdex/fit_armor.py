@@ -33,8 +33,8 @@ def fit(checkpoint, output, offset=0, initial=None, rounds=3):
     actor = kind(env.get_observations(),cfg["ppo"]["obs_groups"],"actor",14,**opts).to(env.device)
     actor.load_state_dict(state["algorithm"]["actor_state_dict"])
     actor.eval()
-    lo=env.ready.new_tensor([.025,-.08,-.10,-.045,-3.0,-2.85])
-    hi=env.ready.new_tensor([.245,.19,.12,.10,3.0,2.85])
+    lo=env.ready.new_tensor([.012,-.005,-.065,-.03,-2.85,.85])
+    hi=env.ready.new_tensor([.185,.22,.12,.10,.25,2.85])
     seq=torch.quasirandom.SobolEngine(6,scramble=True,seed=42)
     if offset:
         seq.fast_forward(offset)
@@ -89,7 +89,7 @@ def fit(checkpoint, output, offset=0, initial=None, rounds=3):
         held=clean&(duty>=.9)&(share>=.9)&(support>=.8)
         armor_carry=held&carried
         score=(8*armor_carry+1.4*held+progress_best*1.5
-              + .8*clean*duty + .10*clean*area/count.clamp_min(1) - .8*tip-1.2*hit)
+              + .6*duty + .45*support.clamp(0,1) + .10*area/count.clamp_min(1) + .65*carried - 1.2*tip-1.4*hit)
         columns=dict(score=score,armor_carry=armor_carry,carried=carried,endpoint=tip,
                      chassis=hit,air=(count>0),armor_supported=held,coverage=area/count.clamp_min(1),
                      bilateral=duty,armor_share=share,support=support)

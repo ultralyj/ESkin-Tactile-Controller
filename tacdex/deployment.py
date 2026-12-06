@@ -6,6 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import torch
 
@@ -89,8 +90,11 @@ def export(checkpoint, fit, output):
         grasp_profile=profile,
         calibration_git=source_revision(),
     )
-    tmp = output.with_suffix(".tmp.json")
-    tmp.write_text(json.dumps(spec, indent=2) + "\n")
+    with NamedTemporaryFile(
+        "w", dir=output.parent, suffix=".json", delete=False
+    ) as stream:
+        tmp = Path(stream.name)
+        stream.write(json.dumps(spec, indent=2) + "\n")
     try:
         load_policy(tmp)
         os.replace(tmp, output)

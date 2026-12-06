@@ -199,7 +199,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     alg.eval_mode()
     actor = alg.get_policy()
     if reference_only:
-        if env.feedback is None:
+        if "reference" not in obs:
             raise ValueError("消融只适用于配置了几何反馈的策略")
 
         def actor(observation):

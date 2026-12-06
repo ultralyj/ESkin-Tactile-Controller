@@ -8,11 +8,10 @@ from .demonstrator import FeedbackLaw
 from .geometry import box_features
 
 
-class ObservedFeedback:
-    """为残差 PPO 计算几何参照，不接受箱体真值、接触或仿真数据对象。"""
+class ObservedKinematics:
+    """由静态模型和流式观测重建机器人及箱体状态。"""
 
     def __init__(self, n, device, model, ready, limits):
-        self.law = FeedbackLaw(n, device, ready, limits)
         self.yaw = torch.zeros(n, device=device)
         self.links = []
         self.rotations = []
@@ -34,10 +33,9 @@ class ObservedFeedback:
 
     def reset(self, ids):
         self.yaw[ids] = 0
-        self.law.reset(ids)
 
-    def observe(self, cloud, proprio):
-        """由观测重建长方体与手腕，再为该控制步生成参照。"""
+    def measure(self, cloud, proprio):
+        """由点云、关节角和底盘惯导重建箱体、目标、关节轴和腕姿。"""
         features, centers, sizes, frames = box_features(cloud, poses=True)
         q = proprio[:, :12].reshape(-1, 2, 6)
         gravity = proprio[:, 30:33]
@@ -68,7 +66,7 @@ class ObservedFeedback:
                 axes.append(rot[:, :, :, -1])
         world = centers @ heading.transpose(1, 2) + base[:, None]
         world_R = heading[:, None] @ frames
-        ref = self.law.command(
+        return features, (
             q,
             base,
             R,
@@ -81,4 +79,20 @@ class ObservedFeedback:
             torch.stack(axes, dim=2),
             rot,
         )
-        return features, ref
+
+
+class ObservedFeedback(ObservedKinematics):
+    """基于观测建立供残差 PPO 使用的几何反馈参照。"""
+
+    def __init__(self, n, device, model, ready, limits):
+        super().__init__(n, device, model, ready, limits)
+        self.law = FeedbackLaw(n, device, ready, limits)
+
+    def reset(self, ids):
+        super().reset(ids)
+        self.law.reset(ids)
+
+    def observe(self, cloud, proprio):
+        """用当前观测生成几何反馈参照。"""
+        features, state = self.measure(cloud, proprio)
+        return features, self.law.command(*state)

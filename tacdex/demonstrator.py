@@ -71,7 +71,19 @@ class FeedbackLaw:
         self.hand_ref[ids] = torch.eye(3, device=self.mode.device)
 
     def command(
-        self, q, base, R, obj, objrot, desired_pos, desired_rot, size, links, axes, tipR
+        self,
+        q,
+        base,
+        R,
+        obj,
+        objrot,
+        desired_pos,
+        desired_rot,
+        size,
+        links,
+        axes,
+        tipR,
+        task_labels=False,
     ):
         """按估计状态生成 12 个绝对关节角与两路底盘速度的归一化参照。"""
         ix = self.ids
@@ -194,6 +206,10 @@ class FeedbackLaw:
         self.ang_integral.clamp_(-1.15, 1.15)
         # 旋转矢量按公共刚体转动同时作用于腕位置和腕朝向。
         omega = self.ang_integral + 0.85 * vec * align[:, None]
+        if task_labels:
+            # 保存旋转前的半腕距，学生用预测的旋转矢量自行恢复两腕姿态。
+            self.tick += 1
+            return torch.cat((cen, offset, omega, v[:, None], w[:, None]), 1)
         angle = omega.norm(dim=1).clamp_min(1e-8)
         x, y, z = (omega / angle[:, None]).unbind(1)
         zero = x * 0

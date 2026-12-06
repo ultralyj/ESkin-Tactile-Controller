@@ -1,0 +1,266 @@
+"""用双腕任务空间表示执行器动作，观测与示教标签使用独立接口。"""
+
+import math
+
+import torch
+from torch import nn
+from rsl_rl.models import MLPModel
+
+from .cloud import box_rotation
+from .demonstrator import wrap
+from .feedback import ObservedKinematics
+
+
+class CartesianObservation(ObservedKinematics):
+    """从两份箱面云与本体感知生成策略特征和运动学映射。"""
+
+    def __init__(self, n, device, model, ready, limits):
+        super().__init__(n, device, model, ready, limits)
+        self.ticks = torch.full((n,), -1, device=device, dtype=torch.long)
+        self.anchor = torch.zeros(n, 3, device=device)
+        self.side = torch.zeros_like(self.anchor)
+        self.anchor_yaw = torch.zeros_like(self.yaw)
+        self.heading = torch.zeros_like(self.yaw)
+        self.integral = torch.zeros_like(self.anchor)
+        self.spin = torch.zeros_like(self.anchor)
+        self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
+        self.ids = torch.arange(n, device=device)
+
+    def reset(self, ids):
+        self.yaw[ids] = 0
+        self.ticks[ids] = -1
+        self.integral[ids] = self.spin[ids] = 0
+        self.anchor[ids] = self.side[ids] = 0
+        self.anchor_yaw[ids] = self.heading[ids] = 0
+        self.wrist_frame[ids] = torch.eye(3, device=self.yaw.device)
+
+    def observe(self, cloud, proprio):
+        """输出底盘偏航系几何特征和双腕雅可比逆映射，位置单位为米。"""
+        shape, state = self.measure(cloud, proprio)
+        q, base, R, obj, current_R, goal, goal_R, size, links, axes, tip_R = state
+        yaw = self.yaw
+        frame = box_rotation(0 * yaw, 0 * yaw, yaw)
+        to_local = frame.transpose(1, 2)
+        local = lambda p: (to_local @ (p - base).unsqueeze(2)).squeeze(2)
+        box, target = local(obj), local(goal)
+        box[:, 2] += base[:, 2]
+        target[:, 2] += base[:, 2]
+        rel = to_local @ current_R
+        axis_id = rel[:, 0, :2].abs().argmax(1)
+        axis = rel[self.ids, :, axis_id] * rel[self.ids, 0, axis_id, None].sign()
+        half_side = axis * size[self.ids, axis_id, None] / 2
+        dock = (
+            (self.ticks < 0)
+            & (box[:, 0].abs() < 0.055)
+            & ((box[:, 1] + 0.52).abs() < 0.05)
+        )
+        self.ticks = torch.where(dock, 0, self.ticks)
+        self.anchor[dock], self.side[dock], self.heading[dock] = (
+            box[dock],
+            half_side[dock],
+            yaw[dock],
+        )
+        self.anchor_yaw[dock] = torch.atan2(current_R[:, 1, 0], current_R[:, 0, 0])[
+            dock
+        ]
+        docked = self.ticks >= 0
+        tick = self.ticks.float()
+        close = ((tick - 40) / 45).clamp(0, 1)
+        lift = ((tick - 95) / 50).clamp(0, 1)
+        lower = ((tick - 3) / 34).clamp(0, 1)
+        carry = tick >= 145
+        turn = tick >= 91
+        delta = torch.atan2(goal_R[:, 1, 0], goal_R[:, 0, 0]) - self.anchor_yaw
+        target_heading = self.heading + 0.5 * torch.atan2(
+            (2 * delta).sin(), (2 * delta).cos()
+        )
+        yaw_error = wrap(target_heading - yaw)
+        park_R = box_rotation(0 * yaw, 0 * yaw, yaw_error)
+        park = target[:, :2] - (park_R[:, :2, :2] @ self.anchor[:, :2, None]).squeeze(2)
+        distance = park.norm(dim=1)
+        bearing = torch.atan2(box[:, 0], -box[:, 1])
+        approach_distance = box[:, :2].norm(dim=1)
+        park_bearing = torch.atan2(park[:, 0], -park[:, 1])
+        reverse = park_bearing.abs() > math.pi / 2
+        steer = wrap(park_bearing + reverse * math.pi)
+        near = carry & (distance < 0.06)
+        placement = target - box
+        self.integral[:, 2] += torch.where(carry, 0.025 * placement[:, 2], 0)
+        self.integral[:, :2] += torch.where(
+            (carry & (distance < 0.08))[:, None], 0.035 * placement[:, :2], 0
+        )
+        self.integral.clamp_(-0.11, 0.13)
+        sym = q.new_tensor([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
+        candidates = (goal_R[:, None] * sym[None, :, None, :]) @ current_R[
+            :, None
+        ].transpose(-1, -2)
+        rot = candidates[
+            self.ids, candidates.diagonal(dim1=-2, dim2=-1).sum(-1).argmax(1)
+        ]
+        angular = (to_local @ skew_vector(rot).unsqueeze(2)).squeeze(2)
+        aligning = carry & (distance < 0.14)
+        self.spin += 0.020 * angular * aligning[:, None]
+        self.spin.clamp_(-1.15, 1.15)
+        # 预抓取、夹紧和运输是同一固定任务内的时间观测。没有将示教的腕目标传给策略。
+        context = torch.cat(
+            (
+                torch.stack((docked, lower, close, lift, carry, near, aligning), 1),
+                box[:, 2:3],
+                target[:, 2:3],
+                size[:, 2:3],
+                self.anchor[:, 2:3],
+                self.side,
+                placement.clamp(-0.25, 0.25),
+                self.integral,
+                angular * aligning[:, None],
+                self.spin,
+                torch.stack(
+                    (
+                        approach_distance - 0.52,
+                        bearing,
+                        distance,
+                        steer,
+                        reverse,
+                        yaw_error,
+                        distance > 0.015,
+                        distance > 0.035,
+                    ),
+                    1,
+                ),
+            ),
+            1,
+        )
+        # 雅可比只依赖当前机器人姿态；目标位移由策略在每个控制步独立预测。
+        tip = (
+            to_local[:, None] @ (links[:, :, -1] - base[:, None]).unsqueeze(-1)
+        ).squeeze(-1)
+        tip[:, :, 2] += base[:, None, 2]
+        tip_rot = to_local[:, None] @ tip_R
+        snap = self.ticks == 90
+        self.wrist_frame[snap] = tip_rot[snap]
+        jac = torch.cross(axes, links[:, :, -1:] - links, dim=-1).transpose(-1, -2)
+        linear = to_local[:, None] @ jac
+        full = torch.cat(
+            (linear, 0.14 * (to_local[:, None] @ axes.transpose(-1, -2))), 2
+        )
+
+        def inverse(a):
+            at = a.transpose(-1, -2)
+            regularized = a @ at + 0.0008 * torch.eye(a.size(-2), device=q.device)
+            return torch.linalg.solve(regularized, a).transpose(-1, -2)
+
+        kine = torch.cat(
+            (
+                tip.flatten(1),
+                tip_rot.flatten(1),
+                self.wrist_frame.flatten(1),
+                inverse(linear[:, :, :, :3]).flatten(1),
+                inverse(full).flatten(1),
+                turn[:, None],
+                q.flatten(1),
+            ),
+            1,
+        )
+        self.ticks += docked.long()
+        return shape, context, kine
+
+
+def skew_vector(matrix):
+    """从旋转矩阵末两维提取反对称部分的三维向量。"""
+    return (
+        torch.stack(
+            (
+                matrix[..., 2, 1] - matrix[..., 1, 2],
+                matrix[..., 0, 2] - matrix[..., 2, 0],
+                matrix[..., 1, 0] - matrix[..., 0, 1],
+            ),
+            -1,
+        )
+        * 0.5
+    )
+
+
+def decode(plan, kin, home, upper, lower):
+    """将网络的双腕目标和底盘命令变为 [B,14] 关节绝对目标和速度指令。"""
+    tip, rot, hold_rot, inv_xyz, inv_full, turn, q = kin.split(
+        [6, 18, 18, 18, 72, 1, 12], 1
+    )
+    omega = plan[:, 6:9]
+    angle = omega.norm(dim=1).clamp_min(1e-8)
+    x, y, z = (omega / angle[:, None]).unbind(1)
+    zero = torch.zeros_like(x)
+    skew = torch.stack((zero, -z, y, z, zero, -x, -y, x, zero), 1).view(-1, 3, 3)
+    twist = (
+        torch.eye(3, device=plan.device)
+        + angle.sin()[:, None, None] * skew
+        + (1 - angle.cos())[:, None, None] * (skew @ skew)
+    )
+    off = (twist @ plan[:, 3:6, None]).squeeze(-1)
+    target = plan[:, :3, None].transpose(1, 2) + torch.stack((off, -off), 1)
+    err = target - tip.reshape(-1, 2, 3)
+    q = q.reshape(-1, 2, 6)
+    xyz = (inv_xyz.reshape(-1, 2, 3, 3) @ err.unsqueeze(-1)).squeeze(-1)
+    first = torch.cat(
+        (q[:, :, :3] + xyz.clamp(-0.4, 0.4), torch.zeros_like(q[:, :, 3:])), 2
+    )
+    angular = skew_vector(
+        twist[:, None]
+        @ hold_rot.reshape(-1, 2, 3, 3)
+        @ rot.reshape(-1, 2, 3, 3).transpose(-1, -2)
+    )
+    twist_err = torch.cat((err, 0.14 * angular), 2)
+    delta = (inv_full.reshape(-1, 2, 6, 6) @ twist_err.unsqueeze(-1)).squeeze(-1)
+    joint = torch.where(
+        turn.bool()[:, :, None], q + delta.clamp(-0.4, 0.4), first
+    ).flatten(1)
+    relative = joint - home
+    arm = relative / torch.where(relative >= 0, upper - home, home - lower)
+    return torch.cat((arm, plan[:, 9:]), 1).clamp(-1, 1)
+
+
+class CartesianModel(MLPModel):
+    """学生预测两腕中心、分离矢量、旋转及两路底盘速度，经运动学输出关节角。"""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.distribution is not None:
+            self.planner = nn.Sequential(
+                nn.Linear(34, 128),
+                nn.SiLU(),
+                nn.Linear(128, 128),
+                nn.SiLU(),
+                nn.Linear(128, 11),
+            )
+            # PPO 微调在已经蒸馏的姿态前馈上学习小幅调整，所有部署指令依赖网络输出。
+            self.register_buffer(
+                "home",
+                torch.tensor(
+                    [-0.55, -1.3, -1.0, 0.0, 0.0, 0.0, 0.55, -1.3, -1.0, 0.0, 0.0, 0.0]
+                ),
+            )
+            self.register_buffer(
+                "upper", torch.tensor([3.107, 3.107, 2.531, 3.107, 3.107, 6.28] * 2)
+            )
+            self.register_buffer(
+                "lower",
+                torch.tensor([-3.107, -3.107, -3.107, -3.107, -3.107, -6.28] * 2),
+            )
+            self.register_buffer("scale", torch.tensor([0.005] * 12 + [0.035] * 2))
+            last = [m for m in self.mlp.modules() if isinstance(m, nn.Linear)][-1]
+            nn.init.zeros_(last.weight)
+            nn.init.zeros_(last.bias)
+            self.planner.requires_grad_(False)
+
+    def forward(self, obs, masks=None, hidden_state=None, stochastic_output=False):
+        fit = self.mlp(self.get_latent(obs))
+        if self.distribution is None:
+            return fit
+        plan = self.planner(obs["context"])
+        mean = (
+            decode(plan, obs["kinematics"], self.home, self.upper, self.lower)
+            + self.scale * fit.tanh()
+        )
+        if stochastic_output:
+            self.distribution.update(mean)
+            return self.distribution.sample()
+        return self.distribution.deterministic_output(mean)

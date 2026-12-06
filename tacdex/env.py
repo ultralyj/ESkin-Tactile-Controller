@@ -83,6 +83,12 @@ class BoxEnv:
             self.feedback = ObservedFeedback(
                 num_envs, device, self.p.host, self.ready, self.p.limits
             )
+        if geometry == "cartesian":
+            from .cartesian import CartesianObservation
+
+            self.feedback = CartesianObservation(
+                num_envs, device, self.p.host, self.ready, self.p.limits
+            )
         self.reset(self.ids)
 
     def reset(self, ids, cases=None):
@@ -230,6 +236,19 @@ class BoxEnv:
             ),
             1,
         )
+        if self.geometry == "cartesian":
+            shape, context, kinematics = self.feedback.observe(clouds, proprio)
+            self.cached = TensorDict(
+                dict(
+                    cloud=clouds,
+                    geometry=shape,
+                    context=context,
+                    kinematics=kinematics,
+                    proprio=proprio,
+                ),
+                batch_size=[self.num_envs],
+            )
+            return self.cached
         if self.feedback is not None:
             features, reference = self.feedback.observe(clouds, proprio)
             self.cached = TensorDict(
@@ -291,7 +310,7 @@ class BoxEnv:
         # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
         shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
         shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
-        if self.geometry in ("feedback", "memory"):
+        if self.geometry in ("feedback", "memory", "cartesian"):
             clearance = self.goal[:, 2] - (
                 self.goal_rot[:, 2].abs() * self.size / 2
             ).sum(1)

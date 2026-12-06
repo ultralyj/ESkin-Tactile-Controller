@@ -104,15 +104,19 @@ arm_angles_rad, forward_m_s, yaw_rad_s = controller.physical_targets(action)
 
 ## 箱体避碰和大面积抓取
 
-从已完成 500 次更新的双腕策略续训，使用开发场景选择的停靠与夹持参数。部署接口仍使用当前及目标点云和本体状态。模型从箱面拟合外法线，调整差速底盘进场方向、双腕夹紧量和前臂姿态，并根据预测的箱体净空限制底盘运动。底盘、驱动轮及脚轮与箱体保持物理碰撞。
+从已完成 500 次更新的双腕策略续训，使用开发场景选择的停靠与夹持参数。部署接口仍使用当前及目标点云和本体状态。进场方向、腕深和前臂滚转按箱面几何确定。运输时，控制器给箱底预留高度，在靠近目的地前调整底盘航向。夹持和驱动命令仍叠加 PPO 学到的关节、车速残差。末段放置标定为转动和降箱预留水平净空，并逐渐减小转速。底盘、驱动轮及脚轮与箱体保持物理碰撞。
 
 ```bash
 .venv/bin/python -m tacdex.train --envs 2048 --updates 500 --grasp-reward \
-  --resume runs/cartesian-align-s42/checkpoints/iter_0000500.pt --out runs/contact-clearance-s42
-.venv/bin/python -m tacdex.evaluate runs/contact-clearance-s42/checkpoints/iter_0001000.pt \
-  --split verification --out runs/contact-clearance-s42/evaluation-verification
-.venv/bin/python tests/audit_carry.py runs/contact-clearance-s42/evaluation-verification
+  --resume runs/cartesian-align-s42/checkpoints/iter_0000500.pt --out runs/contact-transport-s42
+.venv/bin/python -m tacdex.deployment runs/contact-transport-s42/checkpoints/iter_0001000.pt \
+  --out runs/contact-transport-s42/deployment.json
+.venv/bin/python -m tacdex.evaluate runs/contact-transport-s42/deployment.json \
+  --split verification --out runs/contact-transport-s42/evaluation-verification
+.venv/bin/python tests/audit_carry.py runs/contact-transport-s42/evaluation-verification
 ```
+
+`BoxController("runs/contact-transport-s42/deployment.json")` 会校验并加载对应的检查点，再应用冻结的四项末段标定。也可以直接传入检查点来复现训练时的十项控制参数。`tacdex.fit_grasp CHECKPOINT --out pose.json` 在开发场景搜索六项夹持参数。以 `--pose pose.json` 搜索四项运输参数，再以十项参数的结果作为 `--pose` 搜索末段放置参数。运行方式均为 `.venv/bin/python -m`。三个搜索阶段和最终留出场景使用不同的起始位置及目标。
 
 每个 2 ms 物理步检查箱体与底盘、车轮的接触。训练回合在首次接触时扣分并结束。评估持续到几何保持、侧翻或 20 秒时限，`clear_carry` 要求完成严格悬空搬运且全程无底盘接触。
 

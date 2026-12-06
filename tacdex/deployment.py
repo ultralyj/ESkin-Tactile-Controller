@@ -12,6 +12,27 @@ import torch
 from . import source_revision
 
 
+# 种子 42 的独立开发集选出的参数。前六项用于夹持，后四项用于运输。
+CARRY_PROFILE = (
+    0.08618542551994324,
+    0.09364044666290283,
+    0.02540292777121067,
+    0.010713860392570496,
+    0.4100038409233093,
+    1.2146625518798828,
+    0.36000001430511475,
+    0.803870677947998,
+    0.9774471521377563,
+    0.043082233518362045,
+)
+PLACEMENT_PROFILE = (
+    0.10755539685487747,
+    0.5449173450469971,
+    0.2782323658466339,
+    0.6103920936584473,
+)
+
+
 def load_policy(path):
     """读取可信检查点，或由部署 JSON 指定的同一份权重和控制参数。
 
@@ -49,10 +70,15 @@ def export(checkpoint, fit, output):
 
     Args:
         checkpoint: 以十维夹持及运输参数训练的可信检查点。
-        fit: 搜索或标定输出的 JSON，profile 字段含十四个控制参数。
+        fit: 可选标定 JSON，profile 含十四项控制参数。为空时使用已冻结的默认标定。
         output: 输出配置路径。权重沿用原文件，配置内保存相对位置。
     """
-    checkpoint, fit, output = map(Path, (checkpoint, fit, output))
+    checkpoint, output = Path(checkpoint), Path(output)
+    profile = (
+        json.loads(Path(fit).read_text())["profile"]
+        if fit is not None
+        else list(CARRY_PROFILE + PLACEMENT_PROFILE)
+    )
     output.parent.mkdir(exist_ok=True, parents=True)
     with checkpoint.open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
@@ -60,7 +86,7 @@ def export(checkpoint, fit, output):
         format="tacdex-box-controller-v1",
         checkpoint=os.path.relpath(checkpoint, output.parent),
         sha256=digest,
-        grasp_profile=json.loads(fit.read_text())["profile"],
+        grasp_profile=profile,
         calibration_git=source_revision(),
     )
     tmp = output.with_suffix(".tmp.json")
@@ -75,7 +101,7 @@ def export(checkpoint, fit, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint", type=Path)
-    parser.add_argument("fit", type=Path)
+    parser.add_argument("fit", type=Path, nargs="?")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     export(args.checkpoint, args.fit, args.out)

@@ -16,6 +16,7 @@ from rsl_rl.algorithms import PPO
 
 from . import source_revision
 from .env import BoxEnv
+from .deployment import CARRY_PROFILE
 from .policy import ppo_config
 from .schedule import KEEP, SAVE_EVERY, VIDEO_EVERY, checkpoint_step, record_step
 
@@ -79,15 +80,7 @@ def run(
     if grasp_profile is None and state:
         grasp_profile = state["config"]["env"].get("grasp_profile")
     if grasp_reward and use_geometry == "cartesian" and grasp_profile is None:
-        # 固定种子开发集选出的停车净空、双腕位姿和前臂滚转，单位 m 和 rad。
-        grasp_profile = [
-            0.08618543,
-            0.09364045,
-            0.02540293,
-            0.01071386,
-            0.41000384,
-            1.21466255,
-        ]
+        grasp_profile = list(CARRY_PROFILE)
     if grasp_profile is not None and use_geometry != "cartesian":
         raise ValueError("大面积抓取参数需要双腕任务空间策略")
     env = BoxEnv(

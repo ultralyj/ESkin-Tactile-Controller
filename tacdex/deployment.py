@@ -97,6 +97,7 @@ def export(checkpoint, fit, output):
         stream.write(json.dumps(spec, indent=2) + "\n")
     try:
         load_policy(tmp)
+        tmp.chmod(checkpoint.stat().st_mode & 0o666)
         os.replace(tmp, output)
     finally:
         tmp.unlink(missing_ok=True)

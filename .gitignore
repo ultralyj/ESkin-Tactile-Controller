@@ -5,3 +5,11 @@ runs/
 wandb/
 .pytest_cache/
 MUJOCO_LOG.TXT
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.mp4
+*.mov
+*.webm
+*.mkv

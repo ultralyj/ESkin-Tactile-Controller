@@ -169,7 +169,7 @@ def render(trace, output):
     renderer.close()
 
 
-def evaluate(checkpoint, out, video=True, split="fixed"):
+def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
@@ -192,6 +192,13 @@ def evaluate(checkpoint, out, video=True, split="fixed"):
     )
     alg.eval_mode()
     actor = alg.get_policy()
+    if reference_only:
+        if env.feedback is None:
+            raise ValueError("消融只适用于配置了几何反馈的策略")
+
+        def actor(observation):
+            return observation["reference"]
+
     done = torch.zeros(n, device=env.device, dtype=torch.bool)
     ended = torch.full((n,), env.max_episode_length, device=env.device)
     record = {}
@@ -286,6 +293,10 @@ def evaluate(checkpoint, out, video=True, split="fixed"):
         checkpoint=str(checkpoint),
         trained_updates=state["iteration"],
         split=split,
+        policy="reference_only" if reference_only else "checkpoint",
+        evaluation_git=subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
         geometry=state["config"]["env"].get("geometry", False),
         summary=summary,
         cases=rows,
@@ -323,5 +334,6 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--no-video", action="store_true")
     parser.add_argument("--split", choices=["fixed", "unseen"], default="fixed")
+    parser.add_argument("--reference-only", action="store_true")
     a = parser.parse_args()
-    evaluate(a.checkpoint, a.out, not a.no_video, a.split)
+    evaluate(a.checkpoint, a.out, not a.no_video, a.split, a.reference_only)

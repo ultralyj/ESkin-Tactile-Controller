@@ -13,7 +13,15 @@ from .evaluate import unseen_cases
 
 
 @torch.inference_mode()
-def fit(checkpoint, output, offset=0, initial=None, rounds=3):
+def fit(
+    checkpoint,
+    output,
+    offset=0,
+    initial=None,
+    rounds=3,
+    candidates=None,
+    case_skip=4800,
+):
     """固定种子 42，每种姿态在 32 个共同场景中完成闭环仿真。
 
     Args:
@@ -22,6 +30,8 @@ def fit(checkpoint, output, offset=0, initial=None, rounds=3):
         offset: Sobol 姿态采样跳过的行数。
         initial: 可选的已标定姿态 JSON。
         rounds: 在独立开发场景上筛选的轮数。
+        candidates: 可选开发候选列表，JSON 含 64 行六维或十五维完整姿态。
+        case_skip: 评估场景在种子 42 的 Sobol 序列中的起始偏移。
     """
     state = load_policy(checkpoint)
     cfg = state["config"]
@@ -64,10 +74,14 @@ def fit(checkpoint, output, offset=0, initial=None, rounds=3):
                 + (u[start : start + 9] - 0.5) * (hi - lo) * (0.40 if r < 2 else 0.23)
             ).clamp(lo, hi)
             profiles[start] = center
+        if candidates is not None:
+            profiles = env.ready.new_tensor(json.loads(Path(candidates).read_text()))
+            if profiles.shape not in ((64, 6), (64, 15)):
+                raise ValueError("候选列表必须是 64 个同长度的六维或十五维姿态")
         env.feedback.use_armor(profiles.repeat_interleave(32, dim=0))
         cases = tuple(
             x[32:64].repeat((64,) + (1,) * (x.ndim - 1))
-            for x in unseen_cases(env, skip=4800 + 96 * r)
+            for x in unseen_cases(env, skip=case_skip + 96 * r)
         )
         env.reset(env.ids, cases)
         env.template.copy_(env.template[:32].repeat(64, 1, 1))
@@ -121,7 +135,7 @@ def fit(checkpoint, output, offset=0, initial=None, rounds=3):
         held = clean & (duty >= 0.9) & (share >= 0.9) & (support >= 0.8)
         armor_carry = held & carried
         score = (
-            8 * armor_carry
+            (55 if candidates is not None else 8) * armor_carry
             + 1.4 * held
             + progress_best * 1.5
             + 0.6 * duty
@@ -168,5 +182,7 @@ if __name__ == "__main__":
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--initial", type=Path)
     p.add_argument("--rounds", type=int, default=3)
+    p.add_argument("--candidates", type=Path)
+    p.add_argument("--case-skip", type=int, default=4800)
     a = p.parse_args()
-    fit(a.checkpoint, a.out, a.offset, a.initial, a.rounds)
+    fit(a.checkpoint, a.out, a.offset, a.initial, a.rounds, a.candidates, a.case_skip)

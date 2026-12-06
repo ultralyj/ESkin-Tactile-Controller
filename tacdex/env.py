@@ -66,6 +66,8 @@ class BoxEnv:
             num_envs, device, monitor_contacts=monitor_contacts or grasp_reward
         )
         self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
+        self.endpoint_touched = torch.zeros_like(self.chassis_touched)
+        self.armor_lifted = torch.zeros_like(self.chassis_touched)
         self.ids = torch.arange(num_envs, device=device)
 
         def zeros(*shape, dtype=torch.float):
@@ -121,6 +123,8 @@ class BoxEnv:
         if self.memory is not None:
             self.memory.reset(ids)
         self.chassis_touched[ids] = False
+        self.endpoint_touched[ids] = False
+        self.armor_lifted[ids] = False
         p, n = self.p, len(ids)
         u = torch.rand(n, 12, generator=self.rng, device=self.device)
         size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
@@ -210,15 +214,27 @@ class BoxEnv:
         points = transform(self.template[ids], p.pos[ids, p.box], p.rot[ids, p.box])
         return errors(points, self.score_world[ids], self.cfg["d0"])
 
+    def _forearm_pads(self, ids):
+        """从 link4 的世界位姿取双侧臂甲控制点 [B,2,3]，单位 m。"""
+        p = self.p
+        bodies = self.arm_bodies[::2]
+        rot = p.rot[ids][:, bodies]
+        depth = self.feedback.armor_profile[ids, 0, None, None]
+        radial = (0.077 - 0.26 * depth).clamp(0.006, 0.066)
+        return (
+            p.pos[ids][:, bodies] - depth * rot[:, :, :, 2] - radial * rot[:, :, :, 1]
+        )
+
     def _approach(self, ids):
         p = self.p
-        arms = p.pos[ids][:, self.arm_bodies]
+        armor = self.cfg["armor_profile"] is not None
+        arms = self._forearm_pads(ids) if armor else p.pos[ids][:, self.arm_bodies]
         local = (arms - p.pos[ids, p.box, None]) @ p.rot[ids, p.box]
         dist = (local.abs() - self.size[ids, None] / 2).clamp_min(0).norm(dim=2)
-        return dist.reshape(-1, 2, 2).amin(2).mean(1)
+        return dist.mean(1) if armor else dist.reshape(-1, 2, 2).amin(2).mean(1)
 
     def grasp_distance(self):
-        """计算两只腕到箱体相对两侧的平均距离（m），只用于训练奖励。"""
+        """计算策略使用的双侧前臂甲或腕端到箱体相对两侧的平均距离（m），只用于训练奖励。"""
         p = self.p
         rotation = p.rot[:, p.box]
         # 左腕应在底盘 +X 侧，可从箱体四个水平方向接近。
@@ -229,8 +245,12 @@ class BoxEnv:
         center = p.pos[:, p.box] + 0.25 * self.size[:, 2:3] * rotation[:, :, 2]
         offset = axis * half[:, None]
         handles = torch.stack((center + offset, center - offset), 1)
-        wrists = p.pos[:, self.arm_bodies[1::2]]
-        return (wrists - handles).norm(dim=2).mean(1)
+        pads = (
+            self._forearm_pads(self.ids)
+            if self.cfg["armor_profile"] is not None
+            else p.pos[:, self.arm_bodies[1::2]]
+        )
+        return (pads - handles).norm(dim=2).mean(1)
 
     def get_observations(self):
         """取得两组独立箱面点及本体状态，以底盘的位置和偏航为共同参考。"""
@@ -381,11 +401,28 @@ class BoxEnv:
                 arm_area = p.grasp.coverage(p.armor.arm_roles)
                 contact_metrics["armor_area_cm2"] = arm_area
                 contact_metrics["wrist_end_N"] = loads[:, 5] / 0.02
+                wrist = loads[:, 5] > 0
+                first_wrist = wrist & ~self.endpoint_touched
+                self.endpoint_touched |= wrist
+                self.armor_lifted |= (
+                    (arm_area > 0)
+                    & (height > 0.05)
+                    & ~self.endpoint_touched
+                    & ~self.chassis_touched
+                )
             if self.cfg["grasp_reward"]:
                 # 只有当前左右臂确实受力时才有覆盖收益。趋近目标的箱子收益更高。
                 coverage = (area / 32.0).clamp(0, 1)
                 if self.cfg["armor_profile"] is not None:
                     coverage = (arm_area / 32.0).clamp(0, 1)
+                    # 将几何成功奖励限定在干净抱持。腕端首次受力即作为失败记录。
+                    invalid = (
+                        self.endpoint_touched | self.chassis_touched | (arm_area <= 0)
+                    )
+                    reward -= (
+                        invalid * (0.02 * arrived + new_hold.float())
+                        + 2.0 * first_wrist
+                    )
                     weight = p.fields["body_mass"][:, p.box] * abs(
                         p.host.opt.gravity[2]
                     )
@@ -422,7 +459,11 @@ class BoxEnv:
         self.prev_approach.copy_(approach)
         timeout = self.episode_length_buf >= self.max_episode_length
         success_end = self.held & self.terminate_on_success
-        unsafe_end = self.chassis_touched & self.cfg["grasp_reward"] & self.auto_reset
+        unsafe_end = (
+            (self.chassis_touched | self.endpoint_touched)
+            & self.cfg["grasp_reward"]
+            & self.auto_reset
+        )
         done = timeout | success_end | self.tipped | unsafe_end
         extras = dict(
             time_outs=timeout & ~success_end & ~self.tipped & ~unsafe_end,
@@ -449,6 +490,11 @@ class BoxEnv:
                     "chassis_touched",
                 )
             }
+            if self.cfg["armor_profile"] is not None:
+                extras["episodes"].update(
+                    endpoint_touched=self.endpoint_touched[ids].clone(),
+                    armor_lifted=self.armor_lifted[ids].clone(),
+                )
             if p.history_t[ids].any():
                 raise RuntimeError("MuJoCo Warp 接触或约束缓冲区溢出")
             self.reset(ids)

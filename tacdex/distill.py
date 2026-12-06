@@ -34,6 +34,7 @@ def learn(folder, rounds=4):
             class_name="tacdex.cartesian:CartesianModel", hidden_dims=[128, 96]
         )
         cfg["obs_groups"][role] = ["context", "geometry", "proprio"]
+    cfg["actor"]["planner_type"] = "factorized"
     cfg["actor"]["distribution_cfg"].update(init_std=0.008, std_range=[0.003, 0.025])
     cfg["algorithm"].update(learning_rate=0.00005, desired_kl=0.009, entropy_coef=0.001)
     opts = copy.deepcopy(cfg)
@@ -44,20 +45,20 @@ def learn(folder, rounds=4):
     optimizer = torch.optim.AdamW(
         actor.planner.parameters(), lr=0.0008, weight_decay=0.000001
     )
-    config = dict(
-        env=env.cfg,
-        ppo=cfg,
-        seed=42,
-        bootstrap="cartesian_demonstrations",
-        git=source_revision(),
-    )
+    config = {
+        "env": env.cfg,
+        "ppo": cfg,
+        "seed": 42,
+        "bootstrap": "cartesian_demonstrations",
+        "git": source_revision(),
+    }
     data, labels = [], []
-    weight = env.ready.new_tensor([40] * 6 + [2.5] * 3 + [1, 1])
+    weight = env.ready.new_tensor([38] * 6 + [4] * 3 + [2, 2])
     for k in range(rounds):
         env.reset(env.ids)
         teacher.reset(env.ids)
         obs = env.get_observations()
-        with torch.inference_mode():
+        with torch.no_grad():
             for t in range(env.max_episode_length):
                 _, measured = teacher.measure(obs["cloud"], obs["proprio"])
                 plan = teacher.law.command(*measured, task_labels=True)
@@ -98,24 +99,24 @@ def learn(folder, rounds=4):
             optimizer.step()
         print(
             json.dumps(
-                dict(
-                    round=k + 1,
-                    samples=len(x),
-                    loss=loss.item(),
-                    held=env.held.float().mean().item(),
-                    errors=(error.detach() / weight).abs().mean(0).tolist(),
-                )
+                {
+                    "round": k + 1,
+                    "samples": len(x),
+                    "loss": loss.item(),
+                    "held": env.held.float().mean().item(),
+                    "errors": (error.detach() / weight).abs().mean(0).tolist(),
+                }
             ),
             flush=True,
         )
         tmp = folder / "initial.tmp"
         torch.save(
-            dict(
-                algorithm=alg.save(),
-                config=config,
-                iteration=0,
-                demonstration_round=k + 1,
-            ),
+            {
+                "algorithm": alg.save(),
+                "config": config,
+                "iteration": 0,
+                "demonstration_round": k + 1,
+            },
             tmp,
         )
         tmp.replace(folder / "initial.pt")

@@ -3,8 +3,8 @@
 import math
 
 import torch
-from torch import nn
 from rsl_rl.models import MLPModel
+from torch import nn
 
 from .cloud import box_rotation
 from .demonstrator import wrap
@@ -37,7 +37,19 @@ class CartesianObservation(ObservedKinematics):
     def observe(self, cloud, proprio):
         """输出底盘偏航系几何特征和双腕雅可比逆映射，位置单位为米。"""
         shape, state = self.measure(cloud, proprio)
-        q, base, R, obj, current_R, goal, goal_R, size, links, axes, tip_R = state
+        (
+            q,
+            base,
+            _base_rotation,
+            obj,
+            current_R,
+            goal,
+            goal_R,
+            size,
+            links,
+            axes,
+            tip_R,
+        ) = state
         yaw = self.yaw
         frame = box_rotation(0 * yaw, 0 * yaw, yaw)
         to_local = frame.transpose(1, 2)
@@ -218,10 +230,72 @@ def decode(plan, kin, home, upper, lower):
     return torch.cat((arm, plan[:, 9:]), 1).clamp(-1, 1)
 
 
+class WristPlanner(nn.Module):
+    """以箱体对称性共享夹持宽度，用独立网络学习腕中心和底盘运动。"""
+
+    def __init__(self):
+        super().__init__()
+
+        def head(inputs, outputs, width):
+            return nn.Sequential(
+                nn.Linear(inputs, width),
+                nn.SiLU(),
+                nn.Linear(width, width),
+                nn.SiLU(),
+                nn.Linear(width, outputs),
+            )
+
+        self.center = head(16, 3, 96)
+        self.center_skip = nn.Linear(16, 3, bias=False)
+        self.span = head(2, 1, 32)
+        self.open_span = nn.Parameter(torch.zeros(1))
+        self.rotation = nn.Linear(6, 3, bias=False)
+        self.approach = head(2, 2, 64)
+        self.drive = head(2, 2, 64)
+        self.pivot = head(1, 1, 32)
+
+    def forward(self, context):
+        """从 [B,34] 几何与时间观测预测 11 维任务空间动作。"""
+        docked = context[:, 0:1].bool()
+        carry = context[:, 4:5].bool()
+        near = context[:, 5:6]
+        side = context[:, 11:14]
+        placement = context[:, 14:17]
+        offset_integral = context[:, 17:20]
+        center_in = torch.cat(
+            (
+                context[:, :5],
+                context[:, 7:11],
+                placement[:, :2] * near,
+                placement[:, 2:3] * carry,
+                offset_integral,
+                near,
+            ),
+            1,
+        )
+        center = self.center(center_in) + self.center_skip(center_in)
+        width = side.norm(dim=1, keepdim=True)
+        span = self.span(torch.cat((context[:, 2:3], width), 1))
+        side = side / width.clamp_min(1e-8)
+        open_side = torch.cat(
+            (self.open_span.expand_as(width), torch.zeros_like(side[:, 1:])), 1
+        )
+        separation = torch.where(docked, span * side, open_side)
+        rotation = self.rotation(context[:, 20:26])
+        front = self.approach(context[:, 26:28])
+        drive = self.drive(context[:, 28:30])
+        reverse = context[:, 30:31].bool()
+        pivot = self.pivot(context[:, 31:32])
+        speed = torch.where(reverse, -drive[:, :1], drive[:, :1]) * context[:, 32:33]
+        turning = torch.where(context[:, 33:34].bool(), drive[:, 1:], pivot)
+        chassis = torch.where(docked, carry * torch.cat((speed, turning), 1), front)
+        return torch.cat((center, separation, rotation, chassis), 1)
+
+
 class CartesianModel(MLPModel):
     """学生预测两腕中心、分离矢量、旋转及两路底盘速度，经运动学输出关节角。"""
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, planner_type="dense", **kwargs):
         super().__init__(*args, **kwargs)
         if self.distribution is not None:
             self.planner = nn.Sequential(
@@ -231,6 +305,8 @@ class CartesianModel(MLPModel):
                 nn.SiLU(),
                 nn.Linear(128, 11),
             )
+            if planner_type == "factorized":
+                self.planner = WristPlanner()
             # PPO 微调在已经蒸馏的姿态前馈上学习小幅调整，所有部署指令依赖网络输出。
             self.register_buffer(
                 "home",

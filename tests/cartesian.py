@@ -1,7 +1,6 @@
 """回归检查学习动作空间与真实夹持示教器的关节级兼容性。"""
 
 import torch
-
 from tacdex.cartesian import decode
 from tacdex.env import BoxEnv
 from tacdex.evaluate import fixed_cases
@@ -23,7 +22,7 @@ def verify():
     largest = 0.0
     with torch.inference_mode():
         for _ in range(env.max_episode_length):
-            geom, a = reference.observe(obs["cloud"], obs["proprio"])
+            _geom, a = reference.observe(obs["cloud"], obs["proprio"])
             _, state = labels.measure(obs["cloud"], obs["proprio"])
             plan = labels.law.command(*state, task_labels=True)
             b = decode(

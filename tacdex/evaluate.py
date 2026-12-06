@@ -52,6 +52,39 @@ def fixed_cases(env):
     return size, pos, yaw, goal, rot
 
 
+def unseen_cases(env):
+    """固定低差异留出集，连续改变尺寸、出发方位、位移及目标朝向。"""
+    # 单个、冻结的采样表。不同模型使用完全相同的位姿；每类三十二项。
+    u = (
+        torch.quasirandom.SobolEngine(12, scramble=True, seed=42)
+        .draw(96)
+        .to(env.device)
+    )
+    row = torch.arange(len(u), device=env.device)
+    task = row // 32
+    size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
+    phi = 2 * math.pi * u[:, 3]
+    rad = 0.98 + 0.62 * u[:, 4]
+    pos = torch.stack((phi.cos() * rad, phi.sin() * rad, size[:, 2] / 2 + 0.0001), 1)
+    yaw = math.pi * (2 * u[:, 5] - 1)
+    direction = math.pi * 2 * u[:, 6]
+    distance = torch.where(
+        task == 1,
+        0.7 + 0.40 * u[:, 7],
+        torch.where(task == 2, 0.18 + 0.24 * u[:, 7], 0.06 + 0.08 * u[:, 7]),
+    )
+    goal = pos.clone()
+    goal[:, 0] += distance * direction.cos()
+    goal[:, 1] += distance * direction.sin()
+    r = (2 * u[:, 8] - 1) * torch.where(task == 2, 1.4, 0.0)
+    p = (2 * u[:, 9] - 1) * torch.where(task == 2, 0.95, 0.0)
+    rot = box_rotation(
+        r, p, yaw + (2 * u[:, 10] - 1) * torch.where(task == 2, math.pi, math.pi / 3)
+    )
+    goal[:, 2] = (rot[:, 2].abs() * size / 2).sum(1) + 0.10 + 0.24 * u[:, 11]
+    return size, pos, yaw, goal, rot
+
+
 def render(trace, output):
     """将真实物理轨迹与半透明目标箱体渲染为 MP4。"""
     import mujoco
@@ -59,7 +92,8 @@ def render(trace, output):
 
     m, _ = build_model()
     g = m.geom("carton").id
-    rows = [0, 8, 16]
+    group = len(trace["size"]) // 3
+    rows = [0, group, 2 * group]
     width, height = 432, 336
     renderer = mujoco.Renderer(m, height=height, width=width)
     data = mujoco.MjData(m)
@@ -135,17 +169,18 @@ def render(trace, output):
     renderer.close()
 
 
-def evaluate(checkpoint, out, video=True):
+def evaluate(checkpoint, out, video=True, split="fixed"):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    n = 96 if split == "unseen" else 24
     env = BoxEnv(
-        24,
+        n,
         seed=42,
         auto_reset=False,
         geometry=state["config"]["env"].get("geometry", False),
     )
-    cases = fixed_cases(env)
+    cases = unseen_cases(env) if split == "unseen" else fixed_cases(env)
     env.reset(env.ids, cases)
     obs = env.get_observations()
     cfg = copy.deepcopy(state["config"]["ppo"])
@@ -157,8 +192,8 @@ def evaluate(checkpoint, out, video=True):
     )
     alg.eval_mode()
     actor = alg.get_policy()
-    done = torch.zeros(24, device=env.device, dtype=torch.bool)
-    ended = torch.full((24,), env.max_episode_length, device=env.device)
+    done = torch.zeros(n, device=env.device, dtype=torch.bool)
+    ended = torch.full((n,), env.max_episode_length, device=env.device)
     record = {}
     box_xy = env.p.pos[:, env.p.box, :2]
     takeoff = box_xy.clone()
@@ -205,10 +240,15 @@ def evaluate(checkpoint, out, video=True):
             if done.all():
                 break
     rows = []
-    for i in range(24):
+    for i in range(n):
         row = {k: v[i].item() for k, v in record.items()}
         rows.append(
-            dict(case=i, task=LABELS[i // 8], seconds=0.02 * ended[i].item(), **row)
+            dict(
+                case=i,
+                task=LABELS[i // (n // 3)],
+                seconds=0.02 * ended[i].item(),
+                **row,
+            )
         )
     summary = {}
     for label in (*LABELS, "all"):
@@ -232,6 +272,8 @@ def evaluate(checkpoint, out, video=True):
     payload = dict(
         checkpoint=str(checkpoint),
         trained_updates=state["iteration"],
+        split=split,
+        geometry=state["config"]["env"].get("geometry", False),
         summary=summary,
         cases=rows,
     )
@@ -267,5 +309,6 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--no-video", action="store_true")
+    parser.add_argument("--split", choices=["fixed", "unseen"], default="fixed")
     a = parser.parse_args()
-    evaluate(a.checkpoint, a.out, not a.no_video)
+    evaluate(a.checkpoint, a.out, not a.no_video, a.split)

@@ -41,7 +41,8 @@ class Expert:
 class FeedbackLaw:
     """双腕的闭环几何参照；允许用真实观测重建的位姿或示教真值驱动。"""
 
-    def __init__(self, n, device, ready, limits):
+    def __init__(self, n, device, ready, limits, raised_approach=False):
+        self.raised_approach = raised_approach
         self.ready, self.limits = ready, limits
         self.ids = torch.arange(n, device=device)
         self.mode = torch.zeros(n, dtype=torch.long, device=device)
@@ -112,8 +113,14 @@ class FeedbackLaw:
         cen[:, 0] = torch.where(self.mode > 0, cen[:, 0], 0.0)
         cen[:, 1] = torch.where(self.mode > 0, cen[:, 1], -0.50)
         cen[:, 2] = torch.where(self.mode > 0, cen[:, 2], box[:, 2] + 0.16)
+        if self.raised_approach:
+            # 转向和进场时，腕先越过箱顶，避免勾走尚未夹住的箱子。
+            raised = box[:, 2] + size[:, 2] / 2 + 0.14
+            lower = ((self.tick.float() - 3) / 34).clamp(0, 1) * (self.mode > 0)
+            cen[:, 2] = raised + (cen[:, 2] - raised) * lower
         off = torch.where(self.mode[:, None] > 0, self.grasp_offset, off)
-        frac = ((self.tick.float() - 15) / 45).clamp(0, 1) * (self.mode > 0)
+        tick = self.tick - (25 if self.raised_approach else 0)
+        frac = ((tick.float() - 15) / 45).clamp(0, 1) * (self.mode > 0)
         delta = 0.135 * (1 - frac) - 0.054 * frac
         # 控制两侧面法线方向的指令压入量，从真实接触产生法向力。
         offset = (
@@ -124,10 +131,10 @@ class FeedbackLaw:
             torch.stack((0.47 + 0 * yaw, 0 * yaw, 0 * yaw), 1),
             offset,
         )
-        lift = ((self.tick.float() - 70) / 50).clamp(0, 1) * (self.mode > 0)
+        lift = ((tick.float() - 70) / 50).clamp(0, 1) * (self.mode > 0)
         land = desired_pos[:, 2] - 0.5 * size[:, 2]
         cen[:, 2] += lift * land.clamp(0.12, 0.35)
-        carry = (self.mode > 0) & (self.tick >= 120)
+        carry = (self.mode > 0) & (tick >= 120)
         # 稳定搬运时，先把差速底盘开到目标驻车点，再原地调整目标航向。
         gyaw = torch.atan2(desired_rot[:, 1, 0], desired_rot[:, 0, 0])
         dyaw = wrap(gyaw - self.yaw0)
@@ -213,7 +220,7 @@ class FeedbackLaw:
         pos_target = torch.cat(
             (q[:, :, :3] + dq.clamp(-0.4, 0.4), torch.zeros_like(q[:, :, 3:])), 2
         )
-        snap = (self.mode > 0) & (self.tick == 65)
+        snap = (self.mode > 0) & (tick == 65)
         self.hand_ref[snap] = (frame.transpose(1, 2)[:, None] @ tipR)[snap]
         desired_R = (frame @ turn)[:, None] @ self.hand_ref
         er = desired_R @ tipR.transpose(-1, -2)
@@ -239,7 +246,7 @@ class FeedbackLaw:
             )
         ).squeeze(-1)
         target = torch.where(
-            ((self.mode > 0) & (self.tick >= 66))[:, None, None],
+            ((self.mode > 0) & (tick >= 66))[:, None, None],
             q + delta.clamp(-0.4, 0.4),
             pos_target,
         ).flatten(1)

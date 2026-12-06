@@ -40,3 +40,17 @@ CUDA_VISIBLE_DEVICES=2 PYTHONPATH=. .venv/bin/python tests/parity.py
 ```
 
 `tests/reference.py` 用原生 MuJoCo 4.0.1 生成已入库的独立参考轨迹。对照覆盖自由挥臂、底盘圆弧和脚本双臂夹持抬升。脚本位姿仅用于验证物理，并未作为 PPO 演示输入。
+
+## 搬运训练与严格验收
+
+默认 PPO 的训练奖励包含双腕接近箱体相对两侧、实际离地以及点云误差的进展。保持时间仍按 50 Hz 计数。在新的训练进程中，首次保持成功后继续采样到超时或侧翻，让策略仍能获得持稳奖励；固定评估在首次保持成功时结束回合。
+
+可运行三种对照，均使用种子 42 和一套固定的随机起点、箱尺寸与目标分布。
+
+- 直接运行 `tacdex.train`，从头训练点云 PPO，或通过 `--resume` 续训。
+- `tacdex.warmstart --memory --out runs/student` 在真实碰撞仿真中收集双腕示范，将控制指令拟合到学生网络。`tacdex.train --anchor --resume runs/student/initial.pt --envs 2048 --updates 1500 --out runs/student-ppo` 固定学生网络作先验，由 PPO 学习有界修正。部署只使用点云、机器人本体感知和从观测保存的记忆。示教器仅在采集标签时读取模拟器状态。
+- `tacdex.train --feedback --envs 2048 --updates 500 --out runs/feedback-ppo` 使用几何闭环控制与残差 PPO。每一拍先从两份无序点云拟合箱面，用实测关节角和静态连杆几何重建腕部姿态，再由 PPO 修正参考动作。评估时可加 `--reference-only` 单独测量几何控制器，区分反馈先验与学习的贡献。
+
+上述模块用 `.venv/bin/python -m` 启动。评估输出的 `held` 要求 2 cm 原始双向均距连续保持 0.5 秒。长距离任务的 `carried_to_goal` 还要求箱底连续高于地面 5 cm 的同一段运动中，沿目的地方向净前进至少 0.5 m，并在悬空中保持目标。每例同时保存终点误差、连续悬空位移、对齐期间的双臂接触步数。录像中绿色半透明箱子表示目标，箱底高度由真实物理姿态计算。
+
+默认评估的三个任务各 8 例。`--split unseen` 使用独立固定的 96 个连续随机化姿态，含 32 个 0.70–1.10 m 的长距离搬运目标。用于报告的示例录像选取按案例编号排序后第一个满足严格搬运条件的轨迹。

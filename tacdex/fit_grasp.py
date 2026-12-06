@@ -33,8 +33,8 @@ def run(checkpoint, destination):
     )
     actor.load_state_dict(state["algorithm"]["actor_state_dict"])
     actor.eval()
-    lower = e.ready.new_tensor([0.055, -0.085, -0.014, -0.005, -0.55])
-    upper = e.ready.new_tensor([0.165, 0.025, 0.025, 0.085, 0.55])
+    lower = e.ready.new_tensor([0.052, -0.065, -0.012, -0.015, -0.55])
+    upper = e.ready.new_tensor([0.110, 0.025, 0.023, 0.050, 0.55])
     seq = torch.quasirandom.SobolEngine(5, scramble=True, seed=42)
     indices = torch.cat(
         (torch.arange(16), torch.arange(32, 64), torch.arange(64, 80))
@@ -107,7 +107,7 @@ def run(checkpoint, destination):
                     hit=incidents,
                     clear=success,
                     area_cm2=area,
-                    score=success + 0.65 * area - 2 * incidents,
+                    score=1.8 * success + 1.6 * area - incidents,
                 )
             )
         rows.sort(key=lambda r: r["score"], reverse=True)

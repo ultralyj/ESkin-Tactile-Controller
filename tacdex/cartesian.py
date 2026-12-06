@@ -28,6 +28,7 @@ class CartesianObservation(ObservedKinematics):
         self.profile = None
         self.reach = torch.zeros_like(self.yaw)
         self.adjust = None
+        self.approach_normal = torch.zeros(n, 2, device=device)
 
     def use_grasp_profile(self, profile):
         """设置停车净空、腕高偏移、额外夹紧、腕深和屈腕角（m、m、m、m、rad）。"""
@@ -39,6 +40,7 @@ class CartesianObservation(ObservedKinematics):
     def reset(self, ids):
         self.yaw[ids] = 0
         self.ticks[ids] = -1
+        self.approach_normal[ids] = 0
         self.integral[ids] = self.spin[ids] = 0
         self.anchor[ids] = self.side[ids] = 0
         self.anchor_yaw[ids] = self.heading[ids] = 0
@@ -76,12 +78,39 @@ class CartesianObservation(ObservedKinematics):
             # 用当前点云拟合的箱体支撑半径和底盘外包围矩形估计平面净空。
             extent = (rel[:, :2].abs() * size[:, None]).sum(2) / 2
             gaps = box[:, :2].abs() - extent - box.new_tensor([0.20, 0.28])
-            dock_radius = (extent[:, 1] + 0.28 + self.profile[:, 0]).clamp_min(0.52)
-        dock = (
-            (self.ticks < 0)
-            & (box[:, 0].abs() < 0.055)
-            & ((box[:, 1] + dock_radius).abs() < 0.05)
-        )
+            # 在首次观测时选择朝向机器人的箱面，将其外法线保存在里程计系。
+            # 箱面正对底盘时，两小臂可贴合一对平行侧面，箱角也更少扫过车体。
+            direction = torch.nn.functional.normalize(-box[:, :2], dim=1)
+            alignment = (direction[:, :, None] * rel[:, :2, :2]).sum(1)
+            face = alignment.abs().argmax(1)
+            normal = rel[self.ids, :2, face] * alignment[self.ids, face, None].sign()
+            normal = torch.nn.functional.normalize(normal, dim=1)
+            initial = self.approach_normal.norm(dim=1) < 0.5
+            measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
+            self.approach_normal = torch.where(initial[:, None], measured, self.approach_normal)
+            normal = (to_local[:, :2, :2] @ self.approach_normal[:, :, None]).squeeze(2)
+            depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
+            dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
+            waypoint = box[:, :2] + normal * dock_radius[:, None]
+            radius = waypoint.norm(dim=1)
+            face_yaw = torch.atan2(-normal[:, 0], normal[:, 1])
+            bearing_wp = torch.atan2(waypoint[:, 0], -waypoint[:, 1])
+            # 反向微调可避免停车点刚越过前轴后原地绕一圈。
+            reverse_wp = (bearing_wp.abs() > 1.60) & (radius < 0.25)
+            heading_wp = wrap(bearing_wp + reverse_wp * math.pi)
+            approach_speed = (4.8 * radius).clamp(max=1) * heading_wp.cos().clamp_min(0).square()
+            approach_speed *= torch.where(reverse_wp, -1.0, 1.0)
+            approach_turn = (3.2 * heading_wp - 0.9 * wrap(face_yaw - heading_wp)).clamp(-1, 1)
+            parked = radius < 0.030
+            approach_speed = torch.where(parked, 0, approach_speed)
+            approach_turn = torch.where(parked, (3.5 * face_yaw).clamp(-1, 1), approach_turn)
+            dock = (self.ticks < 0) & parked & (face_yaw.abs() < 0.09)
+        else:
+            dock = (
+                (self.ticks < 0)
+                & (box[:, 0].abs() < 0.055)
+                & ((box[:, 1] + dock_radius).abs() < 0.05)
+            )
         self.ticks = torch.where(dock, 0, self.ticks)
         self.anchor[dock], self.side[dock], self.heading[dock] = (
             box[dock],
@@ -190,10 +219,11 @@ class CartesianObservation(ObservedKinematics):
             1,
         )
         if self.profile is not None:
-            self.reach[dock] = dock_radius[dock] - 0.52
+            self.reach[dock] = -box[dock, 1] - 0.50
             reach = torch.where(docked, self.reach, dock_radius - 0.52)
             self.adjust = torch.cat(
-                (reach[:, None], self.profile[:, 1:], gaps, box[:, 1:2]), 1
+                (reach[:, None], self.profile[:, 1:], gaps, box[:, 1:2],
+                 approach_speed[:, None], approach_turn[:, None], box[:, :1]), 1
             )
         self.ticks += docked.long()
         return shape, context, kine
@@ -323,9 +353,9 @@ def protect_chassis(action, adjust):
     gap = torch.maximum(xgap, ygap)
     ahead = torch.where(box_y < 0, 1.0, -1.0)
     approach = action[:, 12] * ahead
-    limit = ((ygap - 0.045) * 7).clamp(-0.85, 1)
+    limit = ((ygap - 0.036) * 16).clamp(-0.85, 1)
     speed = torch.where(xgap < 0.04, torch.minimum(approach, limit), approach) * ahead
-    turn_limit = ((gap - 0.012) * 14).clamp(0, 1)
+    turn_limit = ((gap - 0.006) * 25).clamp(0, 1)
     return torch.cat(
         (
             action[:, :12],
@@ -383,6 +413,8 @@ class CartesianModel(MLPModel):
             closing = context[:, 2]
             center = plan[:, :3].clone()
             center[:, 1] -= adjust[:, 0] + adjust[:, 3] * context[:, 1]
+            center[:, 1] -= (0.045 - adjust[:, 6]).clamp(0, 0.07) * closing
+            center[:, 0] += adjust[:, 10].clamp(-0.04, 0.04) * context[:, 1] * (1 - closing)
             center[:, 2] += adjust[:, 1] * context[:, 1]
             separation = plan[:, 3:6]
             separation = (
@@ -390,7 +422,8 @@ class CartesianModel(MLPModel):
                 - torch.nn.functional.normalize(separation, dim=1)
                 * ((adjust[:, 2] * closing)[:, None])
             )
-            plan = torch.cat((center, separation, plan[:, 6:]), 1)
+            chassis = torch.where(context[:, :1].bool(), plan[:, 9:], adjust[:, 8:10])
+            plan = torch.cat((center, separation, plan[:, 6:9], chassis), 1)
             flex = adjust[:, 4] * context[:, 1]
         mean = (
             decode(plan, obs["kinematics"], self.home, self.upper, self.lower, flex)

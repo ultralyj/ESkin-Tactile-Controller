@@ -222,6 +222,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     )
     carried_to_goal = torch.zeros_like(done)
     air_previous = torch.zeros_like(done)
+    airborne_hold = torch.zeros_like(ended)
     max_carry = torch.zeros_like(ended, dtype=torch.float32)
     # 接触只用于独立审计最终夹持，不向策略传递。
     import warp as wp
@@ -256,11 +257,12 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
             distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.0)
             max_carry = torch.maximum(max_carry, distance)
             progress = ((box_xy - takeoff) * travel_axis).sum(1)
+            airborne_hold = torch.where(air & (env.streak > 0), airborne_hold + 1, 0)
             # 必须在同一次悬空搬运中向目的地方向移动并保持到位。
             carried_to_goal |= (
                 active
                 & air
-                & (env.streak >= env.cfg["hold_steps"])
+                & (airborne_hold >= env.cfg["hold_steps"])
                 & (progress >= 0.5)
                 & ~env.tipped
             )

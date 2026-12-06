@@ -20,12 +20,15 @@ def audit(folder):
     report = json.loads((folder / "evaluation.json").read_text())
     items = []
     with np.load(folder / "replay.npz") as data:
+        # NPZ 按数组压缩；回合循环前展开一次完整轨迹。
+        box_pose = data["box_pose_50hz"]
+        contact = data["arm_contact_50hz"]
         for row in report["cases"]:
             if row["task"] != "Carry":
                 continue
             i = row["case"]
             steps = round(row["seconds"] * 50)
-            state = data["box_pose_50hz"][:steps, i].astype(float)
+            state = box_pose[:steps, i].astype(float)
             xyz, rot = state[:, :3], state[:, 3:].reshape(-1, 3, 3)
             height = xyz[:, 2] - np.abs(rot[:, 2]) @ (data["size"][i] / 2)
             displacement = data["goal"][i, :2] - data["start"][i, :2]
@@ -54,7 +57,7 @@ def audit(folder):
                 raise AssertionError(f"案例 {i} 与在线计分不符")
             if abs(errors[-1] - row["error_m"]) > 0.0001:
                 raise AssertionError(f"案例 {i} 的终点误差与评分记录不符")
-            both = data["arm_contact_50hz"][max(0, steps - 25) : steps, i].all(axis=1)
+            both = contact[max(0, steps - 25) : steps, i].all(axis=1)
             items.append(
                 {
                     "case": i,

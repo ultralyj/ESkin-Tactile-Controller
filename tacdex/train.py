@@ -57,7 +57,7 @@ def run(n, updates, path, resume=None):
     state = (
         torch.load(resume, map_location="cpu", weights_only=False) if resume else None
     )
-    use_geometry = bool(state and state["config"]["env"].get("geometry", False))
+    use_geometry = state["config"]["env"].get("geometry", False) if state else False
     env = BoxEnv(n, seed, geometry=use_geometry)
     cfg = copy.deepcopy(state["config"]["ppo"]) if use_geometry else ppo_config(n)
     cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)

@@ -22,7 +22,9 @@ def record(payload, dest):
         1,
         seed=42,
         auto_reset=False,
-        geometry=payload["actor_config"]["class_name"].endswith("CarryModel"),
+        geometry=payload.get(
+            "geometry", payload["actor_config"]["class_name"].endswith("CarryModel")
+        ),
     )
     # 固定同一目标，便于按训练进度比较录像；策略只读取点云和本体状态。
     size = env.size.new_tensor([[0.45, 0.35, 0.60]])

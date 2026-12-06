@@ -37,3 +37,59 @@ def box_features(cloud):
     return torch.cat(
         (center, lengths, signature, vec.mean(1), vec.amin(1), vec.amax(1)), 1
     ).reshape(len(cloud), -1)
+
+
+class GraspMemory:
+    """用已观测的箱体中心和单调控制时钟保存接近时的几何参照。"""
+
+    def __init__(self, n, device):
+        self.arrival = torch.full((n,), -1, device=device, dtype=torch.long)
+        self.anchor = torch.zeros(n, 24, device=device)
+
+    def reset(self, ids):
+        self.arrival[ids] = -1
+        self.anchor[ids] = 0
+
+    def observe(self, shape, step):
+        current, goal = shape.chunk(2, dim=1)
+        near = (current[:, 0].abs() < 0.055) & ((current[:, 1] + 0.52).abs() < 0.05)
+        enter = (self.arrival < 0) & near
+        self.arrival = torch.where(enter, step, self.arrival)
+        self.anchor = torch.where(enter[:, None], current[:, :24], self.anchor)
+        has = self.arrival >= 0
+        ticks = (step - self.arrival).float() * has
+
+        # 夹持时箱体系与底盘系的相对角由点云的中等长度边恢复，角度模半圈。
+        def yaw(box):
+            xx, yy, _, xy, _, _ = box[:, 12:18].unbind(1)
+            return 0.5 * torch.atan2(2 * xy, xx - yy)
+
+        diff = yaw(goal) - yaw(self.anchor)
+        diff = 0.5 * torch.atan2((2 * diff).sin(), (2 * diff).cos())
+        dx, dy = self.anchor[:, 0], self.anchor[:, 1]
+        park = goal[:, :2] - torch.stack(
+            (dx * diff.cos() - dy * diff.sin(), dx * diff.sin() + dy * diff.cos()), 1
+        )
+        bearing = torch.atan2(park[:, 0], -park[:, 1])
+        clock = torch.stack(
+            (
+                has,
+                ((ticks - 15) / 45).clamp(0, 1),
+                ((ticks - 70) / 50).clamp(0, 1),
+                ticks >= 120,
+            ),
+            1,
+        )
+        return torch.cat(
+            (
+                shape,
+                self.anchor,
+                clock,
+                park,
+                bearing.sin()[:, None],
+                bearing.cos()[:, None],
+                diff.cos()[:, None],
+                diff.sin()[:, None],
+            ),
+            1,
+        )

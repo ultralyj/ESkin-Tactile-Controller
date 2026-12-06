@@ -40,6 +40,11 @@ class BoxEnv:
             threshold=0.02,
             hold_steps=25,
         )
+        self.memory = None
+        if geometry == "memory":
+            from .geometry import GraspMemory
+
+            self.memory = GraspMemory(num_envs, device)
         self.geometry = geometry
         self.cfg["geometry"] = geometry
         self.rng = torch.Generator(device=device).manual_seed(seed)
@@ -73,6 +78,8 @@ class BoxEnv:
 
     def reset(self, ids, cases=None):
         """重置指定世界；cases 可提供固定评估的尺寸、起点、目标和姿态。"""
+        if self.memory is not None:
+            self.memory.reset(ids)
         p, n = self.p, len(ids)
         u = torch.rand(n, 12, generator=self.rng, device=self.device)
         size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
@@ -212,8 +219,11 @@ class BoxEnv:
         if self.geometry:
             from .geometry import box_features
 
+            features = box_features(clouds)
+            if self.memory is not None:
+                features = self.memory.observe(features, self.episode_length_buf)
             return TensorDict(
-                dict(cloud=clouds, geometry=box_features(clouds), proprio=proprio),
+                dict(cloud=clouds, geometry=features, proprio=proprio),
                 batch_size=[self.num_envs],
             )
         return TensorDict(

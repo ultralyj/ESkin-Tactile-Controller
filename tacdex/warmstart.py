@@ -13,11 +13,11 @@ from .env import BoxEnv
 from .policy import ppo_config
 
 
-def learn(folder, n=512, rounds=6):
+def learn(folder, n=512, rounds=6, memory=False):
     """从实际接触动力学轨迹拟合策略，并在学生访问的状态上追加示范。"""
     folder.mkdir(exist_ok=True, parents=True)
     torch.manual_seed(42)
-    env = BoxEnv(n, seed=42, auto_reset=False, geometry=True)
+    env = BoxEnv(n, seed=42, auto_reset=False, geometry="memory" if memory else True)
     cfg = ppo_config(2048)
     for k in ("actor", "critic"):
         cfg[k].update(
@@ -108,5 +108,6 @@ def learn(folder, n=512, rounds=6):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--memory", action="store_true")
     args = parser.parse_args()
-    learn(args.out)
+    learn(args.out, memory=args.memory)

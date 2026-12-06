@@ -91,6 +91,7 @@ def evaluate(checkpoint, cases, destination, device):
         or name.startswith("link_")
         and "wheel" in name
     }
+    eligible = {f"{side}_link{j}" for side in ("l", "r") for j in range(1, 7)}
     chassis_touched = np.zeros(n, bool)
     area_sum = np.zeros(n)
     air_count = np.zeros(n, int)
@@ -170,7 +171,7 @@ def evaluate(checkpoint, cases, destination, device):
                     other = contact.geom2 if contact.geom1 == geom else contact.geom1
                     name = m.body(m.geom_bodyid[other]).name
                     sides.add(name[:2])
-                    if name[:2] not in ("l_", "r_") or contact.dist > 0:
+                    if name not in eligible or contact.dist > 0:
                         continue
                     force = np.empty(6)
                     mujoco.mj_contactForce(m, d, cid, force)

@@ -23,6 +23,12 @@ def audit(folder):
         # NPZ 按数组压缩；回合循环前展开一次完整轨迹。
         box_pose = data["box_pose_50hz"]
         contact = data["arm_contact_50hz"]
+        audit_contacts = "chassis_hit_50hz" in data or "bilateral_area_cm2_50hz" in data
+        if audit_contacts:
+            hit_trace = data["chassis_hit_50hz"]
+            area_trace = data["bilateral_area_cm2_50hz"]
+            assert hit_trace.shape == area_trace.shape == box_pose.shape[:2]
+            assert hit_trace.dtype == bool and np.isfinite(area_trace).all() and (area_trace >= 0).all()
         for row in report["cases"]:
             if row["task"] != "Carry":
                 continue
@@ -58,9 +64,25 @@ def audit(folder):
             if abs(errors[-1] - row["error_m"]) > 0.0001:
                 raise AssertionError(f"案例 {i} 的终点误差与评分记录不符")
             both = contact[max(0, steps - 25) : steps, i].all(axis=1)
+            contact_summary = {}
+            if audit_contacts:
+                hits, area = hit_trace[:steps, i], area_trace[:steps, i]
+                airborne = height > 0.05
+                loaded = airborne & (area > 0)
+                contact_summary = dict(
+                    chassis_touched=bool(hits.any()),
+                    chassis_contact_steps=int(hits.sum()),
+                    clear_carry=bool(passed and not hits.any()),
+                    air_area_cm2=float(area[airborne].mean()) if airborne.any() else 0.0,
+                    grasp_area_cm2=float(area[loaded].mean()) if loaded.any() else 0.0,
+                )
+                for key, value in contact_summary.items():
+                    if not np.isclose(row[key], value, atol=5e-4, rtol=1e-5):
+                        raise AssertionError(f"案例 {i} 的 {key} 与回放不符")
             items.append(
                 {
                     "case": i,
+                    **contact_summary,
                     "carried_to_goal": passed,
                     "progress_m": float(along),
                     "goal_error_m": errors[-1],
@@ -73,6 +95,7 @@ def audit(folder):
         "split": report["split"],
         "count": len(items),
         "verified": sum(item["carried_to_goal"] for item in items),
+        **({"clear_carry": sum(x["clear_carry"] for x in items)} if audit_contacts else {}),
         "cases": items,
     }
 

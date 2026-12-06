@@ -375,20 +375,32 @@ class BoxEnv:
             area = p.grasp.coverage()
             contact_metrics = {"chassis_hit": hit.float(), "bilateral_area_cm2": area}
             if self.cfg["armor_profile"] is not None:
-                loads = p.armor.tensor[:,:,0]
+                loads = p.armor.tensor[:, :, 0]
                 arm_area = p.grasp.coverage(p.armor.arm_roles)
                 contact_metrics["armor_area_cm2"] = arm_area
-                contact_metrics["wrist_end_N"] = loads[:,5] / .02
+                contact_metrics["wrist_end_N"] = loads[:, 5] / 0.02
             if self.cfg["grasp_reward"]:
                 # 只有当前左右臂确实受力时才有覆盖收益。趋近目标的箱子收益更高。
                 coverage = (area / 32.0).clamp(0, 1)
                 if self.cfg["armor_profile"] is not None:
-                    coverage = (arm_area / 32.0).clamp(0,1)
-                    weight = p.fields["body_mass"][:,p.box] * abs(p.host.opt.gravity[2])
-                    vertical = p.armor.tensor[:,:5,1].sum(1) / (.02 * weight)
-                    clean_support = (loads[:,5] == 0) & (arm_area > 0) & ~self.chassis_touched
-                    reward += .025 * clean_support * vertical.clamp(0,1) * (height/.05).clamp(0,1) * torch.exp(-err)
-                    reward -= .08 * (loads[:,5] > 0) + .015 * (loads[:,5] / (.02*weight)).clamp(0,3)
+                    coverage = (arm_area / 32.0).clamp(0, 1)
+                    weight = p.fields["body_mass"][:, p.box] * abs(
+                        p.host.opt.gravity[2]
+                    )
+                    vertical = p.armor.tensor[:, :5, 1].sum(1) / (0.02 * weight)
+                    clean_support = (
+                        (loads[:, 5] == 0) & (arm_area > 0) & ~self.chassis_touched
+                    )
+                    reward += (
+                        0.025
+                        * clean_support
+                        * vertical.clamp(0, 1)
+                        * (height / 0.05).clamp(0, 1)
+                        * torch.exp(-err)
+                    )
+                    reward -= 0.08 * (loads[:, 5] > 0) + 0.015 * (
+                        loads[:, 5] / (0.02 * weight)
+                    ).clamp(0, 3)
                     coverage *= clean_support
                 goal_bottom = self.goal[:, 2] - (
                     self.goal_rot[:, 2].abs() * self.size / 2

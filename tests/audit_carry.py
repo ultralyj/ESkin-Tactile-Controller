@@ -33,6 +33,32 @@ def audit(folder):
                 and np.isfinite(area_trace).all()
                 and (area_trace >= 0).all()
             )
+        audit_armor = "armor_impulse_Ns" in data
+        if audit_armor:
+            names = list(data["load_groups"])
+            groups = {
+                name: names.index(name)
+                for name in (
+                    "left_forearm",
+                    "right_forearm",
+                    "left_upper",
+                    "right_upper",
+                    "torso_armor",
+                    "wrist_end",
+                    "bare_robot",
+                    "chassis",
+                    "ground",
+                )
+            }
+            impulse, armor_area, weights = (
+                data["armor_impulse_Ns"],
+                data["armor_area_cm2"],
+                data["box_weight_N"],
+            )
+            assert impulse.shape == (*box_pose.shape[:2], len(groups), 2)
+            assert np.isfinite(impulse).all() and (impulse[..., 0] >= 0).all()
+            assert np.isfinite(armor_area).all() and (armor_area >= 0).all()
+            assert (weights > 0).all()
         for row in report["cases"]:
             if row["task"] != "Carry":
                 continue
@@ -85,6 +111,62 @@ def audit(folder):
                 for key, value in contact_summary.items():
                     if not np.isclose(row[key], value, atol=5e-4, rtol=1e-5):
                         raise AssertionError(f"案例 {i} 的 {key} 与回放不符")
+            if audit_armor:
+                air = height > 0.05
+                load = impulse[:steps, i].astype(float)
+                arm = [
+                    groups[name]
+                    for name in (
+                        "left_forearm",
+                        "right_forearm",
+                        "left_upper",
+                        "right_upper",
+                    )
+                ]
+                armor = [*arm, groups["torso_armor"]]
+                robot = [
+                    *armor,
+                    groups["wrist_end"],
+                    groups["bare_robot"],
+                    groups["chassis"],
+                ]
+                mean_force = (
+                    load[air].mean(0) * 50 if air.any() else np.zeros_like(load[0])
+                )
+                dual = (load[:, arm[::2], 0].sum(1) > 2e-5) & (
+                    load[:, arm[1::2], 0].sum(1) > 2e-5
+                )
+                duty = float(dual[air].mean()) if air.any() else 0.0
+                wrist = bool(load[:, groups["wrist_end"], 0].any())
+                share = mean_force[armor, 0].sum() / max(
+                    1e-12, mean_force[robot, 0].sum()
+                )
+                support = mean_force[armor, 1].sum() / weights[i]
+                audited = dict(
+                    endpoint_loaded=wrist,
+                    armor_bilateral_fraction=duty,
+                    armor_normal_share=share,
+                    armor_vertical_weight_fraction=support,
+                    armor_area_cm2=float(armor_area[:steps, i][air].mean())
+                    if air.any()
+                    else 0.0,
+                    armor_carry=bool(
+                        contact_summary["clear_carry"]
+                        and not wrist
+                        and duty >= 0.9
+                        and share >= 0.9
+                        and support >= 0.8
+                    ),
+                )
+                for key, value in audited.items():
+                    if not np.isclose(row[key], value, atol=5e-4, rtol=1e-5):
+                        raise AssertionError(f"案例 {i} 的盔甲载荷 {key} 与回放不符")
+                contact_summary.update(
+                    audited,
+                    armor_up_N=float(mean_force[armor, 1].sum()),
+                    weight_N=float(weights[i]),
+                    wrist_peak_20ms_N=float(load[:, groups["wrist_end"], 0].max() * 50),
+                )
             items.append(
                 {
                     "case": i,
@@ -105,6 +187,9 @@ def audit(folder):
             {"clear_carry": sum(x["clear_carry"] for x in items)}
             if audit_contacts
             else {}
+        ),
+        **(
+            {"armor_carry": sum(x["armor_carry"] for x in items)} if audit_armor else {}
         ),
         "cases": items,
     }

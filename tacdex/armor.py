@@ -3,7 +3,17 @@
 import numpy as np
 import warp as wp
 
-GROUPS = ("left_forearm", "right_forearm", "left_upper", "right_upper", "torso_armor", "wrist_end", "bare_robot", "chassis", "ground")
+GROUPS = (
+    "left_forearm",
+    "right_forearm",
+    "left_upper",
+    "right_upper",
+    "torso_armor",
+    "wrist_end",
+    "bare_robot",
+    "chassis",
+    "ground",
+)
 
 
 def surface_groups(model):
@@ -19,7 +29,14 @@ def surface_groups(model):
             group = 2 + int(geom.startswith("r_"))
         elif geom.startswith("armor_torso_"):
             group = 4
-        elif body in ("l_link5", "l_link6", "r_link5", "r_link6", "l_camera_link", "r_camera_link"):
+        elif body in (
+            "l_link5",
+            "l_link6",
+            "r_link5",
+            "r_link6",
+            "l_camera_link",
+            "r_camera_link",
+        ):
             group = 5
         elif body == "base_link" or body.startswith("link_") and "wheel" in body:
             group = 7
@@ -31,9 +48,16 @@ def surface_groups(model):
 
 @wp.kernel
 def accumulate_loads(
-    count: wp.array[int], pair: wp.array[wp.vec2i], world: wp.array[int],
-    frame: wp.array[wp.mat33], dimension: wp.array[int], address: wp.array2d[int],
-    force: wp.array2d[float], groups: wp.array[int], carton: int, dt: float,
+    count: wp.array[int],
+    pair: wp.array[wp.vec2i],
+    world: wp.array[int],
+    frame: wp.array[wp.mat33],
+    dimension: wp.array[int],
+    address: wp.array2d[int],
+    force: wp.array2d[float],
+    groups: wp.array[int],
+    carton: int,
+    dt: float,
     impulses: wp.array3d[float],
 ):
     i = wp.tid()
@@ -68,7 +92,9 @@ class ArmorLoads:
         self.p = physics
         groups = surface_groups(physics.host)
         self.groups = wp.array(groups, dtype=int)
-        self.arm_roles = wp.array(np.choose(groups, [1, 2, 1, 2, 0, 0, 0, 0, 0]).astype(np.int32))
+        self.arm_roles = wp.array(
+            np.choose(groups, [1, 2, 1, 2, 0, 0, 0, 0, 0]).astype(np.int32)
+        )
         self.impulses = wp.zeros((physics.n, len(GROUPS), 2), dtype=float)
         self.tensor = wp.to_torch(self.impulses)
 
@@ -76,21 +102,43 @@ class ArmorLoads:
         """读取椭圆摩擦锥求解后的法向力和切向力，保留子步内的瞬时腕端载荷。"""
         p = self.p
         c = p.d.contact
-        wp.launch(accumulate_loads, len(c.geom), [
-            p.d.nacon, c.geom, c.worldid, c.frame, c.dim, c.efc_address, p.d.efc.force,
-            self.groups, p.geom, float(p.host.opt.timestep), self.impulses,
-        ])
+        wp.launch(
+            accumulate_loads,
+            len(c.geom),
+            [
+                p.d.nacon,
+                c.geom,
+                c.worldid,
+                c.frame,
+                c.dim,
+                c.efc_address,
+                p.d.efc.force,
+                self.groups,
+                p.geom,
+                float(p.host.opt.timestep),
+                self.impulses,
+            ],
+        )
 
 
 def summarize(load, area, airborne, clean_carry, weight):
     """复算单回合空中载荷来源与严格盔甲搬运，load 为 [T,9,2] 的 N·s。"""
     airborne = np.asarray(airborne, dtype=bool)
     normal, vertical = load[airborne].sum(0).T
-    bilateral = (load[:, 0, 0] + load[:, 2, 0] > 2e-5) & (load[:, 1, 0] + load[:, 3, 0] > 2e-5)
+    bilateral = (load[:, 0, 0] + load[:, 2, 0] > 2e-5) & (
+        load[:, 1, 0] + load[:, 3, 0] > 2e-5
+    )
     duty = float(bilateral[airborne].mean()) if airborne.any() else 0.0
     tip = bool((load[:, 5, 0] > 0).any())
     share = float(normal[:5].sum() / max(1e-12, normal[:8].sum()))
-    support = float(vertical[:5].sum() / max(1e-12, airborne.sum() * .02 * weight))
-    return dict(endpoint_loaded=tip, armor_bilateral_fraction=duty, armor_normal_share=share,
-                armor_vertical_weight_fraction=support, armor_area_cm2=float(area[airborne].mean()) if airborne.any() else 0.0,
-                armor_carry=bool(clean_carry and not tip and duty >= .9 and share >= .9 and support >= .8))
+    support = float(vertical[:5].sum() / max(1e-12, airborne.sum() * 0.02 * weight))
+    return dict(
+        endpoint_loaded=tip,
+        armor_bilateral_fraction=duty,
+        armor_normal_share=share,
+        armor_vertical_weight_fraction=support,
+        armor_area_cm2=float(area[airborne].mean()) if airborne.any() else 0.0,
+        armor_carry=bool(
+            clean_carry and not tip and duty >= 0.9 and share >= 0.9 and support >= 0.8
+        ),
+    )

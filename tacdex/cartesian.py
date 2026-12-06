@@ -89,7 +89,11 @@ class CartesianObservation(ObservedKinematics):
         if self.profile is None:
             raise ValueError("盔甲抱箱需要停车与夹持几何配置")
         value = torch.as_tensor(profile, dtype=self.yaw.dtype, device=self.yaw.device)
-        if value.ndim not in (1, 2) or value.shape[-1] != 6 or not torch.isfinite(value).all():
+        if (
+            value.ndim not in (1, 2)
+            or value.shape[-1] != 6
+            or not torch.isfinite(value).all()
+        ):
             raise ValueError("盔甲姿态需要六个有限参数")
         self.armor_profile = value.expand(len(self.yaw), 6)
 
@@ -341,18 +345,20 @@ class CartesianObservation(ObservedKinematics):
         # 雅可比只依赖当前机器人姿态；目标位移由策略在每个控制步独立预测。
         controlled = links[:, :, -1]
         if self.armor_profile is not None:
-            depth = self.armor_profile[:,0,None,None]
+            depth = self.armor_profile[:, 0, None, None]
             # link4 的 -Z 指向肘，link5 关节轴与 link4 的 +Y 重合。
-            radial = (0.077 - 0.26 * depth).clamp(0.006,0.066)
-            controlled = links[:,:,3] - depth * axes[:,:,3] - radial * axes[:,:,4]
-        tip = (
-            to_local[:, None] @ (controlled - base[:, None]).unsqueeze(-1)
-        ).squeeze(-1)
+            radial = (0.077 - 0.26 * depth).clamp(0.006, 0.066)
+            controlled = links[:, :, 3] - depth * axes[:, :, 3] - radial * axes[:, :, 4]
+        tip = (to_local[:, None] @ (controlled - base[:, None]).unsqueeze(-1)).squeeze(
+            -1
+        )
         tip[:, :, 2] += base[:, None, 2]
         tip_rot = to_local[:, None] @ tip_R
         snap = self.ticks == 90
         self.wrist_frame[snap] = tip_rot[snap]
-        jac = torch.cross(axes, controlled[:,:,None] - links, dim=-1).transpose(-1, -2)
+        jac = torch.cross(axes, controlled[:, :, None] - links, dim=-1).transpose(
+            -1, -2
+        )
         linear = to_local[:, None] @ jac
         full = torch.cat(
             (linear, 0.14 * (to_local[:, None] @ axes.transpose(-1, -2))), 2
@@ -370,7 +376,9 @@ class CartesianObservation(ObservedKinematics):
                 self.wrist_frame.flatten(1),
                 inverse(linear[:, :, :, :3]).flatten(1),
                 inverse(full).flatten(1),
-                (turn if self.armor_profile is None else torch.zeros_like(turn))[:, None],
+                (turn if self.armor_profile is None else torch.zeros_like(turn))[
+                    :, None
+                ],
                 q.flatten(1),
             ),
             1,
@@ -457,7 +465,11 @@ def decode(plan, kin, home, upper, lower, wrist_flex=None, forearm_roll=None):
         # 夹紧前调腕，使小臂/腕面的接触姿态可优化；夹住后沿用实测腕姿。
         first[:, :, 4] += wrist_flex if wrist_flex.ndim == 2 else wrist_flex[:, None]
     if forearm_roll is not None:
-        first[:, :, 3] += (forearm_roll if forearm_roll.ndim == 2 else forearm_roll[:, None] * plan.new_tensor([1, -1]))
+        first[:, :, 3] += (
+            forearm_roll
+            if forearm_roll.ndim == 2
+            else forearm_roll[:, None] * plan.new_tensor([1, -1])
+        )
     angular = skew_vector(
         twist[:, None]
         @ hold_rot.reshape(-1, 2, 3, 3)
@@ -637,15 +649,19 @@ class CartesianModel(MLPModel):
             roll = adjust[:, 13] * context[:, 1]
             armor = obs.get("armor_profile", None)
             if armor is not None:
-                center[:,1] += armor[:,1] * context[:,1]
-                center[:,2] += armor[:,2] * context[:,1]
-                separation = separation + torch.nn.functional.normalize(separation, dim=1) * (armor[:,3] * closing)[:,None]
-                plan = torch.cat((center, separation, plan[:,6:]),1)
-                left_roll, left_flex = armor[:,4], armor[:,5]
+                center[:, 1] += armor[:, 1] * context[:, 1]
+                center[:, 2] += armor[:, 2] * context[:, 1]
+                separation = (
+                    separation
+                    + torch.nn.functional.normalize(separation, dim=1)
+                    * (armor[:, 3] * closing)[:, None]
+                )
+                plan = torch.cat((center, separation, plan[:, 6:]), 1)
+                left_roll, left_flex = armor[:, 4], armor[:, 5]
                 # 两件壳都向各自的局部 -Y 凸出。为使内侧同时对准箱面，右前臂须多转半圈。
                 right_roll = torch.atan2(left_roll.sin(), -left_roll.cos())
-                roll = torch.stack((left_roll, right_roll),1)
-                flex = torch.stack((left_flex, -left_flex),1)
+                roll = torch.stack((left_roll, right_roll), 1)
+                flex = torch.stack((left_flex, -left_flex), 1)
         mean = (
             decode(
                 plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll

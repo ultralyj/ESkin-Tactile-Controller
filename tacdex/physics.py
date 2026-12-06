@@ -81,6 +81,7 @@ class Physics:
             from .grasp_contact import GraspContacts
 
             from .armor import ArmorLoads
+
             self.grasp = GraspContacts(self)
             self.armor = ArmorLoads(self)
 

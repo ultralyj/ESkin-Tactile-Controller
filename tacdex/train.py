@@ -66,9 +66,7 @@ def run(
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.set_float32_matmul_precision("highest")
-    state = (
-        load_policy(resume) if resume else None
-    )
+    state = load_policy(resume) if resume else None
     use_geometry = state["config"]["env"].get("geometry", False) if state else False
     if feedback:
         use_geometry = "feedback"

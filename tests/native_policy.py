@@ -104,9 +104,9 @@ def evaluate(checkpoint, cases, destination, device):
     takeoff = start[:, :2].copy()
     done = np.zeros(n, bool)
     groups = surface_groups(model)
-    loads = np.zeros((1000,n,len(GROUPS),2))
-    in_air = np.zeros((1000,n),bool)
-    armor_area = np.zeros((1000,n))
+    loads = np.zeros((1000, n, len(GROUPS), 2))
+    in_air = np.zeros((1000, n), bool)
+    armor_area = np.zeros((1000, n))
     rows = [None] * n
     for tick in range(1000):
         points = surface(dimensions, generator=rng).numpy()
@@ -150,10 +150,14 @@ def evaluate(checkpoint, cases, destination, device):
                     other = pair[0] if pair[1] == geom else pair[1]
                     sign = 1 if pair[1] == geom else -1
                     force = np.empty(6)
-                    mujoco.mj_contactForce(m,d,int(cid),force)
-                    if force[0] > .001:
-                        loads[tick,i,groups[other],0] += .002 * force[0]
-                        loads[tick,i,groups[other],1] += .002 * sign * (force[:3] @ d.contact[cid].frame.reshape(3,3)[:,2])
+                    mujoco.mj_contactForce(m, d, int(cid), force)
+                    if force[0] > 0.001:
+                        loads[tick, i, groups[other], 0] += 0.002 * force[0]
+                        loads[tick, i, groups[other], 1] += (
+                            0.002
+                            * sign
+                            * (force[:3] @ d.contact[cid].frame.reshape(3, 3)[:, 2])
+                        )
                 touched = (pairs == geom).any(1) & (d.contact.dist <= 0)
                 if touched.any() and np.isin(pairs[touched], list(chassis_geoms)).any():
                     chassis_touched[i] = True
@@ -212,8 +216,10 @@ def evaluate(checkpoint, cases, destination, device):
                         cell = (axis, loc[axis] >= 0, tile[u], tile[v])
                         shell_cells[cell] = cells[cell]
                         shell_sides.add(groups[other] % 2)
-            in_air[tick,i] = height > .05
-            armor_area[tick,i] = sum(shell_cells.values()) if len(shell_sides)==2 else 0
+            in_air[tick, i] = height > 0.05
+            armor_area[tick, i] = (
+                sum(shell_cells.values()) if len(shell_sides) == 2 else 0
+            )
             if height > 0.05:
                 air_count[i] += 1
                 if len(loaded_sides) == 2:
@@ -241,9 +247,17 @@ def evaluate(checkpoint, cases, destination, device):
             }
         if done.all():
             break
-    for i,row in enumerate(rows):
-        steps=round(row["seconds"]*50)
-        row.update(summarize(loads[:steps,i],armor_area[:steps,i],in_air[:steps,i],row["carried_to_goal"] and not row["chassis_touched"],worlds[i][0].body_mass[box]*9.81))
+    for i, row in enumerate(rows):
+        steps = round(row["seconds"] * 50)
+        row.update(
+            summarize(
+                loads[:steps, i],
+                armor_area[:steps, i],
+                in_air[:steps, i],
+                row["carried_to_goal"] and not row["chassis_touched"],
+                worlds[i][0].body_mass[box] * 9.81,
+            )
+        )
     payload = {
         "armor_carry": sum(r["armor_carry"] for r in rows),
         "endpoint_incidents": sum(r["endpoint_loaded"] for r in rows),

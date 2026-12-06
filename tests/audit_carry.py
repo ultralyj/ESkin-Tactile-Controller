@@ -161,8 +161,30 @@ def audit(folder):
                 for key, value in audited.items():
                     if not np.isclose(row[key], value, atol=5e-4, rtol=1e-5):
                         raise AssertionError(f"案例 {i} 的盔甲载荷 {key} 与回放不符")
+                # 分开计量运送距离与最终对齐。每次失去任一臂甲支撑都重新计程。
+                segment = np.r_[False, air & dual, False]
+                changes = np.flatnonzero(segment[1:] != segment[:-1]).reshape(-1, 2)
+                best = 0.0
+                for t0, t1 in changes:
+                    forces = load[t0:t1].cumsum(0)
+                    duration = 0.02 * np.arange(1, t1 - t0 + 1)
+                    supported = (
+                        forces[:, armor, 1].sum(1) >= 0.8 * weights[i] * duration
+                    )
+                    supported &= forces[:, armor, 0].sum(1) >= 0.9 * forces[
+                        :, robot, 0
+                    ].sum(1)
+                    progress = (xyz[t0:t1, :2] - xyz[t0, :2]) @ axis
+                    best = max(best, float(progress[supported].max(initial=0)))
                 contact_summary.update(
                     audited,
+                    armor_progress_m=best,
+                    armor_transport=bool(
+                        best >= 0.5
+                        and not wrist
+                        and not hits.any()
+                        and not row["tipped"]
+                    ),
                     armor_up_N=float(mean_force[armor, 1].sum()),
                     weight_N=float(weights[i]),
                     wrist_peak_20ms_N=float(load[:, groups["wrist_end"], 0].max() * 50),
@@ -189,7 +211,12 @@ def audit(folder):
             else {}
         ),
         **(
-            {"armor_carry": sum(x["armor_carry"] for x in items)} if audit_armor else {}
+            {
+                "armor_carry": sum(x["armor_carry"] for x in items),
+                "armor_transport": sum(x["armor_transport"] for x in items),
+            }
+            if audit_armor
+            else {}
         ),
         "cases": items,
     }

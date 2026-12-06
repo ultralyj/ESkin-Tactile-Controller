@@ -139,7 +139,12 @@ def evaluate(checkpoint, out, video=True):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    env = BoxEnv(24, seed=42, auto_reset=False)
+    env = BoxEnv(
+        24,
+        seed=42,
+        auto_reset=False,
+        geometry=state["config"]["env"].get("geometry", False),
+    )
     cases = fixed_cases(env)
     env.reset(env.ids, cases)
     obs = env.get_observations()
@@ -168,14 +173,14 @@ def evaluate(checkpoint, out, video=True):
             if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
                 raise RuntimeError("评估物理溢出或状态异常")
             # 只累计同一段连续离地超过 5 cm 的水平净位移，落地即重置段起点。
-            air = extra["metrics"]["height_m"] > .05
+            air = extra["metrics"]["height_m"] > 0.05
             takeoff = torch.where((air & ~air_previous)[:, None], box_xy, takeoff)
-            distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.)
+            distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.0)
             max_carry = torch.maximum(max_carry, distance)
             air_previous = air
             for key, arr in {
                 "airborne_travel_m": max_carry,
-                "carried_to_goal": env.held & (max_carry >= .50),
+                "carried_to_goal": env.held & (max_carry >= 0.50),
                 **extra["metrics"],
                 **{
                     k: getattr(env, k)

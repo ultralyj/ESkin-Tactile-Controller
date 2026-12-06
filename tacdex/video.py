@@ -16,9 +16,14 @@ def record(payload, dest):
     import mujoco
     from PIL import Image, ImageDraw
     from .env import BoxEnv
-    from .policy import CloudModel
+    from rsl_rl.utils import resolve_callable
 
-    env = BoxEnv(1, seed=42, auto_reset=False)
+    env = BoxEnv(
+        1,
+        seed=42,
+        auto_reset=False,
+        geometry=payload["actor_config"]["class_name"].endswith("CarryModel"),
+    )
     # 固定同一目标，便于按训练进度比较录像；策略只读取点云和本体状态。
     size = env.size.new_tensor([[0.45, 0.35, 0.60]])
     pos = size.new_tensor([[0.0, -1.05, 0.3001]])
@@ -27,8 +32,8 @@ def record(payload, dest):
     env.reset(env.ids, (size, pos, size[:, 0] * 0, goal, rot))
     obs = env.get_observations()
     args = payload["actor_config"].copy()
-    args.pop("class_name")
-    actor = CloudModel(obs, payload["groups"], "actor", 14, **args).to(env.device)
+    model_cls = resolve_callable(args.pop("class_name"))
+    actor = model_cls(obs, payload["groups"], "actor", 14, **args).to(env.device)
     actor.load_state_dict(payload["weights"])
     actor.eval()
     m = env.p.host

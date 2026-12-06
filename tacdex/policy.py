@@ -56,3 +56,49 @@ def ppo_config(n):
             desired_kl=0.016,
         ),
     )
+
+
+class CarryModel(MLPModel):
+    """长方体策略，使用点云形状、本体感知和测量关节位置的残差参数化。"""
+
+    def _get_obs_dim(self, obs, obs_groups, obs_set):
+        return obs_groups[obs_set], obs["geometry"].shape[1] + obs["proprio"].shape[1]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # 与环境的绝对目标角归一化一致；输出依旧是每个关节的绝对指令。
+        self.register_buffer(
+            "home",
+            torch.tensor(
+                [-0.55, -1.3, -1.0, 0.0, 0.0, 0.0, 0.55, -1.3, -1.0, 0.0, 0.0, 0.0]
+            ),
+        )
+        self.register_buffer(
+            "upper", torch.tensor([3.107, 3.107, 2.531, 3.107, 3.107, 6.28] * 2)
+        )
+        self.register_buffer(
+            "lower", torch.tensor([-3.107, -3.107, -3.107, -3.107, -3.107, -6.28] * 2)
+        )
+
+    def get_latent(self, obs, masks=None, hidden_state=None):
+        """合并由当前观测得到的张量，不需要示教器参与推理。"""
+        return torch.cat((obs["geometry"], obs["proprio"]), dim=1)
+
+    def mean_action(self, features):
+        """由紧凑的无特权特征映射到 14 维控制指令。"""
+        q = features[:, -47:-35] - self.home
+        absolute = q / torch.where(
+            q >= 0, self.upper - self.home, self.home - self.lower
+        )
+        delta = self.mlp(features)
+        return torch.cat((absolute + delta[:, :12], delta[:, 12:]), dim=1)
+
+    def forward(self, obs, masks=None, hidden_state=None, stochastic_output=False):
+        latent = self.get_latent(obs)
+        if self.distribution is None:
+            return self.mlp(latent)
+        output = self.mean_action(latent)
+        if stochastic_output:
+            self.distribution.update(output)
+            return self.distribution.sample()
+        return self.distribution.deterministic_output(output)

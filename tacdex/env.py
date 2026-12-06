@@ -26,7 +26,9 @@ class BoxEnv:
     num_actions = 14
     max_episode_length = 1000
 
-    def __init__(self, num_envs, seed=42, auto_reset=True, device="cuda:0"):
+    def __init__(
+        self, num_envs, seed=42, auto_reset=True, device="cuda:0", geometry=False
+    ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
             seed=seed,
@@ -38,6 +40,8 @@ class BoxEnv:
             threshold=0.02,
             hold_steps=25,
         )
+        self.geometry = geometry
+        self.cfg["geometry"] = geometry
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.p = Physics(num_envs, device)
         self.ids = torch.arange(num_envs, device=device)
@@ -167,8 +171,8 @@ class BoxEnv:
         axis_dot = (rotation[:, :, :2] * p.rot[:, p.base, :, :1]).sum(1)
         idx = axis_dot.abs().argmax(1)
         axis = rotation[self.ids, :, idx] * axis_dot[self.ids, idx].sign()[:, None]
-        half = .5 * self.size[self.ids,idx]
-        center = p.pos[:, p.box] + .25 * self.size[:, 2:3] * rotation[:, :, 2]
+        half = 0.5 * self.size[self.ids, idx]
+        center = p.pos[:, p.box] + 0.25 * self.size[:, 2:3] * rotation[:, :, 2]
         offset = axis * half[:, None]
         handles = torch.stack((center + offset, center - offset), 1)
         wrists = p.pos[:, self.arm_bodies[1::2]]
@@ -205,6 +209,13 @@ class BoxEnv:
             ),
             1,
         )
+        if self.geometry:
+            from .geometry import box_features
+
+            return TensorDict(
+                dict(cloud=clouds, geometry=box_features(clouds), proprio=proprio),
+                batch_size=[self.num_envs],
+            )
         return TensorDict(
             dict(cloud=clouds, proprio=proprio), batch_size=[self.num_envs]
         )
@@ -239,14 +250,13 @@ class BoxEnv:
         self.tipped |= p.rot[:, p.base, 2, 2] < math.cos(math.radians(48))
         grip_distance = self.grasp_distance()
         close = torch.exp(-8 * grip_distance)
-        lift = (height / .16).clamp(0, 1)
+        lift = (height / 0.16).clamp(0, 1)
         # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
-        shaping = .08 * torch.exp(-2 * grip_distance) + .20 * close + close * lift
+        shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
         shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
         reward = (
             shaping
-            +
-            self.prev_error
+            + self.prev_error
             - err
             + 0.18 * (self.prev_approach - approach)
             + 0.02 * arrived
@@ -260,7 +270,14 @@ class BoxEnv:
         done = timeout | self.held | self.tipped
         extras = dict(
             time_outs=timeout & ~self.held & ~self.tipped,
-            metrics=dict(error_m=raw, log_error=err, height_m=height, travel_m=travel, grip_distance_m=grip_distance, lifted_fraction=(height>.05).float()),
+            metrics=dict(
+                error_m=raw,
+                log_error=err,
+                height_m=height,
+                travel_m=travel,
+                grip_distance_m=grip_distance,
+                lifted_fraction=(height > 0.05).float(),
+            ),
         )
         if self.auto_reset and (ids := done.nonzero().flatten()).numel():
             extras["episodes"] = {

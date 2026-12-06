@@ -95,6 +95,16 @@ def render(trace, output, selected=None):
     group = len(trace["size"]) // 3
     rows = [0, group, 2 * group] if selected is None else [selected]
     width, height = 432, 336
+    azimuth = 38.0
+    if selected is not None and "start" in trace:
+        # 从运动方向的侧面观察，使起点的箱子和绿色目标在画面中分开。
+        travel = trace["goal"][selected, :2] - trace["start"][selected, :2]
+        normal = np.array([-travel[1], travel[0]])
+        robot = trace["qpos"][-1, selected, :2] - trace["goal"][selected, :2]
+        if np.dot(normal, robot) < 0:
+            normal *= -1
+        if np.linalg.norm(normal) > 1e-6:
+            azimuth = float(np.degrees(np.arctan2(normal[1], normal[0])))
     renderer = mujoco.Renderer(m, height=height, width=width)
     data = mujoco.MjData(m)
     with subprocess.Popen(
@@ -141,7 +151,7 @@ def render(trace, output, selected=None):
                     (states[k, 1] + trace["goal"][k, 1]) / 2,
                     0.75,
                 ]
-                cam.azimuth = 38
+                cam.azimuth = azimuth
                 cam.elevation = -22
                 cam.distance = 3.9
                 renderer.update_scene(data, camera=cam)

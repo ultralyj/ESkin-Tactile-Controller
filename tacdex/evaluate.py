@@ -53,14 +53,13 @@ def fixed_cases(env):
     return size, pos, yaw, goal, rot
 
 
-def unseen_cases(env):
+def unseen_cases(env, skip=0):
     """固定低差异留出集，连续改变尺寸、出发方位、位移及目标朝向。"""
     # 单个、冻结的采样表。不同模型使用完全相同的位姿；每类三十二项。
-    u = (
-        torch.quasirandom.SobolEngine(12, scramble=True, seed=42)
-        .draw(96)
-        .to(env.device)
-    )
+    sequence = torch.quasirandom.SobolEngine(12, scramble=True, seed=42)
+    if skip:
+        sequence.fast_forward(skip)
+    u = sequence.draw(96).to(env.device)
     row = torch.arange(len(u), device=env.device)
     task = row // 32
     size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
@@ -179,15 +178,22 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    n = 96 if split == "unseen" else 24
+    n = 24 if split == "fixed" else 96
     env = BoxEnv(
         n,
         seed=42,
         auto_reset=False,
         geometry=state["config"]["env"].get("geometry", False),
     )
-    cases = unseen_cases(env) if split == "unseen" else fixed_cases(env)
+    cases = (
+        fixed_cases(env)
+        if split == "fixed"
+        else unseen_cases(env, skip=96 if split == "verification" else 0)
+    )
     env.reset(env.ids, cases)
+    if split == "verification":
+        # 最终验证走上层接口，用实际提供的世界系点云恢复评价目标。
+        env.set_target(env.target_world.clone())
     obs = env.get_observations()
     cfg = copy.deepcopy(state["config"]["ppo"])
     alg = PPO.construct_algorithm(obs, env, cfg, env.device)
@@ -233,6 +239,10 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     both_steps = torch.zeros_like(ended)
     frames = []
     last_q = env.p.q.clone()
+    poses = torch.empty(env.max_episode_length, n, 12, device=env.device)
+    support = torch.empty(
+        env.max_episode_length, n, 2, dtype=torch.bool, device=env.device
+    )
     with torch.inference_mode():
         for step in range(env.max_episode_length):
             obs, _, terminal, extra = env.step(actor(obs))
@@ -271,6 +281,10 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
             right = torch.zeros_like(ended).scatter_add_(
                 0, world, (hit & (side[robot] == 2)).long()
             )
+            poses[step] = torch.cat(
+                (env.p.pos[:, env.p.box], env.p.rot[:, env.p.box].flatten(1)), 1
+            )
+            support[step] = torch.stack((left > 0, right > 0), 1)
             both_steps = torch.where(
                 env.streak > 0, both_steps + ((left > 0) & (right > 0)).long(), 0
             )
@@ -350,6 +364,10 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         goal=cases[3].cpu().numpy(),
         rotation=cases[4].cpu().numpy(),
         scoring_points=env.template.cpu().numpy(),
+        start=cases[1].cpu().numpy(),
+        scoring_goal=env.score_world.cpu().numpy(),
+        box_pose_50hz=poses[: step + 1].cpu().numpy(),
+        arm_contact_50hz=support[: step + 1].cpu().numpy(),
     )
     np.savez_compressed(out / "replay.npz", **trace)
     if video:
@@ -382,7 +400,9 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--no-video", action="store_true")
-    parser.add_argument("--split", choices=["fixed", "unseen"], default="fixed")
+    parser.add_argument(
+        "--split", choices=["fixed", "unseen", "verification"], default="fixed"
+    )
     parser.add_argument("--reference-only", action="store_true")
     a = parser.parse_args()
     evaluate(a.checkpoint, a.out, not a.no_video, a.split, a.reference_only)

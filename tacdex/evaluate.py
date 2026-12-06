@@ -13,6 +13,7 @@ import torch
 import wandb
 from rsl_rl.algorithms import PPO
 
+from .armor import GROUPS, summarize
 from .deployment import load_policy
 from .cloud import box_rotation
 from . import source_revision
@@ -233,6 +234,9 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     area_sum = torch.zeros(n, device=env.device)
     hits = torch.zeros_like(ended)
     contact_trace = torch.empty(env.max_episode_length, n, 2, device=env.device)
+    armor_trace = torch.empty(env.max_episode_length,n,len(GROUPS),2,device=env.device)
+    armor_area = torch.empty_like(armor_trace[:,:,0,0])
+    above = torch.empty_like(armor_area,dtype=torch.bool)
     box_xy = env.p.pos[:, env.p.box, :2]
     takeoff = box_xy.clone()
     travel_axis = torch.nn.functional.normalize(
@@ -271,6 +275,9 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 raise RuntimeError("评估物理溢出或状态异常")
             # 只累计同一段连续离地超过 5 cm 的水平净位移，落地即重置段起点。
             air = extra["metrics"]["height_m"] > 0.05
+            armor_trace[step] = env.p.armor.tensor
+            armor_area[step] = env.p.grasp.coverage(env.p.armor.arm_roles)
+            above[step] = air
             area = extra["metrics"]["bilateral_area_cm2"]
             hit = extra["metrics"]["chassis_hit"].bool()
             contact_trace[step] = torch.stack((hit.float(), area), 1)
@@ -351,9 +358,13 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
             done |= terminal
             if done.all():
                 break
+    loads, areas, airborne = [t[:step+1].cpu().numpy() for t in (armor_trace,armor_area,above)]
+    weights = (env.p.fields["body_mass"][:,env.p.box] * abs(env.p.host.opt.gravity[2])).cpu().numpy()
     rows = []
     for i in range(n):
         row = {k: v[i].item() for k, v in record.items()}
+        active_steps = int(ended[i])
+        row.update(summarize(loads[:active_steps,i],areas[:active_steps,i],airborne[:active_steps,i],row["clear_carry"],weights[i]))
         rows.append(
             dict(
                 case=i,
@@ -376,7 +387,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 "max_travel",
                 "error_m",
                 "log_error",
-                "clear_carry",
+                "clear_carry", "armor_carry", "endpoint_loaded", "armor_bilateral_fraction", "armor_normal_share", "armor_vertical_weight_fraction", "armor_area_cm2",
                 "chassis_touched",
                 "air_area_cm2",
                 "grasp_area_cm2",
@@ -397,6 +408,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     )
     (out / "evaluation.json").write_text(json.dumps(payload, indent=2))
     trace = dict(
+        armor_impulse_Ns=loads, armor_area_cm2=areas, load_groups=np.asarray(GROUPS), box_weight_N=weights,
         qpos=np.stack(frames),
         seconds=ended.cpu().numpy() * 0.02,
         size=cases[0].cpu().numpy(),

@@ -75,11 +75,14 @@ class Physics:
         self.rate = rate
         self.wtargets = wp.from_torch(self.targets)
 
+        self.armor = None
         self.grasp = None
         if monitor_contacts:
             from .grasp_contact import GraspContacts
 
+            from .armor import ArmorLoads
             self.grasp = GraspContacts(self)
+            self.armor = ArmorLoads(self)
 
         # 捕获同一个子步，十次重放期间每步都更新限速位置指令。
         def substep():
@@ -87,6 +90,7 @@ class Physics:
             mjw.step(self.m, self.d)
             if self.grasp is not None:
                 self.grasp.substep()
+                self.armor.substep()
             wp.launch(_track_overflow, n, [self.d.overflow, self.history])
 
         substep()
@@ -145,6 +149,7 @@ class Physics:
         """推进指定个数的 2 ms 物理子步。"""
         if self.grasp is not None:
             self.grasp.hit.zero_()
+            self.armor.impulses.zero_()
         for _ in range(substeps):
             wp.capture_launch(self.graph)
         self.refresh()

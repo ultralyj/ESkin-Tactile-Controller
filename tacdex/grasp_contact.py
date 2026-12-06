@@ -125,7 +125,7 @@ class GraspContacts:
             [p.d.nacon, c.geom, c.worldid, c.dist, self.roles, p.geom, self.hit],
         )
 
-    def coverage(self):
+    def coverage(self, roles=None):
         """以 16 mm 标称网格估计实际受力触点覆盖，返回双侧同时夹持面积（cm²）。"""
         p = self.p
         c = p.d.contact
@@ -143,7 +143,7 @@ class GraspContacts:
                 c.pos,
                 c.efc_address,
                 p.d.efc.force,
-                self.roles,
+                self.roles if roles is None else roles,
                 p.d.xpos,
                 p.d.xmat,
                 p.m.geom_size,

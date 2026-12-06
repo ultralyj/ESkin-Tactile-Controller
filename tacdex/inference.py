@@ -142,6 +142,8 @@ class BoxController:
                 fields["grasp_adjust"] = self.observer.adjust
             if self.observer.armor_profile is not None:
                 fields["armor_profile"] = self.observer.armor_profile
+            if self.observer.armor_trim is not None:
+                fields["armor_trim"] = self.observer.armor_trim
         elif self.geometry == "feedback":
             fields["geometry"], fields["reference"] = self.observer.observe(
                 cloud, proprio

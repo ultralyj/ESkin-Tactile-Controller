@@ -274,6 +274,8 @@ class BoxEnv:
                 self.cached["grasp_adjust"] = self.feedback.adjust
             if self.feedback.armor_profile is not None:
                 self.cached["armor_profile"] = self.feedback.armor_profile
+            if self.feedback.armor_trim is not None:
+                self.cached["armor_trim"] = self.feedback.armor_trim
             return self.cached
         if self.feedback is not None:
             features, reference = self.feedback.observe(clouds, proprio)

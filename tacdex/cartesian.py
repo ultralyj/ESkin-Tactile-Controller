@@ -26,6 +26,11 @@ class CartesianObservation(ObservedKinematics):
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
         self.armor_profile = None
+        self.armor_gains = None
+        self.armor_trim = None
+        self.ready, self.limits = ready, limits
+        self.trim_fraction = torch.zeros_like(self.yaw)
+        self.grip_bias = torch.zeros(n, 12, device=device)
         self.profile = None
         self.placement = None
         self.transport = None
@@ -82,7 +87,11 @@ class CartesianObservation(ObservedKinematics):
         Args:
             profile: [6] 或 [B,6]，依次为距腕轴向近端的距离、向底盘侧偏移、
                 高度修正、半臂距修正（m）、前臂滚转和屈腕角（rad）。
+                可追加九维末段参数，依次为切换停车距离（m）、平移和高度增益、
+                转动增益、夹持偏置保留比例、转腕增益、底盘纵向增益（1/m）、
+                单侧压紧位移（m）与俯仰至纵向的补偿（m/rad）。
         """
+        self.armor_gains = self.armor_trim = None
         if profile is None:
             self.armor_profile = None
             return
@@ -91,15 +100,22 @@ class CartesianObservation(ObservedKinematics):
         value = torch.as_tensor(profile, dtype=self.yaw.dtype, device=self.yaw.device)
         if (
             value.ndim not in (1, 2)
-            or value.shape[-1] != 6
+            or value.shape[-1] not in (6, 15)
+            or (value.ndim == 2 and value.shape[0] not in (1, len(self.yaw)))
             or not torch.isfinite(value).all()
         ):
-            raise ValueError("盔甲姿态需要六个有限参数")
-        self.armor_profile = value.expand(len(self.yaw), 6)
+            raise ValueError("每个实例需要六维盔甲姿态，可追加九维末段控制参数")
+        self.armor_profile = value[..., :6].expand(len(self.yaw), 6)
+        if value.shape[-1] == 15:
+            if (value[..., 6] <= 0).any():
+                raise ValueError("末段切换距离须大于零")
+            self.armor_gains = value[..., 6:].expand(len(self.yaw), 9)
 
     def reset(self, ids):
         self.yaw[ids] = 0
         self.ticks[ids] = -1
+        self.trim_fraction[ids] = 0
+        self.grip_bias[ids] = 0
         self.approach_normal[ids] = 0
         self.on_approach[ids] = False
         self.reverse_drive[ids] = False
@@ -419,6 +435,36 @@ class CartesianObservation(ObservedKinematics):
                     ),
                     1,
                 )
+        if self.armor_gains is not None:
+            # 只从点云箱底和本体观测判断切换时机。记录负载状态下的指令偏置。
+            enable = (
+                carry & (distance < self.armor_gains[:, 0]) & (measured_bottom > 0.055)
+            )
+            begin = enable & (self.trim_fraction == 0)
+            previous = proprio[:, -14:-2]
+            low, high = self.limits.unbind(1)
+            setpoint = self.ready + previous * torch.where(
+                previous >= 0, high - self.ready, self.ready - low
+            )
+            self.grip_bias = torch.where(
+                begin[:, None],
+                (setpoint - q.flatten(1)).clamp(-0.35, 0.35),
+                self.grip_bias,
+            )
+            self.trim_fraction = (
+                self.trim_fraction + 0.04 * (enable | (self.trim_fraction > 0))
+            ).clamp_max(1)
+            self.armor_trim = torch.cat(
+                (
+                    self.armor_gains,
+                    self.trim_fraction[:, None],
+                    self.grip_bias,
+                    angular,
+                    placement.clamp(-0.25, 0.25),
+                    box,
+                ),
+                1,
+            )
         self.ticks += docked.long()
         return shape, context, kine
 
@@ -581,6 +627,64 @@ def protect_chassis(action, adjust):
     )
 
 
+def align_with_armor(action, kinematics, trim, home, upper, lower):
+    """依据箱面位姿误差修正前臂甲接触点，同时维持夹紧。
+
+    Args:
+        action: [B,14] 归一化双臂和底盘指令。
+        kinematics: 底盘偏航系的两臂运动学特征，位置单位 m。
+        trim: [B,31] 标定增益、切换权重、负载角偏置和箱体位姿误差。
+        home: [12] 双臂待机绝对角，单位 rad。
+        upper: [12] 关节上限，单位 rad。
+        lower: [12] 关节下限，单位 rad。
+
+    Returns:
+        [B,14] 归一化指令。两侧前臂甲按同一箱体刚体位移分别修正。
+    """
+    gains, blend, preload, angular, shift, box = trim.split([9, 1, 12, 3, 3, 3], 1)
+    (
+        _,
+        xy_gain,
+        z_gain,
+        rot_gain,
+        bias_gain,
+        roll_gain,
+        drive_gain,
+        squeeze,
+        pitch_gain,
+    ) = gains.unbind(1)
+    tip = kinematics[:, :6].reshape(-1, 2, 3)
+    jac_inv = kinematics[:, 42:60].reshape(-1, 2, 3, 3)
+    q = kinematics[:, -12:].reshape(-1, 2, 6)
+    offset = tip - box[:, None]
+    delta = (
+        torch.linalg.cross(angular[:, None].expand_as(offset), offset)
+        * rot_gain[:, None, None]
+    )
+    delta = delta + (shift * torch.stack((xy_gain, xy_gain, z_gain), 1))[:, None]
+    delta[:, :, 1] += (pitch_gain * angular[:, 0])[:, None]
+    direction = (
+        torch.nn.functional.normalize(tip[:, 1] - tip[:, 0], dim=1) * squeeze[:, None]
+    )
+    delta = delta.clamp(-0.08, 0.08) + torch.stack((direction, -direction), 1)
+    dq = (jac_inv @ delta.unsqueeze(-1)).squeeze(-1).clamp(-0.35, 0.35)
+    near = (
+        q[:, :, :3]
+        + dq
+        + preload.reshape(-1, 2, 6)[:, :, :3] * bias_gain[:, None, None]
+    )
+    arms = action[:, :12]
+    nominal = home + arms * torch.where(arms >= 0, upper - home, home - lower)
+    wrist = nominal.reshape(-1, 2, 6)[:, :, 3:].clone()
+    wrist[:, :, 0] += (roll_gain * angular[:, 0])[:, None] * action.new_tensor([1, -1])
+    relative = torch.lerp(nominal, torch.cat((near, wrist), 2).flatten(1), blend) - home
+    command = relative / torch.where(relative >= 0, upper - home, home - lower)
+    drive = torch.lerp(
+        action[:, 12], (-drive_gain * shift[:, 1]).clamp(-0.35, 0.35), blend[:, 0]
+    )
+    return torch.cat((command, drive[:, None], action[:, 13:]), 1).clamp(-1, 1)
+
+
 class CartesianModel(MLPModel):
     """学生预测两腕中心、分离矢量、旋转及两路底盘速度，经运动学输出关节角。"""
 
@@ -668,6 +772,11 @@ class CartesianModel(MLPModel):
             )
             + self.scale * fit.tanh()
         )
+        trim = obs.get("armor_trim", None)
+        if trim is not None:
+            mean = align_with_armor(
+                mean, obs["kinematics"], trim, self.home, self.upper, self.lower
+            )
         if adjust is not None:
             mean = protect_chassis(mean, adjust)
         if stochastic_output:

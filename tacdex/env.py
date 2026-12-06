@@ -159,6 +159,21 @@ class BoxEnv:
         dist = (local.abs() - self.size[ids, None] / 2).clamp_min(0).norm(dim=2)
         return dist.reshape(-1, 2, 2).amin(2).mean(1)
 
+    def grasp_distance(self):
+        """计算两只腕到箱体相对两侧的平均距离（m），只用于训练奖励。"""
+        p = self.p
+        rotation = p.rot[:, p.box]
+        # 左腕应在底盘 +X 侧，可从箱体四个水平方向接近。
+        axis_dot = (rotation[:, :, :2] * p.rot[:, p.base, :, :1]).sum(1)
+        idx = axis_dot.abs().argmax(1)
+        axis = rotation[self.ids, :, idx] * axis_dot[self.ids, idx].sign()[:, None]
+        half = .5 * self.size[self.ids,idx]
+        center = p.pos[:, p.box] + .25 * self.size[:, 2:3] * rotation[:, :, 2]
+        offset = axis * half[:, None]
+        handles = torch.stack((center + offset, center - offset), 1)
+        wrists = p.pos[:, self.arm_bodies[1::2]]
+        return (wrists - handles).norm(dim=2).mean(1)
+
     def get_observations(self):
         """取得两组独立箱面点及本体状态，以底盘的位置和偏航为共同参考。"""
         p = self.p
@@ -222,7 +237,15 @@ class BoxEnv:
         self.lifted |= height > 0.05
         self.dropped |= self.lifted & (height < 0.012) & (p.v[:, -4] < -0.25)
         self.tipped |= p.rot[:, p.base, 2, 2] < math.cos(math.radians(48))
+        grip_distance = self.grasp_distance()
+        close = torch.exp(-8 * grip_distance)
+        lift = (height / .16).clamp(0, 1)
+        # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
+        shaping = .08 * torch.exp(-2 * grip_distance) + .20 * close + close * lift
+        shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
         reward = (
+            shaping
+            +
             self.prev_error
             - err
             + 0.18 * (self.prev_approach - approach)
@@ -237,7 +260,7 @@ class BoxEnv:
         done = timeout | self.held | self.tipped
         extras = dict(
             time_outs=timeout & ~self.held & ~self.tipped,
-            metrics=dict(error_m=raw, log_error=err, height_m=height, travel_m=travel),
+            metrics=dict(error_m=raw, log_error=err, height_m=height, travel_m=travel, grip_distance_m=grip_distance, lifted_fraction=(height>.05).float()),
         )
         if self.auto_reset and (ids := done.nonzero().flatten()).numel():
             extras["episodes"] = {

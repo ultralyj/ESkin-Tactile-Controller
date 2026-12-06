@@ -25,6 +25,16 @@ class CartesianObservation(ObservedKinematics):
         self.spin = torch.zeros_like(self.anchor)
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
+        self.profile = None
+        self.reach = torch.zeros_like(self.yaw)
+        self.adjust = None
+
+    def use_grasp_profile(self, profile):
+        """设置停车净空、腕高偏移、额外夹紧、腕深和屈腕角（m、m、m、m、rad）。"""
+        if profile is not None:
+            self.profile = torch.as_tensor(
+                profile, dtype=self.yaw.dtype, device=self.yaw.device
+            ).expand(len(self.yaw), 5)
 
     def reset(self, ids):
         self.yaw[ids] = 0
@@ -61,10 +71,16 @@ class CartesianObservation(ObservedKinematics):
         axis_id = rel[:, 0, :2].abs().argmax(1)
         axis = rel[self.ids, :, axis_id] * rel[self.ids, 0, axis_id, None].sign()
         half_side = axis * size[self.ids, axis_id, None] / 2
+        dock_radius = 0.52
+        if self.profile is not None:
+            # 用当前点云拟合的箱体支撑半径和底盘外包围矩形估计平面净空。
+            extent = (rel[:, :2].abs() * size[:, None]).sum(2) / 2
+            gaps = box[:, :2].abs() - extent - box.new_tensor([0.20, 0.28])
+            dock_radius = (extent[:, 1] + 0.28 + self.profile[:, 0]).clamp_min(0.52)
         dock = (
             (self.ticks < 0)
             & (box[:, 0].abs() < 0.055)
-            & ((box[:, 1] + 0.52).abs() < 0.05)
+            & ((box[:, 1] + dock_radius).abs() < 0.05)
         )
         self.ticks = torch.where(dock, 0, self.ticks)
         self.anchor[dock], self.side[dock], self.heading[dock] = (
@@ -128,7 +144,7 @@ class CartesianObservation(ObservedKinematics):
                 self.spin,
                 torch.stack(
                     (
-                        approach_distance - 0.52,
+                        approach_distance - dock_radius,
                         bearing,
                         distance,
                         steer,
@@ -173,6 +189,12 @@ class CartesianObservation(ObservedKinematics):
             ),
             1,
         )
+        if self.profile is not None:
+            self.reach[dock] = dock_radius[dock] - 0.52
+            reach = torch.where(docked, self.reach, dock_radius - 0.52)
+            self.adjust = torch.cat(
+                (reach[:, None], self.profile[:, 1:], gaps, box[:, 1:2]), 1
+            )
         self.ticks += docked.long()
         return shape, context, kine
 
@@ -192,7 +214,7 @@ def skew_vector(matrix):
     )
 
 
-def decode(plan, kin, home, upper, lower):
+def decode(plan, kin, home, upper, lower, wrist_flex=None):
     """将网络的双腕目标和底盘命令变为 [B,14] 关节绝对目标和速度指令。"""
     tip, rot, hold_rot, inv_xyz, inv_full, turn, q = kin.split(
         [6, 18, 18, 18, 72, 1, 12], 1
@@ -215,6 +237,9 @@ def decode(plan, kin, home, upper, lower):
     first = torch.cat(
         (q[:, :, :3] + xyz.clamp(-0.4, 0.4), torch.zeros_like(q[:, :, 3:])), 2
     )
+    if wrist_flex is not None:
+        # 夹紧前调腕，使小臂/腕面的接触姿态可优化；夹住后沿用实测腕姿。
+        first[:, :, 4] += wrist_flex[:, None]
     angular = skew_vector(
         twist[:, None]
         @ hold_rot.reshape(-1, 2, 3, 3)
@@ -292,6 +317,25 @@ class WristPlanner(nn.Module):
         return torch.cat((center, separation, rotation, chassis), 1)
 
 
+def protect_chassis(action, adjust):
+    """依点云估计的脚印间隙限制向箱体逼近的线速度及窄间隙内的转向。"""
+    xgap, ygap, box_y = adjust[:, 5], adjust[:, 6], adjust[:, 7]
+    gap = torch.maximum(xgap, ygap)
+    ahead = torch.where(box_y < 0, 1.0, -1.0)
+    approach = action[:, 12] * ahead
+    limit = ((ygap - 0.045) * 7).clamp(-0.85, 1)
+    speed = torch.where(xgap < 0.04, torch.minimum(approach, limit), approach) * ahead
+    turn_limit = ((gap - 0.012) * 14).clamp(0, 1)
+    return torch.cat(
+        (
+            action[:, :12],
+            speed[:, None],
+            action[:, 13:14].clamp(-turn_limit[:, None], turn_limit[:, None]),
+        ),
+        1,
+    )
+
+
 class CartesianModel(MLPModel):
     """学生预测两腕中心、分离矢量、旋转及两路底盘速度，经运动学输出关节角。"""
 
@@ -332,10 +376,28 @@ class CartesianModel(MLPModel):
         if self.distribution is None:
             return fit
         plan = self.planner(obs["context"])
+        flex = None
+        adjust = obs.get("grasp_adjust", None)
+        if adjust is not None:
+            context = obs["context"]
+            closing = context[:, 2]
+            center = plan[:, :3].clone()
+            center[:, 1] -= adjust[:, 0] + adjust[:, 3] * context[:, 1]
+            center[:, 2] += adjust[:, 1] * context[:, 1]
+            separation = plan[:, 3:6]
+            separation = (
+                separation
+                - torch.nn.functional.normalize(separation, dim=1)
+                * ((adjust[:, 2] * closing)[:, None])
+            )
+            plan = torch.cat((center, separation, plan[:, 6:]), 1)
+            flex = adjust[:, 4] * context[:, 1]
         mean = (
-            decode(plan, obs["kinematics"], self.home, self.upper, self.lower)
+            decode(plan, obs["kinematics"], self.home, self.upper, self.lower, flex)
             + self.scale * fit.tanh()
         )
+        if adjust is not None:
+            mean = protect_chassis(mean, adjust)
         if stochastic_output:
             self.distribution.update(mean)
             return self.distribution.sample()

@@ -196,6 +196,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         geometry=state["config"]["env"].get("geometry", False),
         alignment_reward=state["config"]["env"].get("alignment_reward", False),
         monitor_contacts=True,
+        grasp_profile=state["config"]["env"].get("grasp_profile"),
     )
     cases = (
         fixed_cases(env)
@@ -412,7 +413,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     if video:
         render(trace, out / "replay.mp4")
         first = next(
-            (r["case"] for r in rows if r["task"] == "Carry" and r["carried_to_goal"]),
+            (r["case"] for r in rows if r["task"] == "Carry" and r["clear_carry"]),
             None,
         )
         if first is not None:

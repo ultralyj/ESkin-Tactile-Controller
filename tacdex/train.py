@@ -51,6 +51,7 @@ def run(
     anchor=False,
     alignment_reward=False,
     grasp_reward=False,
+    grasp_profile=None,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -75,12 +76,17 @@ def run(
     grasp_reward = grasp_reward or bool(
         state and state["config"]["env"].get("grasp_reward")
     )
+    if grasp_profile is None and state:
+        grasp_profile = state["config"]["env"].get("grasp_profile")
+    if grasp_profile is not None and use_geometry != "cartesian":
+        raise ValueError("大面积抓取参数需要双腕任务空间策略")
     env = BoxEnv(
         n,
         seed,
         geometry=use_geometry,
         alignment_reward=alignment_reward or grasp_reward,
         grasp_reward=grasp_reward,
+        grasp_profile=grasp_profile,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -205,7 +211,12 @@ def run(
                 upload["latest_checkpoint"] = str(saved)
             if it % VIDEO_EVERY == 0:
                 movie = record_step(
-                    path / "videos", it, alg.get_policy(), cfg, env.geometry
+                    path / "videos",
+                    it,
+                    alg.get_policy(),
+                    cfg,
+                    env.geometry,
+                    grasp_profile,
                 )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
@@ -237,6 +248,7 @@ if __name__ == "__main__":
     parser.add_argument("--anchor", action="store_true")
     parser.add_argument("--alignment-reward", action="store_true")
     parser.add_argument("--grasp-reward", action="store_true")
+    parser.add_argument("--grasp-profile", type=float, nargs=5)
     args = parser.parse_args()
     run(
         args.envs,
@@ -247,4 +259,5 @@ if __name__ == "__main__":
         args.anchor,
         args.alignment_reward,
         args.grasp_reward,
+        args.grasp_profile,
     )

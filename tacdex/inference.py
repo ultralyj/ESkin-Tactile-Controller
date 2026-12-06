@@ -49,6 +49,10 @@ class BoxController:
                 else ObservedFeedback
             )
             self.observer = measurement(worlds, self.device, m, self.home, self.limits)
+            if self.geometry == "cartesian":
+                self.observer.use_grasp_profile(
+                    state["config"]["env"].get("grasp_profile")
+                )
         elif self.geometry == "memory":
             from .geometry import GraspMemory
 
@@ -134,6 +138,8 @@ class BoxController:
             fields["geometry"], fields["context"], fields["kinematics"] = (
                 self.observer.observe(cloud, proprio)
             )
+            if self.observer.adjust is not None:
+                fields["grasp_adjust"] = self.observer.adjust
         elif self.geometry == "feedback":
             fields["geometry"], fields["reference"] = self.observer.observe(
                 cloud, proprio

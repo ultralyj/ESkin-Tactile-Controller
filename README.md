@@ -2,6 +2,26 @@
 
 目标是让移动双臂机器人按照目标点云搬动地面的箱子。训练使用一个固定任务分布、种子 42、50 Hz 策略和 2 ms 物理步长。GPU 后端使用 MuJoCo Warp 3.11，参考轨迹由原生 MuJoCo 4.0.1 生成。铠甲接触外扩为 0 mm，启用多点 CCD。各碰撞形状对的接触点数取决于 Warp 支持的窄相位算法。
 
+## 前臂甲抱箱
+
+当前搬运控制器用双侧前臂甲合抱箱面，腕部回折。控制点固定在 `link4` 的壳表面。策略输入为两份 128 点箱面云、上一拍动作和本体状态。接触审计以 2 ms 子步读取求解器的法向力、摩擦力，按碰撞几何区分左右前臂甲、左右上臂甲、躯干甲、腕端与相机、裸连杆、底盘与轮子、地面。腕端和底盘保留真实的刚体碰撞。
+
+双侧臂甲当拍均受力时，训练奖励实际接触覆盖的箱面网格面积，以及悬空时盔甲提供的竖直支撑。网格边长约 16 mm，同一箱面格去重计数，面积是离散估计值。腕端首次受力超过 1 mN 或箱子接触底盘即结束训练回合。评估会继续运行，统计整回合的事件。末段位置修正根据点云位姿误差与双臂关节反馈生成。
+
+从旧搬运策略继续训练并部署已冻结的抱持姿态，可在工程根目录执行
+
+```bash
+.venv/bin/python -m tacdex.train --armor-carry --envs 2048 --updates 500 \
+  --resume runs/contact-transport-s42/deployment.json --out runs/armor-surface-s42
+.venv/bin/python -m tacdex.deployment runs/armor-surface-s42/checkpoints/iter_0001500.pt \
+  --armor --out runs/armor-surface-s42/deployment.json
+.venv/bin/python -m tacdex.evaluate runs/armor-surface-s42/deployment.json \
+  --split verification --out runs/armor-surface-s42/evaluation/verification
+.venv/bin/python tests/audit_carry.py runs/armor-surface-s42/evaluation/verification
+```
+
+`BoxController("runs/armor-surface-s42/deployment.json")` 加载权重和经开发场景标定的抱持姿态。`armor_carry` 要求全程无底盘或腕端事件、箱底在同一段高于 5 cm 的空中运动里向目标净位移至少 0.5 m，几何误差连续 0.5 s 小于 2 cm。全部悬空控制周期中，双侧臂甲须同时受力至少 90% 的时间，盔甲须贡献至少 90% 的机器人法向冲量及至少 80% 的重力竖直冲量。独立轨迹复核另列 `armor_transport`，表示双侧臂甲连续受力、有效支撑时曾完成 0.5 m 净搬运。右侧回放特写用橙色标示当拍受力的盔甲组，力值为该 20 ms 控制周期的平均值。
+
 ## 工程和运行
 
 在阿里云进入 `/opt/luoyiji/code/projects/tacdex`。工程使用 Python 3.12、CUDA 13、EGL 和系统 ffmpeg。已有的独立环境为 `.venv`。重建环境时用 `uv venv --python 3.12.16` 和 `uv pip sync requirements.lock`，并确保 PyTorch 与 CUDA 13 的驱动兼容。

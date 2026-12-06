@@ -16,7 +16,7 @@ from rsl_rl.algorithms import PPO
 
 from . import source_revision
 from .env import BoxEnv
-from .deployment import CARRY_PROFILE, load_policy
+from .deployment import ARMOR_TRAIN_POSE, ARMOR_ALIGNMENT, CARRY_PROFILE, load_policy
 from .policy import ppo_config
 from .schedule import KEEP, SAVE_EVERY, VIDEO_EVERY, checkpoint_step, record_step
 
@@ -85,6 +85,8 @@ def run(
     if armor_profile is None and state:
         armor_profile = state["config"]["env"].get("armor_profile")
     if armor_profile is not None:
+        if use_geometry != "cartesian" or grasp_profile is None:
+            raise ValueError("前臂甲模式需要带夹持几何参数的笛卡尔检查点")
         grasp_reward = True
     env = BoxEnv(
         n,
@@ -257,7 +259,15 @@ if __name__ == "__main__":
     parser.add_argument("--alignment-reward", action="store_true")
     parser.add_argument("--grasp-reward", action="store_true")
     parser.add_argument("--grasp-profile", type=float, nargs="+")
-    parser.add_argument("--armor-profile", type=float, nargs="+")
+    armor = parser.add_mutually_exclusive_group()
+    armor.add_argument("--armor-profile", type=float, nargs="+")
+    armor.add_argument(
+        "--armor-carry",
+        dest="armor_profile",
+        action="store_const",
+        const=list(ARMOR_TRAIN_POSE + ARMOR_ALIGNMENT),
+        help="用前臂甲抱持、腕端避让与末段点云对齐续训",
+    )
     args = parser.parse_args()
     run(
         args.envs,

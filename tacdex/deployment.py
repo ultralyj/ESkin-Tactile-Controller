@@ -34,6 +34,37 @@ PLACEMENT_PROFILE = (
 )
 
 
+# 前臂甲位置与腕端回折的训练姿态（m、rad）。末段九项的单位见 use_armor。
+ARMOR_TRAIN_POSE = (
+    0.05818315968,
+    0.11475518346,
+    0.08176382631,
+    0.09973462671,
+    -1.72252643108,
+    2.604616642,
+)
+ARMOR_ALIGNMENT = (
+    0.09000000358,
+    0.69579446316,
+    0.58814018965,
+    0.70661818981,
+    0.99893277884,
+    -0.9776328802,
+    2.06511235237,
+    0.00890526827,
+    -0.10046888888,
+)
+# 256 个独立开发搬运场景中标定的六维姿态，优先降低腕端和底盘事件。
+ARMOR_CARRY_POSE = (
+    0.022712737321853638,
+    0.06531379371881485,
+    0.0705028772354126,
+    0.08555179834365845,
+    -2.1114115715026855,
+    3.037595272064209,
+)
+
+
 def load_policy(path):
     """读取可信检查点，或由部署 JSON 指定的同一份权重和控制参数。
 
@@ -95,12 +126,15 @@ def export(checkpoint, fit, output, armor=False):
         armor: 从十五维开发集结果绑定前臂甲夹持姿态。
     """
     checkpoint, output = Path(checkpoint), Path(output)
-    if armor and fit is None:
-        raise ValueError("盔甲部署导出需要已选定的标定文件")
+    defaults = (
+        ARMOR_CARRY_POSE + ARMOR_ALIGNMENT
+        if armor
+        else CARRY_PROFILE + PLACEMENT_PROFILE
+    )
     profile = (
         json.loads(Path(fit).read_text())["profile"]
         if fit is not None
-        else list(CARRY_PROFILE + PLACEMENT_PROFILE)
+        else list(defaults)
     )
     output.parent.mkdir(exist_ok=True, parents=True)
     with checkpoint.open("rb") as stream:

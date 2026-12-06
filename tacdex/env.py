@@ -372,9 +372,12 @@ class BoxEnv:
             if self.cfg["grasp_reward"]:
                 # 只有当前左右臂确实受力时才有覆盖收益。趋近目标的箱子收益更高。
                 coverage = (area / 32.0).clamp(0, 1)
+                goal_bottom = self.goal[:, 2] - (self.goal_rot[:, 2].abs() * self.size / 2).sum(1)
+                support = torch.where(goal_bottom > 0.05, (height / 0.05).clamp(0, 1), 1.0)
                 reward += (
                     0.025
                     * coverage
+                    * (0.15 + 0.85 * support)
                     * (0.2 + 0.8 * torch.exp(-err))
                     * (~self.chassis_touched)
                 )

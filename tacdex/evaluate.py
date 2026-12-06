@@ -198,6 +198,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         geometry=state["config"]["env"].get("geometry", False),
         alignment_reward=state["config"]["env"].get("alignment_reward", False),
         monitor_contacts=True,
+        armor_profile=state["config"]["env"].get("armor_profile"),
         grasp_profile=state["config"]["env"].get("grasp_profile"),
     )
     cases = (

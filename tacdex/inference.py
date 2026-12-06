@@ -52,6 +52,7 @@ class BoxController:
                 self.observer.use_grasp_profile(
                     state["config"]["env"].get("grasp_profile")
                 )
+                self.observer.use_armor(state["config"]["env"].get("armor_profile"))
         elif self.geometry == "memory":
             from .geometry import GraspMemory
 
@@ -139,6 +140,8 @@ class BoxController:
             )
             if self.observer.adjust is not None:
                 fields["grasp_adjust"] = self.observer.adjust
+            if self.observer.armor_profile is not None:
+                fields["armor_profile"] = self.observer.armor_profile
         elif self.geometry == "feedback":
             fields["geometry"], fields["reference"] = self.observer.observe(
                 cloud, proprio

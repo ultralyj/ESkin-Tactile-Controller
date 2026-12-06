@@ -117,11 +117,11 @@ def load_policy(path):
 
 
 def export(checkpoint, fit, output, armor=False):
-    """绑定指定权重与开发场景中选定的十四维控制参数，写入部署 JSON。
+    """将可信权重与开发场景中冻结的夹持或盔甲姿态绑定，写入部署 JSON。
 
     Args:
-        checkpoint: 以十维夹持及运输参数训练的可信检查点。
-        fit: 可选标定 JSON，profile 含十四项控制参数。为空时使用已冻结的默认标定。
+        checkpoint: 对应夹持或盔甲模式的可信检查点。
+        fit: 可选标定 JSON，profile 为十四维放置配置或十五维盔甲配置。默认读取工程内冻结的参数。
         output: 输出配置路径。权重沿用原文件，配置内保存相对位置。
         armor: 从十五维开发集结果绑定前臂甲夹持姿态。
     """

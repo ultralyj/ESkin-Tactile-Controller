@@ -221,7 +221,16 @@ def render(trace, output, selected=None):
 def evaluate(
     checkpoint, out, video=True, split="fixed", reference_only=False, armor_profile=None
 ):
-    """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
+    """在固定场景闭环运行策略，按回合统计成功、支撑来源和掉箱。
+
+    Args:
+        checkpoint: 可信训练检查点或与权重绑定的部署 JSON。
+        out: 写入逐例数据、50 Hz 轨迹和视频的目录。
+        video: 是否渲染留出任务回放。
+        split: fixed、unseen 或 verification 场景集。
+        reference_only: 是否评估配置中提供的示教参考。
+        armor_profile: 可选的六维或十五维臂甲几何配置，用于同权重对照。
+    """
     out.mkdir(exist_ok=True, parents=True)
     state = load_policy(checkpoint)
     if armor_profile is None:

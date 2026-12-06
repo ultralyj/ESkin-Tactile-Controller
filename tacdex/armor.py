@@ -17,7 +17,14 @@ GROUPS = (
 
 
 def surface_groups(model):
-    """返回各碰撞几何的载荷分组，裸连杆与其外壳使用不同编号。"""
+    """按实体表面划分求解器接触。
+
+    Args:
+        model: 包含机器人和箱体的原生 MuJoCo 模型。
+
+    Returns:
+        按 geom ID 排列的整数数组 [ngeom]，分组名及顺序见 GROUPS。
+    """
     groups = []
     for i, body_id in enumerate(model.geom_bodyid):
         geom = model.geom(i).name or ""
@@ -122,7 +129,19 @@ class ArmorLoads:
 
 
 def summarize(load, area, airborne, clean_carry, weight):
-    """复算单回合空中载荷来源与严格盔甲搬运，load 为 [T,9,2] 的 N·s。"""
+    """从单回合轨迹计算悬空受力占比和严格盔甲搬运结果。
+
+    Args:
+        load: 每个 20 ms 周期各组的冲量 [T,9,2]，单位 N·s。末维依次是
+            法向力的非负积分和施加于箱子的世界系竖直力积分，向上为正。
+        area: 双侧臂甲实际承载的去重箱面格面积 [T]，单位 cm²。
+        airborne: 箱底在世界系高于地面 5 cm 的控制步标记 [T]。
+        clean_carry: 整回合无底盘事件，且在同一悬空段完成规定净位移和持稳。
+        weight: 当前尺寸箱子的重力，单位 N。
+
+    Returns:
+        腕端事件、双侧臂甲支撑时间占比、盔甲法向及竖直贡献、面积和完成标记。
+    """
     airborne = np.asarray(airborne, dtype=bool)
     normal, vertical = load[airborne].sum(0).T
     bilateral = (load[:, 0, 0] + load[:, 2, 0] > 2e-5) & (

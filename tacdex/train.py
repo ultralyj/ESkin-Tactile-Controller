@@ -54,8 +54,13 @@ def run(n, updates, path, resume=None):
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.set_float32_matmul_precision("highest")
-    env = BoxEnv(n, seed)
-    cfg = ppo_config(n)
+    state = (
+        torch.load(resume, map_location="cpu", weights_only=False) if resume else None
+    )
+    use_geometry = bool(state and state["config"]["env"].get("geometry", False))
+    env = BoxEnv(n, seed, geometry=use_geometry)
+    cfg = copy.deepcopy(state["config"]["ppo"]) if use_geometry else ppo_config(n)
+    cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     config = dict(
         num_envs=n,
@@ -73,7 +78,6 @@ def run(n, updates, path, resume=None):
     alg = PPO.construct_algorithm(obs, env, copy.deepcopy(cfg), env.device)
     first = 0
     if resume:
-        state = torch.load(resume, map_location=env.device, weights_only=False)
         alg.load(state["algorithm"], load_cfg=None, strict=True)
         first = state["iteration"]
         history = path / "metrics.jsonl"

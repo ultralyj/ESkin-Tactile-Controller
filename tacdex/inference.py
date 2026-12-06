@@ -26,6 +26,7 @@ class BoxController:
         self.worlds = worlds
         self.cfg = state["config"]["ppo"]
         self.geometry = state["config"]["env"].get("geometry", False)
+        self.d0 = state["config"]["env"].get("d0", 0.02)
         self.weights = state["algorithm"]["actor_state_dict"]
         self.actor = None
         self.all_ids = torch.arange(worlds, device=device)
@@ -127,7 +128,7 @@ class BoxController:
     @torch.inference_mode()
     def act_local(self, current, target, proprio):
         """处理已转换到底盘偏航系的两份 [B,128,3] 米制张量和 [B,47] 本体感知。"""
-        cloud = encode_pair(current, target)
+        cloud = encode_pair(current, target, self.d0)
         fields = dict(cloud=cloud, proprio=proprio)
         if self.geometry == "cartesian":
             fields["geometry"], fields["context"], fields["kinematics"] = (

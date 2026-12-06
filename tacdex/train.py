@@ -248,7 +248,7 @@ if __name__ == "__main__":
     parser.add_argument("--anchor", action="store_true")
     parser.add_argument("--alignment-reward", action="store_true")
     parser.add_argument("--grasp-reward", action="store_true")
-    parser.add_argument("--grasp-profile", type=float, nargs=5)
+    parser.add_argument("--grasp-profile", type=float, nargs="+")
     args = parser.parse_args()
     run(
         args.envs,

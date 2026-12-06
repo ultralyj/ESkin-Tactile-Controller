@@ -32,11 +32,14 @@ class CartesianObservation(ObservedKinematics):
         self.on_approach = torch.zeros(n, dtype=torch.bool, device=device)
 
     def use_grasp_profile(self, profile):
-        """设置停车净空、腕高偏移、额外夹紧、腕深和屈腕角（m、m、m、m、rad）。"""
+        """设置停车净空、腕高偏移、额外夹紧、腕深、屈腕与可选前臂旋转（m、m、m、m、rad、rad）。"""
         if profile is not None:
-            self.profile = torch.as_tensor(
-                profile, dtype=self.yaw.dtype, device=self.yaw.device
-            ).expand(len(self.yaw), 5)
+            value = torch.as_tensor(profile, dtype=self.yaw.dtype, device=self.yaw.device)
+            if value.shape[-1] == 5:
+                value = torch.nn.functional.pad(value, (0, 1))
+            if value.shape[-1] != 6 or not torch.isfinite(value).all():
+                raise ValueError("夹持参数须包含 5 或 6 个有限数值")
+            self.profile = value.expand(len(self.yaw), 6)
 
     def reset(self, ids):
         self.yaw[ids] = 0
@@ -233,8 +236,8 @@ class CartesianObservation(ObservedKinematics):
             self.reach[dock] = -box[dock, 1] - 0.50
             reach = torch.where(docked, self.reach, dock_radius - 0.52)
             self.adjust = torch.cat(
-                (reach[:, None], self.profile[:, 1:], gaps, box[:, 1:2],
-                 approach_speed[:, None], approach_turn[:, None], box[:, :1], separation[:, None], measured_bottom[:, None]), 1
+                (reach[:, None], self.profile[:, 1:5], gaps, box[:, 1:2],
+                 approach_speed[:, None], approach_turn[:, None], box[:, :1], separation[:, None], measured_bottom[:, None], self.profile[:, 5:6]), 1
             )
         self.ticks += docked.long()
         return shape, context, kine
@@ -255,7 +258,7 @@ def skew_vector(matrix):
     )
 
 
-def decode(plan, kin, home, upper, lower, wrist_flex=None):
+def decode(plan, kin, home, upper, lower, wrist_flex=None, forearm_roll=None):
     """将网络的双腕目标和底盘命令变为 [B,14] 关节绝对目标和速度指令。"""
     tip, rot, hold_rot, inv_xyz, inv_full, turn, q = kin.split(
         [6, 18, 18, 18, 72, 1, 12], 1
@@ -281,6 +284,8 @@ def decode(plan, kin, home, upper, lower, wrist_flex=None):
     if wrist_flex is not None:
         # 夹紧前调腕，使小臂/腕面的接触姿态可优化；夹住后沿用实测腕姿。
         first[:, :, 4] += wrist_flex[:, None]
+    if forearm_roll is not None:
+        first[:, :, 3] += forearm_roll[:, None] * plan.new_tensor([1, -1])
     angular = skew_vector(
         twist[:, None]
         @ hold_rot.reshape(-1, 2, 3, 3)
@@ -419,7 +424,7 @@ class CartesianModel(MLPModel):
         if self.distribution is None:
             return fit
         plan = self.planner(obs["context"])
-        flex = None
+        flex = roll = None
         adjust = obs.get("grasp_adjust", None)
         if adjust is not None:
             context = obs["context"]
@@ -438,8 +443,9 @@ class CartesianModel(MLPModel):
             chassis = torch.where(context[:, :1].bool(), plan[:, 9:], adjust[:, 8:10])
             plan = torch.cat((center, separation, plan[:, 6:9], chassis), 1)
             flex = adjust[:, 4] * context[:, 1]
+            roll = adjust[:, 13] * context[:, 1]
         mean = (
-            decode(plan, obs["kinematics"], self.home, self.upper, self.lower, flex)
+            decode(plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll)
             + self.scale * fit.tanh()
         )
         if adjust is not None:

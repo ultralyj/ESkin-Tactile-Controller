@@ -33,9 +33,9 @@ def run(checkpoint, destination):
     )
     actor.load_state_dict(state["algorithm"]["actor_state_dict"])
     actor.eval()
-    lower = e.ready.new_tensor([0.052, -0.065, -0.012, -0.015, -0.55])
-    upper = e.ready.new_tensor([0.110, 0.025, 0.023, 0.050, 0.55])
-    seq = torch.quasirandom.SobolEngine(5, scramble=True, seed=42)
+    lower = e.ready.new_tensor([0.045, -0.085, -0.010, -0.025, -1.2, -1.45])
+    upper = e.ready.new_tensor([0.105, 0.12, 0.038, 0.085, 1.2, 1.45])
+    seq = torch.quasirandom.SobolEngine(6, scramble=True, seed=42)
     indices = torch.cat(
         (torch.arange(16), torch.arange(32, 64), torch.arange(64, 80))
     ).to(e.device)
@@ -50,7 +50,7 @@ def run(checkpoint, destination):
             ).clamp(lower, upper)
             profiles[0] = best
         else:
-            profiles[0] = e.ready.new_tensor([0.10, 0, 0, 0, 0])
+            profiles[0] = e.ready.new_tensor([0.075, 0, 0, 0, 0, 0])
         e.feedback.profile = profiles.repeat_interleave(64, dim=0)
         cases = tuple(
             x[indices].repeat((32,) + (1,) * (x.ndim - 1))
@@ -107,7 +107,7 @@ def run(checkpoint, destination):
                     hit=incidents,
                     clear=success,
                     area_cm2=area,
-                    score=1.8 * success + 1.6 * area - incidents,
+                    score=2.5 * success + 2 * area - 1.4 * incidents,
                 )
             )
         rows.sort(key=lambda r: r["score"], reverse=True)

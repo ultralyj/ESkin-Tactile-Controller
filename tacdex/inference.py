@@ -89,6 +89,9 @@ class BoxController:
             pts = pts.expand(len(ids), -1, -1)
         if pts.shape != (len(ids), 128, 3) or not torch.isfinite(pts).all():
             raise ValueError("目标需要 128 个有限的三维点")
+        if self.geometry == "cartesian" and self.observer.armor_gains is not None:
+            changed = (self.target_world[ids] != pts).any(dim=(1, 2))
+            self.observer.new_target(ids[changed])
         self.target_world[ids] = pts
         self.has_target[ids] = True
 

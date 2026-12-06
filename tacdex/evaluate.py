@@ -200,10 +200,14 @@ def render(trace, output, selected=None):
     renderer.close()
 
 
-def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
+def evaluate(
+    checkpoint, out, video=True, split="fixed", reference_only=False, armor_profile=None
+):
     """在固定场景上评估一个策略；成功和掉箱均按单回合计数。"""
     out.mkdir(exist_ok=True, parents=True)
     state = load_policy(checkpoint)
+    if armor_profile is None:
+        armor_profile = state["config"]["env"].get("armor_profile")
     n = 24 if split == "fixed" else 96
     env = BoxEnv(
         n,
@@ -212,7 +216,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         geometry=state["config"]["env"].get("geometry", False),
         alignment_reward=state["config"]["env"].get("alignment_reward", False),
         monitor_contacts=True,
-        armor_profile=state["config"]["env"].get("armor_profile"),
+        armor_profile=armor_profile,
         grasp_profile=state["config"]["env"].get("grasp_profile"),
     )
     cases = (
@@ -443,6 +447,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         split=split,
         policy="reference_only" if reference_only else "checkpoint",
         evaluation_git=source_revision(),
+        armor_profile=armor_profile,
         geometry=state["config"]["env"].get("geometry", False),
         summary=summary,
         cases=rows,
@@ -504,5 +509,13 @@ if __name__ == "__main__":
         "--split", choices=["fixed", "unseen", "verification"], default="fixed"
     )
     parser.add_argument("--reference-only", action="store_true")
+    parser.add_argument(
+        "--armor-profile",
+        type=float,
+        nargs="+",
+        help="用冻结的前臂甲参数评估微调前的控制器",
+    )
     a = parser.parse_args()
-    evaluate(a.checkpoint, a.out, not a.no_video, a.split, a.reference_only)
+    evaluate(
+        a.checkpoint, a.out, not a.no_video, a.split, a.reference_only, a.armor_profile
+    )

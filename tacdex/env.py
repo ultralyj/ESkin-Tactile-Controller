@@ -207,6 +207,9 @@ class BoxEnv:
             for a, s in zip(pts.cpu().numpy(), self.size[ids].cpu().numpy())
         ]
         origin, rot = [pts.new_tensor(np.stack(v)) for v in zip(*fits)]
+        if self.geometry == "cartesian" and self.feedback.armor_gains is not None:
+            changed = (self.target_world[ids] != pts).any(dim=(1, 2))
+            self.feedback.new_target(ids[changed])
         self._set_goal(ids, pts, origin, rot)
 
     def _error(self, ids):

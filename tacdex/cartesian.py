@@ -111,6 +111,12 @@ class CartesianObservation(ObservedKinematics):
                 raise ValueError("末段切换距离须大于零")
             self.armor_gains = value[..., 6:].expand(len(self.yaw), 9)
 
+    def new_target(self, ids):
+        """清除选中实例的末段抱持修正，使其可以驶向新的世界系目标。"""
+        if self.armor_gains is not None:
+            self.trim_fraction[ids] = 0
+            self.grip_bias[ids] = 0
+
     def reset(self, ids):
         self.yaw[ids] = 0
         self.ticks[ids] = -1

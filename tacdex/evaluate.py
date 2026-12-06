@@ -13,7 +13,7 @@ import torch
 import wandb
 from rsl_rl.algorithms import PPO
 
-from .armor import GROUPS, summarize
+from .armor import GROUPS, summarize, surface_groups
 from .deployment import load_policy
 from .cloud import box_rotation
 from . import source_revision
@@ -97,6 +97,8 @@ def render(trace, output, selected=None):
     group = len(trace["size"]) // 3
     rows = [0, group, 2 * group] if selected is None else [selected]
     width, height = 432, 336
+    closeup = selected is not None and "armor_impulse_Ns" in trace
+    groups = surface_groups(m) if closeup else None
     azimuth = 38.0
     if selected is not None and "start" in trace:
         # 从运动方向的侧面观察，使起点的箱子和绿色目标在画面中分开。
@@ -121,7 +123,7 @@ def render(trace, output, selected=None):
             "-pix_fmt",
             "rgb24",
             "-s",
-            f"{len(rows) * width}x{height}",
+            f"{(len(rows) + int(closeup)) * width}x{height}",
             "-r",
             "12.5",
             "-i",
@@ -173,26 +175,42 @@ def render(trace, output, selected=None):
                 clearance = states[k, -5] - abs(box_rot[2]) @ m.geom_size[g]
                 ImageDraw.Draw(image).text(
                     (8, 8),
-                    f"{name} #{k}   {min(t * 0.08, trace['seconds'][k]):.1f} s   clearance {100 * clearance:.1f} cm   goal in green",
+                    f"{name} #{k}   {min(t * 0.08 + 0.02, trace['seconds'][k]):.1f} s   clearance {100 * clearance:.1f} cm   goal in green",
                     fill=(255, 255, 255),
                     stroke_width=1,
                     stroke_fill=(20, 20, 20),
                 )
-                if selected is not None and "armor_impulse_Ns" in trace:
-                    normal = (
-                        trace["armor_impulse_Ns"][
-                            min(t * 4, len(trace["armor_impulse_Ns"]) - 1), k, :, 0
-                        ]
-                        / 0.02
-                    )
-                    ImageDraw.Draw(image).text(
-                        (8, 26),
-                        f"Arm armor L/R: {normal[0] + normal[2]:.1f} / {normal[1] + normal[3]:.1f} N    Wrist ends: {normal[5]:.1f} N",
-                        fill="white",
-                        stroke_width=1,
-                        stroke_fill="black",
-                    )
                 images.append(np.asarray(image))
+                if closeup:
+                    last = round(trace["seconds"][k] * 50) - 1
+                    normal = trace["armor_impulse_Ns"][min(t * 4, last), k, :, 0] / 0.02
+                    cam.lookat[:] = data.body("box").xpos
+                    cam.elevation = -10
+                    cam.azimuth += 60
+                    cam.distance = 1.9
+                    renderer.update_scene(data, camera=cam)
+                    for geom in renderer.scene.geoms[: renderer.scene.ngeom]:
+                        if geom.objtype == mujoco.mjtObj.mjOBJ_GEOM:
+                            group_id = groups[geom.objid]
+                            if group_id < 5 and normal[group_id] > 0.001:
+                                geom.rgba[:] = [0.98, 0.48, 0.06, 1]
+                    zoom = Image.fromarray(renderer.render())
+                    draw = ImageDraw.Draw(zoom)
+                    for line, label in enumerate(
+                        (
+                            "Amber: loaded armor group",
+                            f"Left / right arm armor: {normal[0] + normal[2]:.1f} / {normal[1] + normal[3]:.1f} N",
+                            f"Wrist ends: {normal[5]:.2f} N",
+                        )
+                    ):
+                        draw.text(
+                            (8, 8 + 17 * line),
+                            label,
+                            fill="white",
+                            stroke_width=1,
+                            stroke_fill="black",
+                        )
+                    images.append(np.asarray(zoom))
             pipe.stdin.write(np.concatenate(images, axis=1).tobytes())
         pipe.stdin.close()
         if pipe.wait() != 0:

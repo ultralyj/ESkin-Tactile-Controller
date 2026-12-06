@@ -1,0 +1,194 @@
+"""在原生 MuJoCo 4.0.1 中闭环运行固定的八个搬运场景，使用真实 PID。"""
+
+import argparse
+import json
+from pathlib import Path
+
+import mujoco
+import numpy as np
+import torch
+from scipy.spatial import cKDTree
+
+from tacdex.cloud import surface
+from tacdex.inference import BoxController
+from tacdex.model import ARMS, NOMINAL, build_model, wheels
+
+
+def make_world(size, start, yaw, home):
+    """按尺寸、地面起点和初始偏航生成独立原生模型与数据。"""
+    model, _ = build_model(native_pid=True)
+    data = mujoco.MjData(model)
+    box, geom = model.body("box").id, model.geom("carton").id
+    model.geom_size[geom] = size / 2
+    model.geom_aabb[geom, 3:] = size / 2
+    model.geom_rbound[geom] = np.linalg.norm(size) / 2
+    mass = size.prod() / NOMINAL.prod()
+    model.body_mass[box] = mass
+    model.body_inertia[box] = mass * (np.sum(size**2) - size**2) / 12
+    mujoco.mj_setConst(model, data)
+    mujoco.mj_resetData(model, data)
+    data.qpos[-7:-4] = start
+    data.qpos[-4:] = [np.cos(yaw / 2), 0, 0, np.sin(yaw / 2)]
+    indices = [model.joint(k).qposadr[0] for k in ARMS]
+    data.qpos[indices] = home
+    data.act[model.actuator_actadr[2:]] = home
+    data.ctrl[2:] = home
+    mujoco.mj_forward(model, data)
+    return model, data
+
+
+def evaluate(checkpoint, cases, destination, device):
+    """在独立刚体引擎中从地面起步，用两份点云和本体状态执行策略。
+
+    Args:
+        checkpoint: 训练检查点路径。
+        cases: 固定 24 例评估生成的 replay.npz，取其中编号 8 至 15 的搬运目标。
+        destination: 逐场景 JSON 输出路径。
+        device: 神经网络推理设备，物理在原生 CPU 引擎中运行。
+    """
+    if mujoco.__version__ != "4.0.1":
+        raise ValueError("原生对照需要 MuJoCo 4.0.1")
+    with np.load(cases) as trace:
+        if trace["size"].shape != (24, 3):
+            raise ValueError("需要 --split fixed 的回放")
+        size, start, goal, rotation, score, scoring_goal = [
+            trace[key][8:16].copy()
+            for key in (
+                "size",
+                "start",
+                "goal",
+                "rotation",
+                "scoring_points",
+                "scoring_goal",
+            )
+        ]
+    n = len(size)
+    controller = BoxController(checkpoint, n, device)
+    home = controller.home.cpu().numpy()
+    worlds = [make_world(size[i], start[i], 0.37 * i, home) for i in range(n)]
+    model = worlds[0][0]
+    base, box, geom = (
+        model.body("base_link").id,
+        model.body("box").id,
+        model.geom("carton").id,
+    )
+    arm_q = [model.joint(k).qposadr[0] for k in ARMS]
+    arm_v = [model.joint(k).dofadr[0] for k in ARMS]
+    rng = torch.Generator(device="cpu").manual_seed(42)
+    dimensions = torch.as_tensor(size)
+    target_points = (
+        surface(dimensions, generator=rng).numpy() @ rotation.transpose(0, 2, 1)
+        + goal[:, None]
+    )
+    controller.set_target(target_points)
+    goal_tree = [cKDTree(pts) for pts in scoring_goal]
+    travel = goal[:, :2] - start[:, :2]
+    direction = travel / np.linalg.norm(travel, axis=1, keepdims=True)
+    prior = np.zeros((n, 14))
+    streak = np.zeros(n, int)
+    bilateral = np.zeros(n, int)
+    airborne_steps = np.zeros(n, int)
+    takeoff = start[:, :2].copy()
+    done = np.zeros(n, bool)
+    rows = [None] * n
+    for tick in range(1000):
+        points = surface(dimensions, generator=rng).numpy()
+        prop, base_pos, yaw = [], [], []
+        for i, (_, d) in enumerate(worlds):
+            R = d.xmat[base].reshape(3, 3)
+            a = np.arctan2(R[1, 0], R[0, 0])
+            c, s = np.cos(a), np.sin(a)
+            heading = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+            points[i] = points[i] @ d.xmat[box].reshape(3, 3).T + d.xpos[box]
+            prop.append(
+                np.r_[
+                    d.qpos[arm_q],
+                    d.qvel[arm_v],
+                    d.qvel[:3] @ heading,
+                    d.qvel[3:6],
+                    R[2],
+                    prior[i],
+                ]
+            )
+            base_pos.append(d.xpos[base].copy())
+            yaw.append(a)
+        normalized = controller.act(
+            points, np.stack(base_pos), np.array(yaw), np.stack(prop)
+        )
+        joint, forward, turn = (
+            x.cpu().numpy() for x in controller.physical_targets(normalized)
+        )
+        prior = normalized.cpu().numpy()
+        left, right = wheels(forward, turn)
+        for i, (m, d) in enumerate(worlds):
+            if done[i]:
+                continue
+            d.ctrl[:2] = [right[i], left[i]]
+            d.ctrl[2:] = joint[i]
+            mujoco.mj_step(m, d, nstep=10)
+            mujoco.mj_kinematics(m, d)
+            center = d.xpos[box]
+            orientation = d.xmat[box].reshape(3, 3)
+            height = center[2] - np.abs(orientation[2]) @ (size[i] / 2)
+            if height > 0.05:
+                if not airborne_steps[i]:
+                    takeoff[i] = center[:2]
+                airborne_steps[i] += 1
+            else:
+                airborne_steps[i] = 0
+            progress = (
+                float((center[:2] - takeoff[i]) @ direction[i])
+                if airborne_steps[i]
+                else 0.0
+            )
+            cloud = score[i] @ orientation.T + center
+            error = (
+                cKDTree(cloud).query(scoring_goal[i])[0].mean()
+                + goal_tree[i].query(cloud)[0].mean()
+            ) / 2
+            sides = set()
+            for contact in d.contact:
+                if geom in (contact.geom1, contact.geom2) and contact.dist <= 0.0005:
+                    other = contact.geom2 if contact.geom1 == geom else contact.geom1
+                    sides.add(m.body(m.geom_bodyid[other]).name[:2])
+            tipped = d.xmat[base, -1] < np.cos(np.deg2rad(48))
+            streak[i] = streak[i] + 1 if error < 0.02 else 0
+            bilateral[i] = bilateral[i] + int({"l_", "r_"} <= sides) if streak[i] else 0
+            done[i] = streak[i] >= 25 or tipped
+            rows[i] = {
+                "case": 8 + i,
+                "seconds": (tick + 1) * 0.02,
+                "error_m": float(error),
+                "height_m": float(height),
+                "progress_m": progress,
+                "bilateral_steps": int(bilateral[i]),
+                "tipped": bool(tipped),
+                "carried_to_goal": bool(
+                    streak[i] >= 25
+                    and airborne_steps[i] >= 25
+                    and progress >= 0.5
+                    and not tipped
+                ),
+            }
+        if done.all():
+            break
+    payload = {
+        "mujoco": mujoco.__version__,
+        "checkpoint": str(checkpoint),
+        "count": n,
+        "verified": sum(row["carried_to_goal"] for row in rows),
+        "cases": rows,
+    }
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(payload, indent=2))
+    print(f"原生 MuJoCo 搬运 {payload['verified']}/{n}")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("checkpoint", type=Path)
+    cli.add_argument("fixed_replay", type=Path)
+    cli.add_argument("--out", required=True, type=Path)
+    cli.add_argument("--device", default="cpu")
+    args = cli.parse_args()
+    evaluate(args.checkpoint, args.fixed_replay, args.out, args.device)

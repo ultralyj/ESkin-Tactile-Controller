@@ -59,3 +59,12 @@ def wheels(v, w):
     left, right = -(v - w * TRACK / 2) / RADIUS, (v + w * TRACK / 2) / RADIUS
     scale = np.maximum(1.0, np.maximum(np.abs(left), np.abs(right)) / 10)
     return left / scale, right / scale
+
+
+def action_targets(actions, home, limits):
+    """把 [B,14] 归一化动作转换为 12 个绝对角（rad）及底盘速度（m/s、rad/s）。"""
+    import torch
+
+    a = actions.clamp(-1, 1)
+    span = torch.where(a[:, :12] >= 0, limits[:, 1] - home, home - limits[:, 0])
+    return home + a[:, :12] * span, 0.35 * a[:, 12], 0.8 * a[:, 13]

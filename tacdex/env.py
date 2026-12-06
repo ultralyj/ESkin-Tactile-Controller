@@ -9,14 +9,13 @@ from tensordict import TensorDict
 from .cloud import (
     box_rotation,
     errors,
-    log_vectors,
+    encode_pair,
     recover_box,
-    residuals,
     score_template,
     surface,
     transform,
 )
-from .model import NOMINAL
+from .model import NOMINAL, action_targets
 from .physics import Physics
 
 
@@ -102,6 +101,7 @@ class BoxEnv:
             )
         self.reset(self.ids)
 
+    @torch.inference_mode()
     def reset(self, ids, cases=None):
         """重置指定世界；cases 可提供固定评估的尺寸、起点、目标和姿态。"""
         if self.feedback is not None:
@@ -165,6 +165,7 @@ class BoxEnv:
         self.streak[ids] = 0
         self.reached[ids], self.held[ids] = False, False
 
+    @torch.inference_mode()
     def set_target(self, points_world, ids=None):
         """从世界系点云设置目标，立即更新策略输入与奖励基准。
 
@@ -231,14 +232,7 @@ class BoxEnv:
         )
         a = (current - pos[:, None]) @ frame
         b = (self.target_world - pos[:, None]) @ frame
-        x, y = residuals(a, b)
-        clouds = torch.stack(
-            [
-                torch.cat((s, log_vectors(v, self.cfg["d0"])), 2)
-                for s, v in ((a, x), (b, y))
-            ],
-            1,
-        )
+        clouds = encode_pair(a, b, self.cfg["d0"])
         lin = torch.bmm(p.v[:, None, :3], frame).squeeze(1)
         proprio = torch.cat(
             (
@@ -295,10 +289,7 @@ class BoxEnv:
         p = self.p
         a = actions.clamp(-1, 1)
         # 零动作对应舒展的待机姿态，两侧量程覆盖完整绝对关节范围。
-        span = torch.where(
-            a[:, :12] >= 0, p.limits[:, 1] - self.ready, self.ready - p.limits[:, 0]
-        )
-        p.command(self.ready + a[:, :12] * span, 0.35 * a[:, 12], 0.8 * a[:, 13])
+        p.command(*action_targets(a, self.ready, p.limits))
         delta = (a - self.previous).square().mean(1)
         self.previous.copy_(a)
         p.advance()

@@ -47,6 +47,18 @@ def log_vectors(x, d0):
     return x * (torch.log1p(norm / d0) / norm.clamp_min(1e-12))
 
 
+def encode_pair(current, target, d0=0.02):
+    """编码底盘偏航系两份 [B,128,3] 米制点云，返回坐标与对数最近邻位移。"""
+    x, y = residuals(current, target)
+    return torch.stack(
+        (
+            torch.cat((current, log_vectors(x, d0)), 2),
+            torch.cat((target, log_vectors(y, d0)), 2),
+        ),
+        1,
+    )
+
+
 def errors(a, b, d0):
     """返回每个世界的原始双向均距（m）及平均对数误差。"""
     x, y = residuals(a, b)

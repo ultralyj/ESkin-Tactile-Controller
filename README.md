@@ -53,7 +53,7 @@ CUDA_VISIBLE_DEVICES=2 PYTHONPATH=. .venv/bin/python tests/parity.py
 
 上述模块用 `.venv/bin/python -m` 启动。评估输出的 `held` 要求 2 cm 原始双向均距连续保持 0.5 秒。长距离任务的 `carried_to_goal` 还要求箱底连续高于地面 5 cm 的同一段运动中，沿目的地方向净前进至少 0.5 m，并在悬空中保持目标。每例同时保存终点误差、连续悬空位移、对齐期间的双臂接触步数。录像中绿色半透明箱子表示目标，箱底高度由真实物理姿态计算。
 
-默认评估的三个任务各 8 例。`--split unseen` 使用独立固定的 96 个连续随机化姿态，含 32 个 0.70–1.10 m 的长距离搬运目标。用于报告的示例录像选取按案例编号排序后第一个满足严格搬运条件的轨迹。
+默认评估的三个任务各 8 例。`--split unseen` 使用独立固定的 96 个连续随机化姿态，含 32 个 0.70–1.10 m 的长距离搬运目标。用于报告的示例录像选取按案例编号排序后第一个满足全程无底盘接触和严格搬运条件的轨迹。
 
 ## 双腕任务空间策略
 
@@ -101,3 +101,21 @@ arm_angles_rad, forward_m_s, yaw_rad_s = controller.physical_targets(action)
 在同一组封存搬运目标上，直接进行 2000 次点云 PPO 更新的对照成功 0/32，仅用任务空间示教初始化的学生成功 11/32。此次模拟验证了带示教的策略能完成单目标抱箱搬运，PPO 微调没有提高这组场景的成功数。另做的一次在线换目标测试中，8 例有 6 例到达第一目标；第一目标到位后将同一箱子的目标横移 0.60 m 并转动 0.35 rad，6 例均在第二目标持稳前落地。
 
 阿里云训练产物位于工程内的 `runs/cartesian-align-s42`。权重为 `checkpoints/iter_0000500.pt`，三组逐例评估、回放和独立复核分别在 `evaluation-fixed`、`evaluation-unseen` 和 `evaluation-verification` 下。W&B 运行数据保存在该实验目录的 `wandb` 子目录。
+
+## 箱体避碰和大面积抓取
+
+从已完成 500 次更新的双腕策略续训，使用开发场景选择的停靠与夹持参数。部署接口仍使用当前及目标点云和本体状态。模型从箱面拟合外法线，调整差速底盘进场方向、双腕夹紧量和前臂姿态，并根据预测的箱体净空限制底盘运动。底盘、驱动轮及脚轮与箱体保持物理碰撞。
+
+```bash
+.venv/bin/python -m tacdex.train --envs 2048 --updates 500 --grasp-reward \
+  --resume runs/cartesian-align-s42/checkpoints/iter_0000500.pt --out runs/contact-clearance-s42
+.venv/bin/python -m tacdex.evaluate runs/contact-clearance-s42/checkpoints/iter_0001000.pt \
+  --split verification --out runs/contact-clearance-s42/evaluation-verification
+.venv/bin/python tests/audit_carry.py runs/contact-clearance-s42/evaluation-verification
+```
+
+每个 2 ms 物理步检查箱体与底盘、车轮的接触。训练回合在首次接触时扣分并结束。评估持续到几何保持、侧翻或 20 秒时限，`clear_carry` 要求完成严格悬空搬运且全程无底盘接触。
+
+双臂同时对箱子施加法向力时，分别把接触位置投到六个箱面，统计被占用网格的并集。网格标称边长约 16 mm，每个箱子的单格面积按实际尺寸计算。每个控制步重新计数，落在同一格的多个接触点只贡献一次面积。面积奖励随对齐程度和目标离地要求加权。`air_area_cm2` 是箱底离地超过 5 cm 时的平均双臂受力覆盖面积，单侧接触或松手的帧计零，整回合未抬起也计零。`grasp_area_cm2` 只对悬空且有双侧受力的帧平均。这些指标度量刚体求解器的受力接触足迹，真实硅胶接触面积需要实物标定。
+
+回放的 `chassis_hit_50hz` 保存每个控制周期十个物理子步的底盘事件并集，`bilateral_area_cm2_50hz` 保存该控制步末的受力覆盖面积。接触力和接近测距均未作为策略输入。

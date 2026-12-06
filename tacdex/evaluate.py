@@ -197,6 +197,10 @@ def evaluate(checkpoint, out, video=True, split="fixed"):
     record = {}
     box_xy = env.p.pos[:, env.p.box, :2]
     takeoff = box_xy.clone()
+    travel_axis = torch.nn.functional.normalize(
+        cases[3][:, :2] - cases[1][:, :2], dim=1
+    )
+    carried_to_goal = torch.zeros_like(done)
     air_previous = torch.zeros_like(done)
     max_carry = torch.zeros_like(ended, dtype=torch.float32)
     frames = []
@@ -212,10 +216,19 @@ def evaluate(checkpoint, out, video=True, split="fixed"):
             takeoff = torch.where((air & ~air_previous)[:, None], box_xy, takeoff)
             distance = torch.where(air, (box_xy - takeoff).norm(dim=1), 0.0)
             max_carry = torch.maximum(max_carry, distance)
+            progress = ((box_xy - takeoff) * travel_axis).sum(1)
+            # 必须在同一次悬空搬运中向目的地方向移动并保持到位。
+            carried_to_goal |= (
+                active
+                & air
+                & (env.streak >= env.cfg["hold_steps"])
+                & (progress >= 0.5)
+                & ~env.tipped
+            )
             air_previous = air
             for key, arr in {
                 "airborne_travel_m": max_carry,
-                "carried_to_goal": env.held & (max_carry >= 0.50),
+                "carried_to_goal": carried_to_goal,
                 **extra["metrics"],
                 **{
                     k: getattr(env, k)

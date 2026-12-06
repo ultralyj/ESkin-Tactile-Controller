@@ -84,6 +84,17 @@ def evaluate(checkpoint, cases, destination, device):
     goal_tree = [cKDTree(pts) for pts in scoring_goal]
     travel = goal[:, :2] - start[:, :2]
     direction = travel / np.linalg.norm(travel, axis=1, keepdims=True)
+    chassis_geoms = {
+        g
+        for g in range(model.ngeom)
+        if (name := model.body(model.geom_bodyid[g]).name) == "base_link"
+        or name.startswith("link_")
+        and "wheel" in name
+    }
+    chassis_touched = np.zeros(n, bool)
+    area_sum = np.zeros(n)
+    air_count = np.zeros(n, int)
+    surface_bins = np.rint(NOMINAL / 0.016).astype(int)
     prior = np.zeros((n, 14))
     streak = np.zeros(n, int)
     bilateral = np.zeros(n, int)
@@ -125,7 +136,12 @@ def evaluate(checkpoint, cases, destination, device):
                 continue
             d.ctrl[:2] = [right[i], left[i]]
             d.ctrl[2:] = joint[i]
-            mujoco.mj_step(m, d, nstep=10)
+            for _ in range(10):
+                mujoco.mj_step(m, d)
+                pairs = d.contact.geom
+                touched = (pairs == geom).any(1) & (d.contact.dist <= 0)
+                if touched.any() and np.isin(pairs[touched], list(chassis_geoms)).any():
+                    chassis_touched[i] = True
             mujoco.mj_kinematics(m, d)
             center = d.xpos[box]
             orientation = d.xmat[box].reshape(3, 3)
@@ -147,16 +163,46 @@ def evaluate(checkpoint, cases, destination, device):
                 + goal_tree[i].query(cloud)[0].mean()
             ) / 2
             sides = set()
-            for contact in d.contact:
+            loaded_sides = set()
+            cells = {}
+            for cid, contact in enumerate(d.contact):
                 if geom in (contact.geom1, contact.geom2) and contact.dist <= 0.0005:
                     other = contact.geom2 if contact.geom1 == geom else contact.geom1
-                    sides.add(m.body(m.geom_bodyid[other]).name[:2])
+                    name = m.body(m.geom_bodyid[other]).name
+                    sides.add(name[:2])
+                    if name[:2] not in ("l_", "r_") or contact.dist > 0:
+                        continue
+                    force = np.empty(6)
+                    mujoco.mj_contactForce(m, d, cid, force)
+                    if force[0] <= 0.001:
+                        continue
+                    loaded_sides.add(name[:2])
+                    loc = orientation.T @ (contact.pos - center)
+                    axis = int(np.argmin(np.abs(np.abs(loc) - size[i] / 2)))
+                    u, v = (axis + 1) % 3, (axis + 2) % 3
+                    tile = np.clip(
+                        ((loc / size[i] + 0.5) * surface_bins).astype(int),
+                        0,
+                        surface_bins - 1,
+                    )
+                    cells[axis, loc[axis] >= 0, tile[u], tile[v]] = (
+                        10000
+                        * size[i, u]
+                        * size[i, v]
+                        / (surface_bins[u] * surface_bins[v])
+                    )
+            if height > 0.05:
+                air_count[i] += 1
+                if len(loaded_sides) == 2:
+                    area_sum[i] += sum(cells.values())
             tipped = d.xmat[base, -1] < np.cos(np.deg2rad(48))
             streak[i] = streak[i] + 1 if error < 0.02 else 0
             bilateral[i] = bilateral[i] + int({"l_", "r_"} <= sides) if streak[i] else 0
             done[i] = streak[i] >= 25 or tipped
             rows[i] = {
                 "case": 8 + i,
+                "chassis_touched": bool(chassis_touched[i]),
+                "air_area_cm2": area_sum[i] / max(1, air_count[i]),
                 "seconds": (tick + 1) * 0.02,
                 "error_m": float(error),
                 "height_m": float(height),
@@ -177,6 +223,11 @@ def evaluate(checkpoint, cases, destination, device):
         "checkpoint": str(checkpoint),
         "count": n,
         "verified": sum(row["carried_to_goal"] for row in rows),
+        "clear_carry": sum(
+            row["carried_to_goal"] and not row["chassis_touched"] for row in rows
+        ),
+        "chassis_incidents": int(chassis_touched.sum()),
+        "mean_air_area_cm2": float(np.mean([row["air_area_cm2"] for row in rows])),
         "cases": rows,
     }
     destination.parent.mkdir(parents=True, exist_ok=True)

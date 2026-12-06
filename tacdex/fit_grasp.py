@@ -11,6 +11,7 @@ from .env import BoxEnv
 from .evaluate import unseen_cases
 
 
+@torch.inference_mode()
 def run(checkpoint, destination):
     """用 2048 个物理世界比较 32 组参数，每组共用 64 个场景。"""
     torch.manual_seed(42)

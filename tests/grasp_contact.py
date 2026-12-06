@@ -67,5 +67,31 @@ def verify():
     print("底盘事件、世界隔离、受力双侧和面格去重通过")
 
 
+def verify_episode_contact():
+    """使箱前面与真实底盘几何相交 2 mm，核对训练重置及评估继续。"""
+    from tacdex.env import BoxEnv
+
+    env = BoxEnv(2, seed=42, auto_reset=False, grasp_reward=True)
+    size = env.ready.new_tensor([[0.45, 0.35, 0.6]]).repeat(2, 1)
+    pos = size.new_tensor([[0, -0.435, 0.301], [0, -1.3, 0.301]])
+    goal = pos + size.new_tensor([0, -0.3, 0.12])
+    rot = torch.eye(3, device=env.device).repeat(2, 1, 1)
+    cases = (size, pos, size[:, 0] * 0, goal, rot)
+    for training in (False, True):
+        env.auto_reset = training
+        env.reset(env.ids, cases)
+        obs, _, done, extra = env.step(torch.zeros_like(env.previous))
+        assert extra["metrics"]["chassis_hit"].tolist() == [1.0, 0.0]
+        assert done.tolist() == [training, False]
+        assert "chassis_hit" not in obs and "bilateral_area_cm2" not in obs
+        if training:
+            assert extra["episodes"]["chassis_touched"].tolist() == [True]
+            assert not env.chassis_touched.any() and not extra["time_outs"].any()
+        else:
+            assert env.chassis_touched.tolist() == [True, False]
+    print("真实底盘碰撞、训练终止、回合清零与持续评估通过")
+
+
 if __name__ == "__main__":
     verify()
+    verify_episode_contact()

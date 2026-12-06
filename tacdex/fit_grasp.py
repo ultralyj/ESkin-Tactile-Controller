@@ -68,8 +68,10 @@ def run(checkpoint, destination, pose_file=None):
             profiles[0] = best
         else:
             profiles[0] = e.ready.new_tensor(initial)
-        full_profiles = profiles if pose is None else torch.cat(
-            (e.ready.new_tensor(pose).expand(32, -1), profiles), dim=1
+        full_profiles = (
+            profiles
+            if pose is None
+            else torch.cat((e.ready.new_tensor(pose).expand(32, -1), profiles), dim=1)
         )
         e.feedback.use_grasp_profile(full_profiles.repeat_interleave(64, dim=0))
         cases = tuple(
@@ -135,7 +137,9 @@ def run(checkpoint, destination, pose_file=None):
         best = e.ready.new_tensor(rows[0]["profile"])
         destination.parent.mkdir(exist_ok=True, parents=True)
         destination.write_text(
-            json.dumps(dict(rounds=all_results, profile=(pose or []) + best.tolist()), indent=2)
+            json.dumps(
+                dict(rounds=all_results, profile=(pose or []) + best.tolist()), indent=2
+            )
         )
         print(json.dumps(rows[:3]), flush=True)
 

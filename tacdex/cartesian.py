@@ -47,8 +47,14 @@ class CartesianObservation(ObservedKinematics):
         self.transport = None
         self.profile = None
         if profile is not None:
-            value = torch.as_tensor(profile, dtype=self.yaw.dtype, device=self.yaw.device)
-            if value.ndim not in (1, 2) or value.shape[-1] not in (5, 6, 10) or not torch.isfinite(value).all():
+            value = torch.as_tensor(
+                profile, dtype=self.yaw.dtype, device=self.yaw.device
+            )
+            if (
+                value.ndim not in (1, 2)
+                or value.shape[-1] not in (5, 6, 10)
+                or not torch.isfinite(value).all()
+            ):
                 raise ValueError("夹持配置需要 5、6 或 10 个有限数值")
             if value.ndim == 2 and value.shape[0] not in (1, len(self.yaw)):
                 raise ValueError("夹持参数的行数与环境个数不一致")
@@ -83,7 +89,9 @@ class CartesianObservation(ObservedKinematics):
         normal = torch.nn.functional.normalize(normal, dim=1)
         initial = self.approach_normal.norm(dim=1) < 0.5
         measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
-        self.approach_normal = torch.where(initial[:, None], measured, self.approach_normal)
+        self.approach_normal = torch.where(
+            initial[:, None], measured, self.approach_normal
+        )
         normal = (to_local[:, :2, :2] @ self.approach_normal[:, :, None]).squeeze(2)
         depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
         dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
@@ -100,9 +108,16 @@ class CartesianObservation(ObservedKinematics):
         distance_wp = torch.where(
             self.on_approach, box[:, :2].norm(dim=1) - dock_radius, staging.norm(dim=1)
         )
-        approach_speed = (5.0 * distance_wp).clamp(-0.4, 1) * (1 - heading_wp.abs() * 1.7).clamp(0, 1)
+        approach_speed = (5.0 * distance_wp).clamp(-0.4, 1) * (
+            1 - heading_wp.abs() * 1.7
+        ).clamp(0, 1)
         approach_turn = (3.5 * heading_wp).clamp(-1, 1)
-        dock = (self.ticks < 0) & self.on_approach & (distance_wp.abs() < 0.040) & (heading_wp.abs() < 0.068)
+        dock = (
+            (self.ticks < 0)
+            & self.on_approach
+            & (distance_wp.abs() < 0.040)
+            & (heading_wp.abs() < 0.068)
+        )
         return dock_radius, dock, approach_speed, approach_turn
 
     def _chassis_clearance(self, box, rel, size):
@@ -113,11 +128,19 @@ class CartesianObservation(ObservedKinematics):
         measured_bottom = box[:, 2] - (rel[:, 2].abs() * size).sum(1) / 2
         # 采用车轴及箱面水平法线作为分离轴，消除斜对角时投影重叠的假警。
         axes_xy = torch.nn.functional.normalize(rel[:, :2, :2], dim=1)
-        box_support = ((axes_xy.transpose(1, 2) @ rel[:, :2]).abs() * size[:, None]).sum(2) / 2
-        chassis_support = (axes_xy.abs() * box.new_tensor([0.20, 0.28])[None, :, None]).sum(1)
-        face_gaps = (box[:, :2, None] * axes_xy).sum(1).abs() - box_support - chassis_support
+        box_support = (
+            (axes_xy.transpose(1, 2) @ rel[:, :2]).abs() * size[:, None]
+        ).sum(2) / 2
+        chassis_support = (
+            axes_xy.abs() * box.new_tensor([0.20, 0.28])[None, :, None]
+        ).sum(1)
+        face_gaps = (
+            (box[:, :2, None] * axes_xy).sum(1).abs() - box_support - chassis_support
+        )
         separation = torch.maximum(gaps.amax(1), face_gaps.amax(1))
-        rate = torch.nan_to_num((separation - self.previous_gap) / 0.02).clamp(-1.5, 1.5)
+        rate = torch.nan_to_num((separation - self.previous_gap) / 0.02).clamp(
+            -1.5, 1.5
+        )
         self.gap_rate = 0.65 * self.gap_rate + 0.35 * rate
         self.previous_gap = separation
         forecast = separation + 0.16 * self.gap_rate.clamp(max=0)
@@ -155,7 +178,9 @@ class CartesianObservation(ObservedKinematics):
             dock_radius, dock, approach_speed, approach_turn = self._park_at_face(
                 box, rel, size, frame, to_local
             )
-            gaps, separation, measured_bottom, forecast = self._chassis_clearance(box, rel, size)
+            gaps, separation, measured_bottom, forecast = self._chassis_clearance(
+                box, rel, size
+            )
         else:
             dock = (
                 (self.ticks < 0)
@@ -196,19 +221,26 @@ class CartesianObservation(ObservedKinematics):
             # 搬运段先给箱底留出高度，接近最终停车位置后平滑恢复目标高度。
             target_bottom = target[:, 2] - (goal_R[:, 2].abs() * size).sum(1) / 2
             transit = ((distance - 0.07) / 0.28).clamp(0, 1)
-            target[:, 2] += (self.transport[:, 0] - target_bottom).clamp(0, 0.22) * transit * docked
+            target[:, 2] += (
+                (self.transport[:, 0] - target_bottom).clamp(0, 0.22) * transit * docked
+            )
         if self.transport is not None:
             # 对停车点做连续位姿跟踪，入位前已逐渐转向目标朝向。
             # 保留倒车方向迟滞，避免横向停车点附近反复切换前进和倒车。
-            self.reverse_drive = torch.where(park_bearing.abs() > 1.75, True,
-                torch.where(park_bearing.abs() < 1.38, False, self.reverse_drive))
+            self.reverse_drive = torch.where(
+                park_bearing.abs() > 1.75,
+                True,
+                torch.where(park_bearing.abs() < 1.38, False, self.reverse_drive),
+            )
             alpha = wrap(park_bearing + self.reverse_drive * math.pi)
             beta = wrap(yaw_error - alpha)
             speed = (4.8 * distance).clamp(max=1) * alpha.cos().clamp_min(0).square()
             speed *= torch.where(self.reverse_drive, -1.0, 1.0)
-            angle = 3 * alpha - 1.25 * beta.clamp(-1.25,1.25)
+            angle = 3 * alpha - 1.25 * beta.clamp(-1.25, 1.25)
             park_speed = torch.where(distance > 0.018, speed, 0)
-            park_turn = torch.where(distance > 0.050, angle, 3.2 * yaw_error).clamp(-1,1)
+            park_turn = torch.where(distance > 0.050, angle, 3.2 * yaw_error).clamp(
+                -1, 1
+            )
         placement = target - box
         self.integral[:, 2] += torch.where(carry, 0.025 * placement[:, 2], 0)
         self.integral[:, :2] += torch.where(
@@ -292,13 +324,33 @@ class CartesianObservation(ObservedKinematics):
             # 附加量的列序依次为腕伸距、腕高、夹紧量、腕深、屈腕、横纵隙、
             # 箱心 y、进场线/角速度、箱心 x、分离轴净空、箱底高度、前臂滚转、预测净空。
             self.adjust = torch.cat(
-                (reach[:, None], self.profile[:, 1:5], gaps, box[:, 1:2],
-                 approach_speed[:, None], approach_turn[:, None], box[:, :1], separation[:, None], measured_bottom[:, None], self.profile[:, 5:6], forecast[:, None]), 1
+                (
+                    reach[:, None],
+                    self.profile[:, 1:5],
+                    gaps,
+                    box[:, 1:2],
+                    approach_speed[:, None],
+                    approach_turn[:, None],
+                    box[:, :1],
+                    separation[:, None],
+                    measured_bottom[:, None],
+                    self.profile[:, 5:6],
+                    forecast[:, None],
+                ),
+                1,
             )
             if self.transport is not None:
                 # 上一拍的实际执行指令是本体观测的最后两维，约束运输阶段的加速度。
                 self.adjust = torch.cat(
-                    (self.adjust, self.transport[:, 1:], proprio[:, -2:], carry[:, None], park_speed[:,None],park_turn[:,None]), 1
+                    (
+                        self.adjust,
+                        self.transport[:, 1:],
+                        proprio[:, -2:],
+                        carry[:, None],
+                        park_speed[:, None],
+                        park_turn[:, None],
+                    ),
+                    1,
                 )
         self.ticks += docked.long()
         return shape, context, kine
@@ -430,7 +482,9 @@ def protect_chassis(action, adjust):
     gap, bottom = adjust[:, 14], adjust[:, 12]
     speed, turn = action[:, 12], action[:, 13]
     if adjust.shape[1] > 15:
-        max_speed, max_turn, slew, prior_speed, prior_turn, carry = adjust[:, 15:21].unbind(1)
+        max_speed, max_turn, slew, prior_speed, prior_turn, carry = adjust[
+            :, 15:21
+        ].unbind(1)
         loaded = (bottom / 0.075).clamp(0, 1)
         v_max = max_speed * (0.08 + 0.92 * loaded)
         w_max = max_turn * (0.12 + 0.88 * loaded)
@@ -443,9 +497,17 @@ def protect_chassis(action, adjust):
     approach = speed * ahead
     safe_margin = torch.where(bottom > 0.06, 0.021, 0.028)
     limit = ((gap - safe_margin) * 32).clamp(-1, 1)
-    speed = torch.where((xgap < 0.04) & (bottom < 0.27), torch.minimum(approach, limit), approach) * ahead
+    speed = (
+        torch.where(
+            (xgap < 0.04) & (bottom < 0.27), torch.minimum(approach, limit), approach
+        )
+        * ahead
+    )
     turn_limit = torch.where(bottom < 0.27, ((gap + 0.005) * 35).clamp(0.30, 1), 1)
-    return torch.cat((action[:, :12], speed[:, None], turn.clamp(-turn_limit, turn_limit)[:, None]), 1)
+    return torch.cat(
+        (action[:, :12], speed[:, None], turn.clamp(-turn_limit, turn_limit)[:, None]),
+        1,
+    )
 
 
 class CartesianModel(MLPModel):
@@ -498,7 +560,9 @@ class CartesianModel(MLPModel):
             near_chassis = (0.065 - adjust[:, 14]).clamp(0, 0.09)
             center[:, 1] -= 1.15 * near_chassis * closing
             center[:, 2] += near_chassis * closing * (adjust[:, 12] < 0.25)
-            center[:, 0] += adjust[:, 10].clamp(-0.04, 0.04) * context[:, 1] * (1 - closing)
+            center[:, 0] += (
+                adjust[:, 10].clamp(-0.04, 0.04) * context[:, 1] * (1 - closing)
+            )
             center[:, 2] += adjust[:, 1] * context[:, 1]
             separation = plan[:, 3:6]
             separation = (
@@ -508,12 +572,14 @@ class CartesianModel(MLPModel):
             )
             chassis = torch.where(context[:, :1].bool(), plan[:, 9:], adjust[:, 8:10])
             if adjust.shape[1] > 15:
-                chassis = torch.where(context[:,4:5].bool(), adjust[:,21:23], chassis)
+                chassis = torch.where(context[:, 4:5].bool(), adjust[:, 21:23], chassis)
             plan = torch.cat((center, separation, plan[:, 6:9], chassis), 1)
             flex = adjust[:, 4] * context[:, 1]
             roll = adjust[:, 13] * context[:, 1]
         mean = (
-            decode(plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll)
+            decode(
+                plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll
+            )
             + self.scale * fit.tanh()
         )
         if adjust is not None:

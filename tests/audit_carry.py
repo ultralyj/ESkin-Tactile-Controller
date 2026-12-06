@@ -28,7 +28,11 @@ def audit(folder):
             hit_trace = data["chassis_hit_50hz"]
             area_trace = data["bilateral_area_cm2_50hz"]
             assert hit_trace.shape == area_trace.shape == box_pose.shape[:2]
-            assert hit_trace.dtype == bool and np.isfinite(area_trace).all() and (area_trace >= 0).all()
+            assert (
+                hit_trace.dtype == bool
+                and np.isfinite(area_trace).all()
+                and (area_trace >= 0).all()
+            )
         for row in report["cases"]:
             if row["task"] != "Carry":
                 continue
@@ -73,7 +77,9 @@ def audit(folder):
                     chassis_touched=bool(hits.any()),
                     chassis_contact_steps=int(hits.sum()),
                     clear_carry=bool(passed and not hits.any()),
-                    air_area_cm2=float(area[airborne].mean()) if airborne.any() else 0.0,
+                    air_area_cm2=float(area[airborne].mean())
+                    if airborne.any()
+                    else 0.0,
                     grasp_area_cm2=float(area[loaded].mean()) if loaded.any() else 0.0,
                 )
                 for key, value in contact_summary.items():
@@ -95,7 +101,11 @@ def audit(folder):
         "split": report["split"],
         "count": len(items),
         "verified": sum(item["carried_to_goal"] for item in items),
-        **({"clear_carry": sum(x["clear_carry"] for x in items)} if audit_contacts else {}),
+        **(
+            {"clear_carry": sum(x["clear_carry"] for x in items)}
+            if audit_contacts
+            else {}
+        ),
         "cases": items,
     }
 

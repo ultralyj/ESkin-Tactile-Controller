@@ -210,6 +210,21 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
     carried_to_goal = torch.zeros_like(done)
     air_previous = torch.zeros_like(done)
     max_carry = torch.zeros_like(ended, dtype=torch.float32)
+    # 接触只用于独立审计最终夹持，不向策略传递。
+    import warp as wp
+
+    contacts = env.p.d.contact
+    pairs = wp.to_torch(contacts.geom)
+    contact_rows = torch.arange(len(pairs), device=env.device)
+    worldid = wp.to_torch(contacts.worldid)
+    contact_dist = wp.to_torch(contacts.dist)
+    nacon = wp.to_torch(env.p.d.nacon)
+    names = [env.p.host.body(int(b)).name for b in env.p.host.geom_bodyid]
+    side = torch.tensor(
+        [1 if s.startswith("l_") else 2 if s.startswith("r_") else 0 for s in names],
+        device=env.device,
+    )
+    both_steps = torch.zeros_like(ended)
     frames = []
     last_q = env.p.q.clone()
     with torch.inference_mode():
@@ -233,9 +248,31 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
                 & ~env.tipped
             )
             air_previous = air
+            world = worldid.long().clamp(0, n - 1)
+            hit = (
+                (contact_rows < nacon[0])
+                & (pairs == env.p.geom).any(1)
+                & (contact_dist <= 0.0005)
+            )
+            robot = (
+                torch.where(pairs[:, 0] == env.p.geom, pairs[:, 1], pairs[:, 0])
+                .long()
+                .clamp(0, len(names) - 1)
+            )
+            left = torch.zeros_like(ended).scatter_add_(
+                0, world, (hit & (side[robot] == 1)).long()
+            )
+            right = torch.zeros_like(ended).scatter_add_(
+                0, world, (hit & (side[robot] == 2)).long()
+            )
+            both_steps = torch.where(
+                env.streak > 0, both_steps + ((left > 0) & (right > 0)).long(), 0
+            )
             for key, arr in {
                 "airborne_travel_m": max_carry,
                 "carried_to_goal": carried_to_goal,
+                "signed_airborne_progress_m": torch.where(air, progress, 0.0),
+                "bilateral_steps_in_hold": both_steps,
                 **extra["metrics"],
                 **{
                     k: getattr(env, k)
@@ -307,6 +344,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         size=cases[0].cpu().numpy(),
         goal=cases[3].cpu().numpy(),
         rotation=cases[4].cpu().numpy(),
+        scoring_points=env.template.cpu().numpy(),
     )
     np.savez_compressed(out / "replay.npz", **trace)
     if video:

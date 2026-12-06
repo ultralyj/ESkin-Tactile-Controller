@@ -185,6 +185,13 @@ def audit(folder):
                         and not hits.any()
                         and not row["tipped"]
                     ),
+                    mean_air_load_N={
+                        name: dict(
+                            normal=float(mean_force[g, 0]),
+                            vertical=float(mean_force[g, 1]),
+                        )
+                        for name, g in groups.items()
+                    },
                     armor_up_N=float(mean_force[armor, 1].sum()),
                     weight_N=float(weights[i]),
                     wrist_peak_20ms_N=float(load[:, groups["wrist_end"], 0].max() * 50),

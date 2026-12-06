@@ -27,7 +27,13 @@ class BoxEnv:
     max_episode_length = 1000
 
     def __init__(
-        self, num_envs, seed=42, auto_reset=True, device="cuda:0", geometry=False
+        self,
+        num_envs,
+        seed=42,
+        auto_reset=True,
+        device="cuda:0",
+        geometry=False,
+        alignment_reward=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -40,6 +46,7 @@ class BoxEnv:
             threshold=0.02,
             hold_steps=25,
         )
+        self.cfg["alignment_reward"] = alignment_reward
         self.memory = None
         if geometry == "memory":
             from .geometry import GraspMemory
@@ -68,6 +75,10 @@ class BoxEnv:
         self.max_height, self.max_travel, self.prev_error, self.prev_approach = (
             zeros() for _ in range(4)
         )
+        if alignment_reward:
+            self.box_start = zeros(3)
+            self.box_start_rot = zeros(3, 3)
+            self.moved = zeros(dtype=torch.bool)
         self.previous = zeros(14)
         self.arm_bodies = [
             self.p.host.body(f"{s}_link{i}").id for s in ("l", "r") for i in (4, 6)
@@ -127,6 +138,10 @@ class BoxEnv:
             ((yaw / 2).cos(), yaw * 0, yaw * 0, (yaw / 2).sin()), 1
         )
         p.refresh()
+        if self.cfg["alignment_reward"]:
+            self.box_start[ids] = p.pos[ids, p.box]
+            self.box_start_rot[ids] = p.rot[ids, p.box]
+            self.moved[ids] = False
         self.size[ids] = size
         self.template[ids] = score_template(size, self.rng)
         self.episode_length_buf[ids] = 0
@@ -305,27 +320,36 @@ class BoxEnv:
         self.dropped |= self.lifted & (height < 0.012) & (p.v[:, -4] < -0.25)
         self.tipped |= p.rot[:, p.base, 2, 2] < math.cos(math.radians(48))
         grip_distance = self.grasp_distance()
-        close = torch.exp(-8 * grip_distance)
-        lift = (height / 0.16).clamp(0, 1)
-        # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
-        shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
-        shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
-        if self.geometry in ("feedback", "memory", "cartesian"):
-            clearance = self.goal[:, 2] - (
-                self.goal_rot[:, 2].abs() * self.size / 2
-            ).sum(1)
-            support = torch.where(
-                clearance > 0.05,
-                (height / 0.07).clamp(0, 1),
-                torch.exp(-20 * height.clamp_min(0)),
-            )
-            shaping += 4 * support * torch.exp(-0.8 * err)
+        approach_progress = self.prev_approach - approach
+        if self.cfg["alignment_reward"]:
+            # 箱心平移 2 cm 或相对起始姿态转动 5°，即关闭接近辅助项。
+            translated = (p.pos[:, p.box] - self.box_start).norm(dim=1) > 0.02
+            trace = (p.rot[:, p.box] * self.box_start_rot).sum((1, 2))
+            self.moved |= translated | (trace < 1 + 2 * math.cos(math.radians(5)))
+            shaping = 0.05 * (~self.moved) * approach_progress
+        else:
+            close = torch.exp(-8 * grip_distance)
+            lift = (height / 0.16).clamp(0, 1)
+            # 远处有接近梯度，两腕包住箱体后主要奖励真实离地与目标跟踪。
+            shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
+            shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
+            if self.geometry in ("feedback", "memory", "cartesian"):
+                clearance = self.goal[:, 2] - (
+                    self.goal_rot[:, 2].abs() * self.size / 2
+                ).sum(1)
+                support = torch.where(
+                    clearance > 0.05,
+                    (height / 0.07).clamp(0, 1),
+                    torch.exp(-20 * height.clamp_min(0)),
+                )
+                shaping += 4 * support * torch.exp(-0.8 * err)
+
+            shaping += 0.18 * approach_progress
 
         reward = (
             shaping
             + self.prev_error
             - err
-            + 0.18 * (self.prev_approach - approach)
             + 0.02 * arrived
             + new_hold.float()
             - 0.0002 * delta

@@ -42,7 +42,9 @@ def tracking(path, config):
         return wandb.init(**options, mode="offline")
 
 
-def run(n, updates, path, resume=None, feedback=False, anchor=False):
+def run(
+    n, updates, path, resume=None, feedback=False, anchor=False, alignment_reward=False
+):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
         raise ValueError("并行环境数和新增 PPO 更新数都必须大于零")
@@ -60,7 +62,10 @@ def run(n, updates, path, resume=None, feedback=False, anchor=False):
     use_geometry = state["config"]["env"].get("geometry", False) if state else False
     if feedback:
         use_geometry = "feedback"
-    env = BoxEnv(n, seed, geometry=use_geometry)
+    alignment_reward = alignment_reward or bool(
+        state and state["config"]["env"].get("alignment_reward")
+    )
+    env = BoxEnv(n, seed, geometry=use_geometry, alignment_reward=alignment_reward)
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
     cfg = (
@@ -214,5 +219,14 @@ if __name__ == "__main__":
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--feedback", action="store_true")
     parser.add_argument("--anchor", action="store_true")
+    parser.add_argument("--alignment-reward", action="store_true")
     args = parser.parse_args()
-    run(args.envs, args.updates, args.out, args.resume, args.feedback, args.anchor)
+    run(
+        args.envs,
+        args.updates,
+        args.out,
+        args.resume,
+        args.feedback,
+        args.anchor,
+        args.alignment_reward,
+    )

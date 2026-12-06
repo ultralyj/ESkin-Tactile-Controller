@@ -184,6 +184,7 @@ def evaluate(checkpoint, out, video=True, split="fixed", reference_only=False):
         seed=42,
         auto_reset=False,
         geometry=state["config"]["env"].get("geometry", False),
+        alignment_reward=state["config"]["env"].get("alignment_reward", False),
     )
     cases = (
         fixed_cases(env)

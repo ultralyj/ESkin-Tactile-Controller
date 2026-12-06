@@ -26,21 +26,37 @@ class CartesianObservation(ObservedKinematics):
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
         self.profile = None
+        self.transport = None
         self.reach = torch.zeros_like(self.yaw)
         self.previous_gap = torch.full_like(self.yaw, torch.nan)
         self.gap_rate = torch.zeros_like(self.yaw)
         self.adjust = None
         self.approach_normal = torch.zeros(n, 2, device=device)
+        self.reverse_drive = torch.zeros(n, dtype=torch.bool, device=device)
         self.on_approach = torch.zeros(n, dtype=torch.bool, device=device)
 
     def use_grasp_profile(self, profile):
-        """设置停车净空、腕高偏移、额外夹紧、腕深、屈腕与可选前臂旋转（m、m、m、m、rad、rad）。"""
+        """配置夹持与运输姿态。
+
+        Args:
+            profile: 前六项依次为停车净空、腕高、额外夹紧、腕深（m）、
+                屈腕及前臂滚转（rad）。可追加运输箱底参考高度（m）、
+                线/角速度上限比例和每拍速度变化上限比例，形状 [6]、[10]
+                或按世界排列的 [B,6]、[B,10]。五项历史格式默认零滚转。
+        """
+        self.transport = None
+        self.profile = None
         if profile is not None:
             value = torch.as_tensor(profile, dtype=self.yaw.dtype, device=self.yaw.device)
+            if value.ndim not in (1, 2) or value.shape[-1] not in (5, 6, 10) or not torch.isfinite(value).all():
+                raise ValueError("夹持配置需要 5、6 或 10 个有限数值")
+            if value.ndim == 2 and value.shape[0] not in (1, len(self.yaw)):
+                raise ValueError("夹持参数的行数与环境个数不一致")
+            if value.shape[-1] == 10:
+                self.transport = value[..., 6:].expand(len(self.yaw), 4)
+                value = value[..., :6]
             if value.shape[-1] == 5:
                 value = torch.nn.functional.pad(value, (0, 1))
-            if value.shape[-1] != 6 or not torch.isfinite(value).all():
-                raise ValueError("夹持参数须包含 5 或 6 个有限数值")
             self.profile = value.expand(len(self.yaw), 6)
 
     def reset(self, ids):
@@ -48,6 +64,7 @@ class CartesianObservation(ObservedKinematics):
         self.ticks[ids] = -1
         self.approach_normal[ids] = 0
         self.on_approach[ids] = False
+        self.reverse_drive[ids] = False
         self.previous_gap[ids] = torch.nan
         self.gap_rate[ids] = 0
         self.integral[ids] = self.spin[ids] = 0
@@ -175,6 +192,23 @@ class CartesianObservation(ObservedKinematics):
         reverse = park_bearing.abs() > math.pi / 2
         steer = wrap(park_bearing + reverse * math.pi)
         near = carry & (distance < 0.06)
+        if self.transport is not None:
+            # 搬运段先给箱底留出高度，接近最终停车位置后平滑恢复目标高度。
+            target_bottom = target[:, 2] - (goal_R[:, 2].abs() * size).sum(1) / 2
+            transit = ((distance - 0.07) / 0.28).clamp(0, 1)
+            target[:, 2] += (self.transport[:, 0] - target_bottom).clamp(0, 0.22) * transit * docked
+        if self.transport is not None:
+            # 对停车点做连续位姿跟踪，入位前已逐渐转向目标朝向。
+            # 保留倒车方向迟滞，避免横向停车点附近反复切换前进和倒车。
+            self.reverse_drive = torch.where(park_bearing.abs() > 1.75, True,
+                torch.where(park_bearing.abs() < 1.38, False, self.reverse_drive))
+            alpha = wrap(park_bearing + self.reverse_drive * math.pi)
+            beta = wrap(yaw_error - alpha)
+            speed = (4.8 * distance).clamp(max=1) * alpha.cos().clamp_min(0).square()
+            speed *= torch.where(self.reverse_drive, -1.0, 1.0)
+            angle = 3 * alpha - 1.25 * beta.clamp(-1.25,1.25)
+            park_speed = torch.where(distance > 0.018, speed, 0)
+            park_turn = torch.where(distance > 0.050, angle, 3.2 * yaw_error).clamp(-1,1)
         placement = target - box
         self.integral[:, 2] += torch.where(carry, 0.025 * placement[:, 2], 0)
         self.integral[:, :2] += torch.where(
@@ -261,6 +295,11 @@ class CartesianObservation(ObservedKinematics):
                 (reach[:, None], self.profile[:, 1:5], gaps, box[:, 1:2],
                  approach_speed[:, None], approach_turn[:, None], box[:, :1], separation[:, None], measured_bottom[:, None], self.profile[:, 5:6], forecast[:, None]), 1
             )
+            if self.transport is not None:
+                # 上一拍的实际执行指令是本体观测的最后两维，约束运输阶段的加速度。
+                self.adjust = torch.cat(
+                    (self.adjust, self.transport[:, 1:], proprio[:, -2:], carry[:, None], park_speed[:,None],park_turn[:,None]), 1
+                )
         self.ticks += docked.long()
         return shape, context, kine
 
@@ -389,21 +428,24 @@ def protect_chassis(action, adjust):
     """依点云估计的脚印间隙限制向箱体逼近的线速度及窄间隙内的转向。"""
     xgap, box_y = adjust[:, 5], adjust[:, 7]
     gap, bottom = adjust[:, 14], adjust[:, 12]
+    speed, turn = action[:, 12], action[:, 13]
+    if adjust.shape[1] > 15:
+        max_speed, max_turn, slew, prior_speed, prior_turn, carry = adjust[:, 15:21].unbind(1)
+        loaded = (bottom / 0.075).clamp(0, 1)
+        v_max = max_speed * (0.08 + 0.92 * loaded)
+        w_max = max_turn * (0.12 + 0.88 * loaded)
+        v = speed.clamp(-v_max, v_max).clamp(prior_speed - slew, prior_speed + slew)
+        w = turn.clamp(-w_max, w_max).clamp(prior_turn - slew, prior_turn + slew)
+        speed = torch.where(carry.bool(), v, speed)
+        turn = torch.where(carry.bool(), w, turn)
+    # 最后施加净空约束，优先于速度平滑。
     ahead = torch.where(box_y < 0, 1.0, -1.0)
-    approach = action[:, 12] * ahead
-    # 抱起后先按箱体相对净空限速。载荷与底盘共同平移时允许正常搬运。
+    approach = speed * ahead
     safe_margin = torch.where(bottom > 0.06, 0.021, 0.028)
     limit = ((gap - safe_margin) * 32).clamp(-1, 1)
     speed = torch.where((xgap < 0.04) & (bottom < 0.27), torch.minimum(approach, limit), approach) * ahead
     turn_limit = torch.where(bottom < 0.27, ((gap + 0.005) * 35).clamp(0.30, 1), 1)
-    return torch.cat(
-        (
-            action[:, :12],
-            speed[:, None],
-            action[:, 13:14].clamp(-turn_limit[:, None], turn_limit[:, None]),
-        ),
-        1,
-    )
+    return torch.cat((action[:, :12], speed[:, None], turn.clamp(-turn_limit, turn_limit)[:, None]), 1)
 
 
 class CartesianModel(MLPModel):
@@ -465,6 +507,8 @@ class CartesianModel(MLPModel):
                 * ((adjust[:, 2] * closing)[:, None])
             )
             chassis = torch.where(context[:, :1].bool(), plan[:, 9:], adjust[:, 8:10])
+            if adjust.shape[1] > 15:
+                chassis = torch.where(context[:,4:5].bool(), adjust[:,21:23], chassis)
             plan = torch.cat((center, separation, plan[:, 6:9], chassis), 1)
             flex = adjust[:, 4] * context[:, 1]
             roll = adjust[:, 13] * context[:, 1]

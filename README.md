@@ -67,6 +67,14 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
   --kind box --video --out runs/domain-v2/check-box
 ```
 
+经随机化验证的末段标定可作为直接续训的起点。以下命令固定使用箱子和圆桶的单一训练分布，包含全方位进场、偏心物性和倾斜目标。奖励记录连续双侧承载首次离地、净搬运 0.5 m 及持稳。球体作为独立的地面与取物台压力测试。
+
+```bash
+.venv/bin/python -m tacdex.train --multi-object --transport-domain --com-shift .08 \
+  --envs 2048 --updates 500 --resume runs/domain-v2/deployment-placement.json \
+  --out runs/domain-v3/transport-s42
+```
+
 ### 按目标倾角检查箱子搬运
 
 在相同的偏心物性和直立起点下，箱子目标按 0°、5°、10°、20°、30° 分组。每组 128 例，倾斜方向在正负滚转和俯仰之间轮换。新标定各组的严格通过数依次为 7、4、5、1、1，原标定为 5、6、4、2、1。两套标定各通过 18 例。测试结果用于检查倾斜目标的可达性和当前的可靠性边界。

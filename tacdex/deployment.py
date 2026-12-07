@@ -65,6 +65,40 @@ ARMOR_CARRY_POSE = (
 )
 
 
+# 在 192 个开发场景冻结。依次是十四项抓持与底盘参数、十五项前臂甲与到位参数。
+ARMOR_PLACEMENT_CALIBRATION = (
+    0.08618542551994324,
+    0.09364044666290283,
+    0.02540292777121067,
+    0.010713860392570496,
+    0.4100038409233093,
+    1.2146625518798828,
+    0.36000001430511475,
+    0.803870677947998,
+    0.9774471521377563,
+    0.043082233518362045,
+    0.1262466460466385,
+    0.5449173450469971,
+    0.2782323658466339,
+    0.6103920936584473,
+    0.022712737321853638,
+    0.06531379371881485,
+    0.0705028772354126,
+    0.08555179834365845,
+    -2.1114115715026855,
+    3.037595272064209,
+    0.08241350948810577,
+    0.7116561532020569,
+    1.2681043148040771,
+    1.459574580192566,
+    0.7470000386238098,
+    0.6481200456619263,
+    2.2775230407714844,
+    0.019237130880355835,
+    0.061982832849025726,
+)
+
+
 def load_policy(path):
     """读取可信检查点，或由部署 JSON 指定的同一份权重和控制参数。
 
@@ -81,6 +115,7 @@ def load_policy(path):
     if spec.get("format") not in (
         "tacdex-box-controller-v1",
         "tacdex-armor-controller-v1",
+        "tacdex-armor-placement-v1",
     ):
         raise ValueError("部署配置格式无法识别")
     checkpoint = path.parent / spec["checkpoint"]
@@ -88,6 +123,21 @@ def load_policy(path):
         if hashlib.file_digest(stream, "sha256").hexdigest() != spec["sha256"]:
             raise ValueError("部署配置与检查点校验值不一致")
     state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+    if spec["format"] == "tacdex-armor-placement-v1":
+        env = state["config"]["env"]
+        grasp = spec["grasp_profile"]
+        armor = spec["armor_profile"]
+        if (
+            env.get("geometry") != "cartesian"
+            or len(env.get("grasp_profile") or []) != 14
+            or len(env.get("armor_profile") or []) != 15
+            or len(grasp) != 14
+            or len(armor) != 15
+            or not all(math.isfinite(x) for x in (*grasp, *armor))
+        ):
+            raise ValueError("末段标定需要十四维夹持、十五维盔甲参数及对应的权重")
+        env.update(grasp_profile=grasp, armor_profile=armor)
+        return state
     if spec["format"] == "tacdex-armor-controller-v1":
         env = state["config"]["env"]
         trained = env.get("armor_profile") or []
@@ -116,7 +166,7 @@ def load_policy(path):
     return state
 
 
-def export(checkpoint, fit, output, armor=False):
+def export(checkpoint, fit, output, armor=False, placement=False):
     """将可信权重与开发场景中冻结的夹持或盔甲姿态绑定，写入部署 JSON。
 
     Args:
@@ -124,6 +174,7 @@ def export(checkpoint, fit, output, armor=False):
         fit: 可选标定 JSON，profile 为十四维放置配置或十五维盔甲配置。默认读取工程内冻结的参数。
         output: 输出配置路径。权重沿用原文件，配置内保存相对位置。
         armor: 从十五维开发集结果绑定前臂甲夹持姿态。
+        placement: 同时绑定经复核的十四维运输和十五维盔甲配置。
     """
     checkpoint, output = Path(checkpoint), Path(output)
     defaults = (
@@ -131,6 +182,8 @@ def export(checkpoint, fit, output, armor=False):
         if armor
         else CARRY_PROFILE + PLACEMENT_PROFILE
     )
+    if placement:
+        defaults = ARMOR_PLACEMENT_CALIBRATION
     profile = (
         json.loads(Path(fit).read_text())["profile"]
         if fit is not None
@@ -145,7 +198,14 @@ def export(checkpoint, fit, output, armor=False):
         sha256=digest,
         calibration_git=source_revision(),
     )
-    spec["armor_profile" if armor else "grasp_profile"] = profile
+    if placement:
+        spec.update(
+            format="tacdex-armor-placement-v1",
+            grasp_profile=profile[:14],
+            armor_profile=profile[14:],
+        )
+    else:
+        spec["armor_profile" if armor else "grasp_profile"] = profile
     with NamedTemporaryFile(
         "w", dir=output.parent, suffix=".json", delete=False
     ) as stream:
@@ -164,6 +224,10 @@ if __name__ == "__main__":
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("fit", type=Path, nargs="?")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--armor", action="store_true", help="绑定盔甲抓取姿态")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--armor", action="store_true", help="绑定盔甲抓取姿态")
+    mode.add_argument(
+        "--placement-calibrated", action="store_true", help="绑定已验收的随机化末段参数"
+    )
     args = parser.parse_args()
-    export(args.checkpoint, args.fit, args.out, args.armor)
+    export(args.checkpoint, args.fit, args.out, args.armor, args.placement_calibrated)

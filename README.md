@@ -101,10 +101,34 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
 
 合计有 23 例从失败转为成功、6 例反向变化。底盘事件由 105 例降到 96 例，掉落事件由 563 例增至 585 例。固定地面摩擦的另一组倒角周转箱评估中，新标定严格通过 13/320，原标定通过 8/320。回放例 66 由双侧前臂甲连续承载 0.966 m，腕端未检出受力，底盘未触箱。
 
+用原生 MuJoCo 4.0.1 的限速 PID 重跑同一例，箱体仍由前臂甲承载并在空中完成 0.5 秒持稳，终点误差为 1.23 cm。原生对照包含特意保留的回放例 66，另十二例用来检查其他起始位姿和接触。
+
 ```bash
 .venv/bin/python -m tacdex.evaluate_domains runs/domain-v2/deployment-placement.json \
   --kind beveled_crate --count 320 --skip 190464 --com-shift .08 \
   --ground-friction .68 1.19 --out runs/domain-v3/check-ground
+```
+
+### 末段点云速度阻尼
+
+`--motion-calibrated` 在经验证的抱持姿态上加入末段速度阻尼。以 50 Hz 更新两份点云的位姿误差，用有界低通差分修正臂甲末段对齐，并在接近停车位时降低底盘指令。控制器切换目标时按实例重置差分。部署、续训和定期录像共用同一配置，策略观测仍是点云、本体状态和上一拍动作。
+
+新的封存场景从种子 42 的 Sobol 序列第 262144 行开始。每种形状 2048 例，地面滑动摩擦系数在 0.68–1.19 范围内独立抽取，质心偏移范围为外尺寸的 ±8%。使用同一套 PPO 权重，严格成功数如下。
+
+| 物体 | 基础末段标定 | 加入点云速度阻尼 |
+|---|---:|---:|
+| 长方体 | 92 / 2048 | 115 / 2048 |
+| 圆桶 | 83 / 2048 | 88 / 2048 |
+| 倒角周转箱 | 72 / 2048 | 99 / 2048 |
+
+合计 101 例从失败转为成功，46 例反向变化。掉落事件由 3660 例降到 3626 例，底盘事件由 561 例降到 556 例。成功回合的平均受力接触足迹分别为 5.21 和 5.22 cm²。另一组 640 个带偏心的长方体场景两套标定均成功 10 例。箱体目标倾角按 0°、5°、10°、20°、30° 分组时，每组 128 例，加入阻尼后的通过数分别为 5、5、10、1、1。
+
+```bash
+.venv/bin/python -m tacdex.deployment runs/armor-surface-s42/checkpoints/iter_0001500.pt \
+  --motion-calibrated --out runs/domain-v3/deployment-motion.json
+.venv/bin/python -m tacdex.evaluate_domains runs/domain-v3/deployment-motion.json \
+  --kind box --count 2048 --skip 262144 --com-shift .08 \
+  --ground-friction .68 1.19 --out runs/domain-v3/check-motion
 ```
 
 ### 可变取物台的球体测试

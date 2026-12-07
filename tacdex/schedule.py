@@ -64,6 +64,7 @@ def record_step(
     armor_profile=None,
     primitives=False,
     adaptive=False,
+    armor_motion_damping=None,
 ):
     """将本次更新后的 actor 通过内存传给独立渲染进程。"""
     if iteration <= 0 or iteration % VIDEO_EVERY:
@@ -76,6 +77,7 @@ def record_step(
             geometry=geometry,
             grasp_profile=grasp_profile,
             armor_profile=armor_profile,
+            armor_motion_damping=armor_motion_damping,
             primitives=primitives,
             adaptive=adaptive,
             weights=model.state_dict(),

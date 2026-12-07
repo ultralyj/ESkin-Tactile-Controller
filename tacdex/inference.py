@@ -62,6 +62,9 @@ class BoxController:
                     state["config"]["env"].get("grasp_profile")
                 )
                 self.observer.use_armor(state["config"]["env"].get("armor_profile"))
+                self.observer.use_armor_motion_damping(
+                    state["config"]["env"].get("armor_motion_damping")
+                )
         elif self.geometry == "memory":
             from .geometry import GraspMemory
 

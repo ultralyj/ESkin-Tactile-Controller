@@ -284,6 +284,7 @@ def evaluate(
         alignment_reward=state["config"]["env"].get("alignment_reward", False),
         monitor_contacts=True,
         armor_profile=armor_profile,
+        armor_motion_damping=state["config"]["env"].get("armor_motion_damping"),
         primitives=state["config"]["env"].get("primitives", False),
         adaptive=state["config"]["env"].get("adaptive", False),
         grasp_profile=state["config"]["env"].get("grasp_profile"),

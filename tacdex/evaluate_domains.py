@@ -312,6 +312,7 @@ def evaluate(
         com_shift=com_shift,
         tilt_degrees=tilt_degrees,
         ground_friction=ground_friction,
+        armor_motion_damping=cfg.get("armor_motion_damping"),
         summary=stats(rows),
         groups={
             label: stats([r for r in rows if r["group"] == i])

@@ -24,6 +24,7 @@ def record(payload, dest):
         auto_reset=False,
         grasp_profile=payload.get("grasp_profile"),
         armor_profile=payload.get("armor_profile"),
+        armor_motion_damping=payload.get("armor_motion_damping"),
         primitives=payload.get("primitives", False),
         adaptive=payload.get("adaptive", False),
         geometry=payload.get(

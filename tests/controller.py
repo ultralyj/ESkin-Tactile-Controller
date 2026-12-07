@@ -23,6 +23,7 @@ def verify(checkpoint):
         geometry=cfg["env"].get("geometry", False),
         grasp_profile=cfg["env"].get("grasp_profile"),
         armor_profile=cfg["env"].get("armor_profile"),
+        armor_motion_damping=cfg["env"].get("armor_motion_damping"),
         primitives=cfg["env"].get("primitives", False),
         adaptive=cfg["env"].get("adaptive", False),
         recovery=cfg["env"].get("recovery", False),

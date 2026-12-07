@@ -115,6 +115,9 @@ def run(
         raise ValueError("输运奖励需要存有盔甲参数的策略")
     if ground_friction is None and state:
         ground_friction = state["config"]["env"].get("ground_friction")
+    armor_motion_damping = (
+        state["config"]["env"].get("armor_motion_damping") if state else None
+    )
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -128,6 +131,7 @@ def run(
         transport_domain=transport_domain,
         com_shift=com_shift,
         ground_friction=ground_friction,
+        armor_motion_damping=armor_motion_damping,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -284,6 +288,7 @@ def run(
                     armor_profile,
                     multi_object,
                     adaptive,
+                    armor_motion_damping,
                 )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)

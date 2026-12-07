@@ -57,6 +57,7 @@ class BoxEnv:
         com_shift=0.0,
         transport_domain=False,
         ground_friction=None,
+        armor_motion_damping=None,
     ):
         if not 0 <= com_shift <= 0.25:
             raise ValueError("质心偏移比例应为 0–0.25，以物体外尺寸为基准")
@@ -65,6 +66,8 @@ class BoxEnv:
             or not 0 < ground_friction[0] <= ground_friction[1] <= 3
         ):
             raise ValueError("地面摩擦需给出 0–3 内的正数下限和上限")
+        if armor_motion_damping is not None and geometry != "cartesian":
+            raise ValueError("点云阻尼需要笛卡尔盔甲控制器")
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
             seed=seed,
@@ -99,6 +102,7 @@ class BoxEnv:
         )
         self.cfg["grasp_profile"] = grasp_profile
         self.cfg["armor_profile"] = armor_profile
+        self.cfg["armor_motion_damping"] = armor_motion_damping
         self.kind = kind
         self.cfg.update(
             kind=kind,
@@ -174,6 +178,7 @@ class BoxEnv:
             )
             self.feedback.use_grasp_profile(grasp_profile)
             self.feedback.use_armor(armor_profile)
+            self.feedback.use_armor_motion_damping(armor_motion_damping)
         if self.feedback is not None:
             self.feedback.primitives = self.cfg["primitives"]
             self.feedback.adaptive = adaptive

@@ -32,6 +32,7 @@ class CartesianObservation(ObservedKinematics):
         self.armor_profile = None
         self.armor_gains = None
         self.armor_trim = None
+        self.armor_motion_damping = None
         self.ready, self.limits = ready, limits
         self.trim_fraction = torch.zeros_like(self.yaw)
         self.grip_bias = torch.zeros(n, 12, device=device)
@@ -115,11 +116,63 @@ class CartesianObservation(ObservedKinematics):
                 raise ValueError("末段切换距离须大于零")
             self.armor_gains = value[..., 6:].expand(len(self.yaw), 9)
 
+    def use_armor_motion_damping(self, profile):
+        """配置由点云误差时序估计的末段阻尼。
+
+        Args:
+            profile: 形状 [6]。依次为平移和转动阻尼时间（s）、滤波系数、
+                误差变化率限幅（m/s 与 rad/s 共用数值）、底盘减速比例和
+                触发两轮减速的停车距离（m）。传入 None 关闭阻尼。
+        """
+        self.armor_motion_damping = None
+        if profile is None:
+            return
+        if self.armor_gains is None or self.transport is None:
+            raise ValueError("点云阻尼需要末段盔甲配置与运输参数")
+        params = self.ready.new_tensor(profile)
+        if params.shape != (6,) or not torch.isfinite(params).all():
+            raise ValueError("点云阻尼需要六个有限的标定参数")
+        if (
+            (params < 0).any()
+            or not 0 < params[2] <= 1
+            or params[3] == 0
+            or params[4] > 1
+            or params[5] == 0
+        ):
+            raise ValueError("点云阻尼的滤波、限速或停车距离超出范围")
+        self.armor_motion_damping = params
+        self.previous_trim_error = self.ready.new_zeros(len(self.yaw), 6)
+        self.trim_error_rate = torch.zeros_like(self.previous_trim_error)
+        self.trim_tracking = torch.zeros_like(self.yaw, dtype=torch.bool)
+
+    def _reset_armor_motion(self, ids):
+        if self.armor_motion_damping is not None:
+            self.previous_trim_error[ids] = self.trim_error_rate[ids] = 0
+            self.trim_tracking[ids] = False
+
+    def _damp_armor_motion(self, carry, distance):
+        position_gain, rotation_gain, blend, limit, slowdown, near = (
+            self.armor_motion_damping.unbind()
+        )
+        error = self.armor_trim[:, 22:28]
+        active = carry & (self.trim_fraction > 0.12)
+        previous = torch.where(
+            (self.trim_tracking & active)[:, None], self.previous_trim_error, error
+        )
+        rate = ((error - previous) * 50).clamp(-limit, limit)
+        self.previous_trim_error.copy_(error)
+        self.trim_error_rate.lerp_(rate, blend)
+        self.trim_tracking.copy_(active)
+        gain = torch.stack((rotation_gain, position_gain)).repeat_interleave(3)
+        error.add_(self.trim_error_rate * gain * active[:, None])
+        self.adjust[:, 21:23] *= (1 - slowdown * (active & (distance < near)))[:, None]
+
     def new_target(self, ids):
         """清除选中实例的末段抱持修正，使其可以驶向新的世界系目标。"""
         if self.armor_gains is not None:
             self.trim_fraction[ids] = 0
             self.grip_bias[ids] = 0
+        self._reset_armor_motion(ids)
 
     def reset(self, ids):
         self.yaw[ids] = 0
@@ -136,6 +189,7 @@ class CartesianObservation(ObservedKinematics):
         self.anchor[ids] = self.side[ids] = 0
         self.anchor_yaw[ids] = self.heading[ids] = 0
         self.wrist_frame[ids] = torch.eye(3, device=self.yaw.device)
+        self._reset_armor_motion(ids)
 
     def _park_at_face(self, box, rel, size, frame, to_local):
         """用箱面法线引导差速底盘进场，两臂沿箱侧合拢。"""
@@ -326,6 +380,10 @@ class CartesianObservation(ObservedKinematics):
             self.spin.masked_fill_(retry[:, None], 0)
             self.trim_fraction.masked_fill_(retry, 0)
             self.grip_bias.masked_fill_(retry[:, None], 0)
+            if self.armor_motion_damping is not None:
+                self.previous_trim_error.masked_fill_(retry[:, None], 0)
+                self.trim_error_rate.masked_fill_(retry[:, None], 0)
+                self.trim_tracking &= ~retry
         self.ticks = torch.where(dock, 0, self.ticks)
         self.anchor[dock], self.side[dock], self.heading[dock] = (
             box[dock],
@@ -566,6 +624,8 @@ class CartesianObservation(ObservedKinematics):
                 1,
             )
         self.ticks += docked.long()
+        if self.armor_motion_damping is not None:
+            self._damp_armor_motion(carry, distance)
         return shape, context, kine
 
 

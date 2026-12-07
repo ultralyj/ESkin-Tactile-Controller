@@ -99,6 +99,16 @@ ARMOR_PLACEMENT_CALIBRATION = (
 )
 
 
+ARMOR_MOTION_DAMPING = (
+    0.13075678050518036,
+    0.06387681514024734,
+    0.21238580346107483,
+    0.7875890135765076,
+    0.04371050372719765,
+    0.04239410534501076,
+)
+
+
 def load_policy(path):
     """读取可信检查点，或由部署 JSON 指定的同一份权重和控制参数。
 
@@ -137,6 +147,8 @@ def load_policy(path):
         ):
             raise ValueError("末段标定需要十四维夹持、十五维盔甲参数及对应的权重")
         env.update(grasp_profile=grasp, armor_profile=armor)
+        if "armor_motion_damping" in spec:
+            env["armor_motion_damping"] = spec["armor_motion_damping"]
         return state
     if spec["format"] == "tacdex-armor-controller-v1":
         env = state["config"]["env"]
@@ -166,7 +178,7 @@ def load_policy(path):
     return state
 
 
-def export(checkpoint, fit, output, armor=False, placement=False):
+def export(checkpoint, fit, output, armor=False, placement=False, motion=False):
     """将可信权重与开发场景中冻结的夹持或盔甲姿态绑定，写入部署 JSON。
 
     Args:
@@ -175,6 +187,7 @@ def export(checkpoint, fit, output, armor=False, placement=False):
         output: 输出配置路径。权重沿用原文件，配置内保存相对位置。
         armor: 从十五维开发集结果绑定前臂甲夹持姿态。
         placement: 同时绑定经复核的十四维运输和十五维盔甲配置。
+        motion: 在末段标定基础上加入固定的点云速度阻尼。
     """
     checkpoint, output = Path(checkpoint), Path(output)
     defaults = (
@@ -182,7 +195,7 @@ def export(checkpoint, fit, output, armor=False, placement=False):
         if armor
         else CARRY_PROFILE + PLACEMENT_PROFILE
     )
-    if placement:
+    if placement or motion:
         defaults = ARMOR_PLACEMENT_CALIBRATION
     profile = (
         json.loads(Path(fit).read_text())["profile"]
@@ -198,12 +211,14 @@ def export(checkpoint, fit, output, armor=False, placement=False):
         sha256=digest,
         calibration_git=source_revision(),
     )
-    if placement:
+    if placement or motion:
         spec.update(
             format="tacdex-armor-placement-v1",
             grasp_profile=profile[:14],
             armor_profile=profile[14:],
         )
+        if motion:
+            spec["armor_motion_damping"] = list(ARMOR_MOTION_DAMPING)
     else:
         spec["armor_profile" if armor else "grasp_profile"] = profile
     with NamedTemporaryFile(
@@ -229,5 +244,15 @@ if __name__ == "__main__":
     mode.add_argument(
         "--placement-calibrated", action="store_true", help="绑定已验收的随机化末段参数"
     )
+    mode.add_argument(
+        "--motion-calibrated", action="store_true", help="绑定末段参数及点云速度阻尼"
+    )
     args = parser.parse_args()
-    export(args.checkpoint, args.fit, args.out, args.armor, args.placement_calibrated)
+    export(
+        args.checkpoint,
+        args.fit,
+        args.out,
+        args.armor,
+        args.placement_calibrated,
+        args.motion_calibrated,
+    )

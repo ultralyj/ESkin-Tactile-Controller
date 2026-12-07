@@ -1,0 +1,73 @@
+"""核对圆形物体的表面、连续对称性及随机化物理字段隔离。"""
+
+import argparse
+import math
+
+import torch
+
+from tacdex.cloud import box_rotation
+from tacdex.objects import (
+    dimensions,
+    recover_round,
+    sample_surface,
+    support_height,
+    symmetric_score,
+)
+
+
+def verify_geometry(device):
+    """随机尺寸与完整三维旋转的闭环几何检验。"""
+    rng = torch.Generator(device=device).manual_seed(42)
+    u = torch.rand(32, 9, device=device, generator=rng)
+    rot = box_rotation(*((u[:, 3:6] - 0.5) * 5).unbind(1))
+    origin = u[:, 6:] * 3 - 1.5
+    zero = torch.zeros_like(u[:, 0])
+    symmetry = box_rotation(zero, zero, zero + 1.3)
+    for kind in ("cylinder", "sphere"):
+        size = dimensions(kind, u[:, :3])
+        points = sample_surface(kind, size, generator=rng)
+        cloud = points @ rot.transpose(1, 2) + origin[:, None]
+        predicted, axes = recover_round(cloud, size, kind)
+        torch.testing.assert_close(predicted, origin, atol=0.001, rtol=0)
+        if kind == "cylinder":
+            torch.testing.assert_close(
+                (axes[:, :, 2] * rot[:, :, 2]).sum(1).abs(),
+                torch.ones_like(zero),
+                atol=0.001,
+                rtol=0,
+            )
+        goal_rot = rot @ symmetry if kind == "cylinder" else symmetry
+        err, _ = symmetric_score(kind, points, origin, rot, origin, goal_rot, 0.02)
+        assert err.max() < 1e-6
+        assert (support_height(kind, size, rot) > 0).all()
+    print("32 个随机旋转的圆桶和球通过外部点云位姿恢复及对称评分")
+
+
+def verify_physics():
+    """独立世界中的质量、摩擦和限速可逐回合修改，实际推进无溢出。"""
+    from tacdex.env import BoxEnv
+
+    for kind in ("box", "cylinder", "sphere"):
+        env = BoxEnv(16, kind=kind, randomize=True)
+        p = env.p
+        stay = env.ids[8:]
+        fields = [p.fields["body_mass"], p.fields["geom_friction"], p.rates]
+        before = [field[stay].clone() for field in fields]
+        assert (p.fields["geom_friction"][:, p.geom, 0].diff().abs() > 1e-4).any()
+        env.reset(env.ids[:8])
+        assert (p.rates > 0).all() and p.rates.max().item() < math.pi
+        for value, field in zip(before, fields):
+            torch.testing.assert_close(field[stay], value, atol=0, rtol=0)
+        for _ in range(100):
+            env.step(env.previous * 0)
+        assert not p.history_t.any() and torch.isfinite(p.q).all()
+    print("三种实体共 48 个世界通过物理参数隔离和 100 个控制步")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--gpu", action="store_true")
+    args = cli.parse_args()
+    verify_geometry("cuda:0" if args.gpu else "cpu")
+    if args.gpu:
+        verify_physics()

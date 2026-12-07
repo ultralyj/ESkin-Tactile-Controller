@@ -238,7 +238,11 @@ def evaluate(
             if examples:
                 example = max(
                     examples,
-                    key=lambda row: (row["group"] != 0, row["armor_progress_m"]),
+                    key=lambda row: (
+                        row["group"] in (1, 2, 4),
+                        row["group"] != 0,
+                        row["armor_progress_m"],
+                    ),
                 )
                 render(
                     trace,

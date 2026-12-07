@@ -10,6 +10,9 @@ from rsl_rl.utils import resolve_callable
 from .deployment import load_policy
 from .env import BoxEnv
 from .evaluate import unseen_cases
+from .evaluate_domains import scenarios
+from .objects import KINDS, DIMENSIONS
+import math
 
 
 @torch.inference_mode()
@@ -21,6 +24,7 @@ def fit(
     rounds=3,
     candidates=None,
     case_skip=4800,
+    object_kind=None,
 ):
     """固定种子 42，每种姿态在 32 个共同场景中完成闭环仿真。
 
@@ -32,12 +36,18 @@ def fit(
         rounds: 在独立开发场景上筛选的轮数。
         candidates: 可选开发候选列表，JSON 含 64 行六维或十五维完整姿态。
         case_skip: 评估场景在种子 42 的 Sobol 序列中的起始偏移。
+        object_kind: 选择带起始和目标倾角及物理随机化的开发场景。
+
     """
     state = load_policy(checkpoint)
     cfg = state["config"]
     env = BoxEnv(
         2048,
         seed=42,
+        kind=object_kind or "box",
+        adaptive=bool(object_kind),
+        primitives=bool(object_kind),
+        randomize=bool(object_kind),
         auto_reset=False,
         geometry="cartesian",
         alignment_reward=True,
@@ -90,11 +100,21 @@ def fit(
             env.feedback.use_grasp_profile(batch[:, :14])
             batch = batch[:, 14:]
         env.feedback.use_armor(batch)
-        cases = tuple(
-            x[32:64].repeat((64,) + (1,) * (x.ndim - 1))
-            for x in unseen_cases(env, skip=case_skip + 96 * r)
-        )
+        if object_kind:
+            source, _ = scenarios(env, case_skip + 2048 * r)
+            sample = slice(0, 32)
+        else:
+            source = unseen_cases(env, skip=case_skip + 96 * r)
+            sample = slice(32, 64)
+        cases = tuple(x[sample].repeat((64,) + (1,) * (x.ndim - 1)) for x in source)
         env.reset(env.ids, cases)
+        if object_kind:
+            p = env.p
+            mass = p.fields["body_mass"][:32, p.box].repeat(64)
+            density_scale = mass * math.prod(DIMENSIONS[object_kind]) / cases[0].prod(1)
+            friction = p.fields["geom_friction"][:32, p.geom].repeat(64, 1)
+            slew = (p.rates[:32, :1] / p.nominal_rates[:1]).repeat(64, 1)
+            p.resize(env.ids, cases[0], density_scale, friction, slew)
         env.template.copy_(env.template[:32].repeat(64, 1, 1))
         env._set_goal(
             env.ids, env.target_world[:32].repeat(64, 1, 1), cases[3], cases[4]
@@ -195,5 +215,15 @@ if __name__ == "__main__":
     p.add_argument("--rounds", type=int, default=3)
     p.add_argument("--candidates", type=Path)
     p.add_argument("--case-skip", type=int, default=4800)
+    p.add_argument("--kind", choices=KINDS)
     a = p.parse_args()
-    fit(a.checkpoint, a.out, a.offset, a.initial, a.rounds, a.candidates, a.case_skip)
+    fit(
+        a.checkpoint,
+        a.out,
+        a.offset,
+        a.initial,
+        a.rounds,
+        a.candidates,
+        a.case_skip,
+        a.kind,
+    )

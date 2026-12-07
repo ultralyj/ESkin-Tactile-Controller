@@ -36,6 +36,22 @@
 
 前两组新控制器的随机留出集共 64 例，其中 31 例出现掉箱，0 例机器人侧翻。验证例 46 中，箱重 9.06 N，左右前臂甲平均向上支撑力分别为 3.81 N 与 5.15 N。腕端全程未检出载荷。双臂甲连续承载时向目标净移动 0.895 m，保持阶段最大误差 1.88 cm。成功轨迹的面积按去重面格估计，在这 8 个严格成功的随机留出例中平均为 5.10 cm²。
 
+## 多物体与姿态随机化
+
+`--multi-object` 将同一个 PPO 批次按 50% 长方体、25% 圆桶和 25% 球体分配，每种外形使用对应的 MuJoCo 刚体碰撞和均质惯量。三类物体共用策略和优化器。物体尺寸按标称外尺寸的 ±10% 随机化，圆桶直径及球体半径保持几何对称。质量按体积缩放，并叠加 0.65–1.45 倍的等效密度扰动。滑动、扭转和滚动摩擦按回合采样。双臂关节指令限速在标称值的 85%–115% 内随机化。
+
+`--adaptive` 使用从当前点云拟合的物体支撑轮廓选择进场面和抱持高度。训练样本覆盖直立、侧放、小幅初始倾斜，以及包括平移、倾斜和侧转的目标。箱体评分保留半圈对称。圆桶的轴向旋转和轴正负向属于几何等价目标，球体只按球心位移评分。
+
+```bash
+.venv/bin/python -m tacdex.train --multi-object --adaptive --envs 2048 --updates 500 \
+  --resume runs/armor-surface-s42/deployment.json --out runs/domain-v1/adaptive-s42
+.venv/bin/python -m tacdex.evaluate_domains runs/domain-v1/adaptive-s42/checkpoints/iter_0002000.pt \
+  --kind cylinder --video --out runs/domain-v1/adaptive-s42/evaluation
+PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
+```
+
+`evaluate_domains` 对每种外形固定 160 个留出场景，并记录每例物性、初始姿态、目标姿态、腕端和底盘事件。箱体与桶按起始和目标姿态报告五组成绩。任一组球体的姿态变化都几何等价。每例同时报告双侧臂甲连续支撑的最大净搬运距离，以及按 0.5 m、2 cm、0.5 秒要求计算的完整成功。录像优先选取满足完整判据的案例。若同一批次只有支撑搬运成功，录像文件名使用 `transport`。
+
 ## 工程和运行
 
 在阿里云进入 `/opt/luoyiji/code/projects/tacdex`。工程使用 Python 3.12、CUDA 13、EGL 和系统 ffmpeg。已有的独立环境为 `.venv`。重建环境时用 `uv venv --python 3.12.16` 和 `uv pip sync requirements.lock`，并确保 PyTorch 与 CUDA 13 的驱动兼容。

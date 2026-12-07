@@ -10,12 +10,14 @@ class MixedEnv:
 
     num_actions = 14
 
-    def __init__(self, n, seed, adaptive=False, **kwargs):
+    def __init__(self, n, seed, adaptive=False, transport_domain=False, **kwargs):
         if n < 4:
             raise ValueError("混合训练至少需要四个世界")
-        sizes = [n - 2 * (n // 4), n // 4, n // 4]
+        kinds = KINDS[:2] if transport_domain else KINDS
+        portion = n // 4
+        sizes = [n - (len(kinds) - 1) * portion] + [portion] * (len(kinds) - 1)
         self.shards = []
-        for count, kind in zip(sizes, KINDS):
+        for count, kind in zip(sizes, kinds):
             env = BoxEnv(
                 count,
                 seed,
@@ -23,6 +25,7 @@ class MixedEnv:
                 primitives=True,
                 randomize=True,
                 adaptive=adaptive,
+                transport_domain=transport_domain,
                 **kwargs,
             )
             env.terminate_on_success = False
@@ -37,6 +40,7 @@ class MixedEnv:
             self.shards[0].cfg,
             kind="mixed",
             shard_sizes=sizes,
+            shard_kinds=kinds,
             mass_scale_range=[0.65, 1.45],
             object_friction_range=[[0.55, 1.25], [0.002, 0.010], [0.00005, 0.00035]],
             actuator_slew_scale_range=[0.85, 1.15],

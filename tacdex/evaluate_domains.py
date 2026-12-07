@@ -337,7 +337,7 @@ def evaluate(
                         (
                             row["group"] in (1, 2, 4)
                             if tilt_degrees is None
-                            else tilt_degrees[row["group"]] > 0
+                            else tilt_degrees[row["group"]]
                         ),
                         row["group"] != 0,
                         row["armor_progress_m"],

@@ -53,6 +53,7 @@ class BoxEnv:
         carry_reward=False,
         pedestal=False,
         com_shift=0.0,
+        transport_domain=False,
     ):
         if not 0 <= com_shift <= 0.25:
             raise ValueError("质心偏移比例应为 0–0.25，以物体外尺寸为基准")
@@ -92,6 +93,7 @@ class BoxEnv:
             adaptive=adaptive,
             recovery=recovery,
             carry_reward=carry_reward,
+            transport_domain=transport_domain,
         )
         self.p = Physics(
             num_envs,
@@ -133,6 +135,7 @@ class BoxEnv:
             self.takeoff_point = zeros(2)
             self.carry_hold = zeros(dtype=torch.long)
             self.carry_goal = zeros(dtype=torch.bool)
+            self.transport_awarded = zeros(dtype=torch.bool)
         self.previous = zeros(14)
         self.arm_bodies = [
             self.p.host.body(f"{s}_link{i}").id for s in ("l", "r") for i in (4, 6)
@@ -180,6 +183,7 @@ class BoxEnv:
             self.suspended[ids] = self.carry_goal[ids] = False
             self.takeoff_point[ids] = 0
             self.carry_hold[ids] = 0
+            self.transport_awarded[ids] = False
         self.chassis_touched[ids] = False
         self.endpoint_touched[ids] = False
         self.armor_lifted[ids] = False
@@ -236,6 +240,23 @@ class BoxEnv:
             pitch0 = torch.where(
                 (dr[:, 2] >= 0.2) & (dr[:, 2] < 0.55), (2 * dr[:, 4] - 1) * 0.35, 0.0
             )
+            pos[:, 2] = (
+                support_height(self.kind, size, box_rotation(roll0, pitch0, yaw))
+                + 0.0001
+            )
+        if self.cfg["transport_domain"]:
+            # 固定的搬运任务分布覆盖全方位进场，目标位移 0.65–1.10 m。
+            xy_direction = torch.stack((heading.cos(), heading.sin()), 1)
+            goal[:, :2] = pos[:, :2] + xy_direction * (0.65 + 0.45 * u[:, 7:8])
+            tilted = u[:, 9] < 0.34
+            roll = torch.where(tilted, (2 * u[:, 10] - 1) * 0.52, 0.0)
+            pitch = torch.where(tilted, (2 * u[:, 11] - 1) * 0.36, 0.0)
+            extra = torch.rand(n, 2, device=self.device, generator=self.rng)
+            rot = box_rotation(roll, pitch, yaw + (2 * extra[:, 0] - 1) * math.pi / 3)
+            clearance = 0.14 + 0.14 * u[:, 8]
+            gentle = extra[:, 1] < 0.20
+            roll0 = torch.where(gentle, (2 * u[:, 6] - 1) * 0.28, 0.0)
+            pitch0 = torch.where(gentle, (2 * u[:, 5] - 1) * 0.22, 0.0)
             pos[:, 2] = (
                 support_height(self.kind, size, box_rotation(roll0, pitch0, yaw))
                 + 0.0001
@@ -563,6 +584,9 @@ class BoxEnv:
                 wrist = loads[:, 5] > 0
                 first_wrist = wrist & ~self.endpoint_touched
                 self.endpoint_touched |= wrist
+                previously_lifted = (
+                    self.armor_lifted.clone() if self.cfg["transport_domain"] else None
+                )
                 self.armor_lifted |= (
                     (arm_area > 0)
                     & (height > 0.05)
@@ -623,6 +647,13 @@ class BoxEnv:
                         )
                         reward += 3.0 * (full & ~self.carry_goal)
                         self.carry_goal |= full
+                        if self.cfg["transport_domain"]:
+                            moved = (progress >= 0.5) & airborne
+                            reward += 2.0 * (moved & ~self.transport_awarded)
+                            self.transport_awarded |= moved
+                            reward += 0.8 * (self.armor_lifted & ~previously_lifted)
+                            reward += 0.035 * airborne * progress.clamp(0.0, 1.0)
+
                         reward += 0.032 * airborne * torch.exp(-1.5 * err)
                         reward += (
                             0.06 * airborne * (self.prev_error - err).clamp(-0.3, 0.3)

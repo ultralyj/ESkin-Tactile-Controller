@@ -58,6 +58,7 @@ def run(
     adaptive=False,
     task_residual=False,
     com_shift=None,
+    transport_domain=False,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -106,6 +107,11 @@ def run(
         raise ValueError("任务空间残差需要存有盔甲参数的策略")
     if com_shift is None:
         com_shift = state["config"]["env"].get("com_shift", 0.0) if state else 0.0
+    transport_domain = transport_domain or bool(
+        state and state["config"]["env"].get("transport_domain")
+    )
+    if transport_domain and armor_profile is None:
+        raise ValueError("输运奖励需要存有盔甲参数的策略")
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -115,7 +121,8 @@ def run(
         grasp_profile=grasp_profile,
         armor_profile=armor_profile,
         adaptive=adaptive,
-        carry_reward=task_residual,
+        carry_reward=task_residual or transport_domain,
+        transport_domain=transport_domain,
         com_shift=com_shift,
     )
     env.terminate_on_success = False
@@ -322,6 +329,11 @@ if __name__ == "__main__":
         help="由 PPO 学习甲片位置、压紧量和转角残差",
     )
     parser.add_argument("--com-shift", type=float, help="随机质心偏移的各轴最大比例")
+    parser.add_argument(
+        "--transport-domain",
+        action="store_true",
+        help="固定使用箱子和圆桶的承载、倾斜目标及输运奖励",
+    )
     args = parser.parse_args()
     run(
         args.envs,
@@ -338,4 +350,5 @@ if __name__ == "__main__":
         args.adaptive,
         args.task_residual,
         args.com_shift,
+        args.transport_domain,
     )

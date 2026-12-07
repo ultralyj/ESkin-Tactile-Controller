@@ -49,6 +49,7 @@ class BoxEnv:
         primitives=False,
         adaptive=False,
         recovery=False,
+        carry_reward=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -81,6 +82,7 @@ class BoxEnv:
             primitives=primitives or kind != "box",
             adaptive=adaptive,
             recovery=recovery,
+            carry_reward=carry_reward,
         )
         self.p = Physics(
             num_envs,
@@ -114,6 +116,11 @@ class BoxEnv:
             self.box_start = zeros(3)
             self.box_start_rot = zeros(3, 3)
             self.moved = zeros(dtype=torch.bool)
+        if carry_reward:
+            self.suspended = zeros(dtype=torch.bool)
+            self.takeoff_point = zeros(2)
+            self.carry_hold = zeros(dtype=torch.long)
+            self.carry_goal = zeros(dtype=torch.bool)
         self.previous = zeros(14)
         self.arm_bodies = [
             self.p.host.body(f"{s}_link{i}").id for s in ("l", "r") for i in (4, 6)
@@ -150,6 +157,10 @@ class BoxEnv:
             self.feedback.reset(ids)
         if self.memory is not None:
             self.memory.reset(ids)
+        if self.cfg["carry_reward"]:
+            self.suspended[ids] = self.carry_goal[ids] = False
+            self.takeoff_point[ids] = 0
+            self.carry_hold[ids] = 0
         self.chassis_touched[ids] = False
         self.endpoint_touched[ids] = False
         self.armor_lifted[ids] = False
@@ -543,6 +554,39 @@ class BoxEnv:
                         loads[:, 5] / (0.02 * weight)
                     ).clamp(0, 3)
                     coverage *= clean_support
+                    if self.cfg["carry_reward"]:
+                        airborne = (
+                            (height > 0.05) & clean_support & ~self.endpoint_touched
+                        )
+                        box_xy = p.pos[:, p.box, :2]
+                        self.takeoff_point = torch.where(
+                            (airborne & ~self.suspended)[:, None],
+                            box_xy,
+                            self.takeoff_point,
+                        )
+                        self.suspended = airborne
+                        want = self.goal[:, :2] - self.takeoff_point
+                        toward = torch.nn.functional.normalize(want, dim=1)
+                        progress = ((box_xy - self.takeoff_point) * toward).sum(1)
+                        # 对符合接触约束的同一连续悬空段给予进度与对齐奖励。
+                        self.carry_hold = torch.where(
+                            airborne & arrived, self.carry_hold + 1, 0
+                        )
+                        full = (self.carry_hold >= self.cfg["hold_steps"]) & (
+                            progress >= 0.5
+                        )
+                        reward += 3.0 * (full & ~self.carry_goal)
+                        self.carry_goal |= full
+                        reward += 0.032 * airborne * torch.exp(-1.5 * err)
+                        reward += (
+                            0.06 * airborne * (self.prev_error - err).clamp(-0.3, 0.3)
+                        )
+                        reward -= (
+                            1.25 if not self.cfg["adaptive"] else 0.5
+                        ) * first_drop
+                        contact_metrics["continuous_carry_success"] = (
+                            self.carry_goal.float()
+                        )
                     if self.cfg["adaptive"]:
                         # 防止通过推物体获得进度回报，抬起后奖励持续支撑并惩罚首次掉落。
                         reward += (

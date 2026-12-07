@@ -788,8 +788,9 @@ def align_with_armor(action, kinematics, trim, home, upper, lower):
 class CartesianModel(MLPModel):
     """学生预测两腕中心、分离矢量、旋转及两路底盘速度，经运动学输出关节角。"""
 
-    def __init__(self, *args, planner_type="dense", **kwargs):
+    def __init__(self, *args, planner_type="dense", task_residual=False, **kwargs):
         super().__init__(*args, **kwargs)
+        self.task_residual = task_residual
         if self.distribution is not None:
             self.planner = nn.Sequential(
                 nn.Linear(34, 128),
@@ -880,19 +881,45 @@ class CartesianModel(MLPModel):
                 right_roll = torch.atan2(left_roll.sin(), -left_roll.cos())
                 roll = torch.stack((left_roll, right_roll), 1)
                 flex = torch.stack((left_flex, -left_flex), 1)
+        if self.task_residual:
+            # 在甲片空间调夹持质心、压紧量和目标转角，动作仍由逆运动学解为十二个关节。
+            fit = fit.tanh()
+            tracking = obs["context"][:, 0:1]
+            squeeze = (
+                torch.nn.functional.normalize(plan[:, 3:6], dim=1) * fit[:, 6:7] * 0.018
+            )
+            center_delta = fit[:, :3] * 0.055 * tracking
+            plan = torch.cat(
+                (
+                    plan[:, :3] + center_delta,
+                    plan[:, 3:6] + squeeze * tracking,
+                    plan[:, 6:9] + fit[:, 3:6] * 0.22 * tracking,
+                    plan[:, 9:] + fit[:, 9:11] * 0.12,
+                ),
+                1,
+            )
+            if roll is not None:
+                roll = roll + fit[:, 11:13] * 0.18 * tracking
+            if flex is not None:
+                flex = flex + fit[:, 13:14] * 0.16 * tracking
         mean = decode(
             plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll
         )
         residual = self.scale * fit.tanh()
         adaptive = "armor_geometry" in obs
-        if not adaptive:
+        if not adaptive and not self.task_residual:
             mean = mean + residual
         trim = obs.get("armor_trim", None)
         if trim is not None:
+            if self.task_residual:
+                trim = trim.clone()
+                trim[:, 22:25] = trim[:, 22:25] + fit[:, 3:6] * 0.22
+                trim[:, 25:28] = trim[:, 25:28] + center_delta
+                trim[:, 7] = trim[:, 7] - fit[:, 6] * 0.018
             mean = align_with_armor(
                 mean, obs["kinematics"], trim, self.home, self.upper, self.lower
             )
-        if adaptive:
+        if adaptive and not self.task_residual:
             mean = mean + 3 * residual
         if adjust is not None:
             mean = protect_chassis(mean, adjust)

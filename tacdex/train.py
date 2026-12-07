@@ -56,6 +56,7 @@ def run(
     armor_profile=None,
     multi_object=False,
     adaptive=False,
+    task_residual=False,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -96,6 +97,12 @@ def run(
         state and state["config"]["env"].get("kind") == "mixed"
     )
     adaptive = adaptive or bool(state and state["config"]["env"].get("adaptive"))
+    previous_task_residual = bool(
+        state and state["config"]["ppo"]["actor"].get("task_residual")
+    )
+    task_residual = task_residual or previous_task_residual
+    if task_residual and armor_profile is None:
+        raise ValueError("任务空间残差需要存有盔甲参数的策略")
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -105,6 +112,7 @@ def run(
         grasp_profile=grasp_profile,
         armor_profile=armor_profile,
         adaptive=adaptive,
+        carry_reward=task_residual,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -125,6 +133,8 @@ def run(
         cfg["actor"]["class_name"] = "tacdex.policy:AnchoredCarryModel"
         cfg["actor"]["distribution_cfg"].update(init_std=0.028, std_range=[0.012, 0.09])
         cfg["algorithm"].update(learning_rate=0.0001, desired_kl=0.013)
+    if task_residual:
+        cfg["actor"]["task_residual"] = True
     cfg["algorithm"]["num_mini_batches"] = max(1, n * cfg["num_steps_per_env"] // 512)
     commit = source_revision()
     config = dict(
@@ -149,7 +159,25 @@ def run(
                 {k[4:]: v for k, v in weights.items() if k.startswith("mlp.")}
             )
         else:
-            alg.load(state["algorithm"], load_cfg=None, strict=True)
+            alg.load(
+                state["algorithm"],
+                load_cfg=None
+                if task_residual == previous_task_residual
+                else dict(actor=True, critic=True, optimizer=False, iteration=False),
+                strict=True,
+            )
+            if task_residual and not previous_task_residual:
+                # 新输出与旧关节残差的意义不同，从零修正继承原抱持先验。
+                from torch import nn
+
+                head = next(
+                    m
+                    for m in reversed(list(alg.get_policy().mlp.modules()))
+                    if isinstance(m, nn.Linear)
+                )
+                nn.init.zeros_(head.weight)
+                nn.init.zeros_(head.bias)
+
         first = state["iteration"]
         history = path / "metrics.jsonl"
         if history.exists():
@@ -284,6 +312,11 @@ if __name__ == "__main__":
     )
     parser.add_argument("--multi-object", action="store_true")
     parser.add_argument("--adaptive", action="store_true")
+    parser.add_argument(
+        "--task-residual",
+        action="store_true",
+        help="由 PPO 学习甲片位置、压紧量和转角残差",
+    )
     args = parser.parse_args()
     run(
         args.envs,
@@ -298,4 +331,5 @@ if __name__ == "__main__":
         args.armor_profile,
         args.multi_object,
         args.adaptive,
+        args.task_residual,
     )

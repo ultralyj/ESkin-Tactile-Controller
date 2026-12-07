@@ -62,6 +62,7 @@ def evaluate(
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
     adaptive = adaptive or cfg.get("adaptive", False)
+    recovery = recovery or cfg.get("recovery", False)
     env = BoxEnv(
         count,
         seed=42,
@@ -104,6 +105,11 @@ def evaluate(
     streak = env.streak.clone()
     max_air = torch.zeros_like(env.max_height)
     tip = landed.clone()
+    took_off = landed.clone()
+    best_air_error = torch.full_like(env.max_height, torch.inf)
+    best_hold = torch.zeros_like(env.streak)
+    final_error = torch.zeros_like(env.max_height)
+    max_clearance = torch.zeros_like(env.max_height)
     for t in range(env.max_episode_length):
         current = obs["cloud"][:, 0, :, :3]
         target = obs["cloud"][:, 1, :, :3]
@@ -117,6 +123,15 @@ def evaluate(
         max_air = torch.maximum(max_air, torch.where(active & air, progress, 0.0))
         streak = torch.where(air & (env.streak > 0), streak + 1, 0)
         carried |= active & (streak >= 25) & (progress >= 0.5) & ~env.tipped
+        took_off |= active & air
+        best_air_error = torch.where(
+            active & air, torch.minimum(best_air_error, m["error_m"]), best_air_error
+        )
+        best_hold = torch.maximum(best_hold, torch.where(active & air, streak, 0))
+        final_error = torch.where(active, m["error_m"], final_error)
+        max_clearance = torch.maximum(
+            max_clearance, torch.where(active, m["height_m"], 0.0)
+        )
         hit |= active & m["chassis_hit"].bool()
         dropped |= active & env.dropped
         tip |= active & env.tipped
@@ -173,6 +188,15 @@ def evaluate(
                 initial_wxyz=cases[2][i].tolist(),
                 goal_rotation=cases[4][i].tolist(),
                 friction=float(p.fields["geom_friction"][i, p.geom, 0]),
+                friction_components=p.fields["geom_friction"][i, p.geom].tolist(),
+                slew_scale=float(p.rates[i, 0] / p.nominal_rates[0]),
+                took_off=bool(took_off[i]),
+                peak_bottom_clearance_m=float(max_clearance[i]),
+                best_airborne_alignment_m=float(best_air_error[i])
+                if took_off[i]
+                else None,
+                longest_airborne_alignment_s=float(best_hold[i]) * 0.02,
+                final_alignment_m=float(final_error[i]),
                 chassis=bool(hit[i]),
                 drop=bool(dropped[i]),
                 tipped=bool(tip[i]),
@@ -192,6 +216,7 @@ def evaluate(
             for k in (
                 "armor_carry",
                 "armor_transport",
+                "took_off",
                 "endpoint_loaded",
                 "chassis",
                 "drop",

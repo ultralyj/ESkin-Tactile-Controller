@@ -55,6 +55,9 @@ class BoxController:
                 self.observer.adaptive = bool(
                     state["config"]["env"].get("adaptive", False)
                 )
+                self.observer.recovery = bool(
+                    state["config"]["env"].get("recovery", False)
+                )
                 self.observer.use_grasp_profile(
                     state["config"]["env"].get("grasp_profile")
                 )

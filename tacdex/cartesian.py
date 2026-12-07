@@ -26,6 +26,8 @@ class CartesianObservation(ObservedKinematics):
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
         self.adaptive = False
+        self.recovery = False
+        self.failed_lift_steps = torch.zeros_like(self.ticks)
         self.arm_geometry = None
         self.armor_profile = None
         self.armor_gains = None
@@ -122,6 +124,7 @@ class CartesianObservation(ObservedKinematics):
     def reset(self, ids):
         self.yaw[ids] = 0
         self.ticks[ids] = -1
+        self.failed_lift_steps[ids] = 0
         self.trim_fraction[ids] = 0
         self.grip_bias[ids] = 0
         self.approach_normal[ids] = 0
@@ -302,6 +305,27 @@ class CartesianObservation(ObservedKinematics):
                 & (box[:, 0].abs() < 0.055)
                 & ((box[:, 1] + dock_radius).abs() < 0.05)
             )
+        if self.recovery:
+            target_clearance = target[:, 2] - self.support(
+                to_local @ goal_R, size, box.new_tensor([0, 0, 1]).expand_as(box)
+            )
+            missed = (
+                (self.ticks >= 163)
+                & (measured_bottom < 0.025)
+                & (target_clearance > 0.06)
+                & ((target - box).norm(dim=1) > 0.08)
+            )
+            self.failed_lift_steps = torch.where(missed, self.failed_lift_steps + 1, 0)
+            retry = self.failed_lift_steps == 25
+            # 重试从当前目标和点云重新找进场面，保留本体里程计系。
+            self.ticks.masked_fill_(retry, -1)
+            self.approach_normal.masked_fill_(retry[:, None], 0)
+            self.on_approach &= ~retry
+            self.reverse_drive &= ~retry
+            self.integral.masked_fill_(retry[:, None], 0)
+            self.spin.masked_fill_(retry[:, None], 0)
+            self.trim_fraction.masked_fill_(retry, 0)
+            self.grip_bias.masked_fill_(retry[:, None], 0)
         self.ticks = torch.where(dock, 0, self.ticks)
         self.anchor[dock], self.side[dock], self.heading[dock] = (
             box[dock],

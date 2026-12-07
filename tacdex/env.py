@@ -48,6 +48,7 @@ class BoxEnv:
         randomize=False,
         primitives=False,
         adaptive=False,
+        recovery=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -79,6 +80,7 @@ class BoxEnv:
             randomize=randomize,
             primitives=primitives or kind != "box",
             adaptive=adaptive,
+            recovery=recovery,
         )
         self.p = Physics(
             num_envs,
@@ -138,6 +140,7 @@ class BoxEnv:
         if self.feedback is not None:
             self.feedback.primitives = self.cfg["primitives"]
             self.feedback.adaptive = adaptive
+            self.feedback.recovery = recovery
         self.reset(self.ids)
 
     @torch.inference_mode()

@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import torch
 
 from .armor import summarize
@@ -48,7 +49,16 @@ def scenarios(env, skip):
 
 
 @torch.inference_mode()
-def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False, video=False):
+def evaluate(
+    checkpoint,
+    kind,
+    out,
+    count=160,
+    skip=49856,
+    adaptive=False,
+    video=False,
+    recovery=False,
+):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
     adaptive = adaptive or cfg.get("adaptive", False)
@@ -58,6 +68,7 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False, video
         kind=kind,
         primitives=True,
         adaptive=adaptive,
+        recovery=recovery,
         randomize=True,
         auto_reset=False,
         geometry="cartesian",
@@ -69,6 +80,7 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False, video
     controller = BoxController(checkpoint, count, env.device)
     controller.observer.primitives = True
     controller.observer.adaptive = adaptive
+    controller.observer.recovery = recovery
     cases, group = scenarios(env, skip)
     env.reset(env.ids, cases)
     env.set_target(env.target_world.clone())
@@ -246,5 +258,8 @@ if __name__ == "__main__":
     p.add_argument("--skip", type=int, default=49856)
     p.add_argument("--adaptive", action="store_true")
     p.add_argument("--video", action="store_true")
+    p.add_argument("--recovery", action="store_true")
     a = p.parse_args()
-    evaluate(a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive, a.video)
+    evaluate(
+        a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive, a.video, a.recovery
+    )

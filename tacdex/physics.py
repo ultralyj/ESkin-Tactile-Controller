@@ -11,10 +11,10 @@ from .model import ARMS, RADIUS, TRACK, build_model
 
 
 @wp.kernel
-def _servo(target: wp.array2d[float], ctrl: wp.array2d[float], rate: wp.array[float]):
+def _servo(target: wp.array2d[float], ctrl: wp.array2d[float], rate: wp.array2d[float]):
     world, arm = wp.tid()
     idx = arm + 2
-    delta = rate[arm] * 0.002
+    delta = rate[world, arm] * 0.002
     ctrl[world, idx] += wp.clamp(target[world, arm] - ctrl[world, idx], -delta, delta)
 
 
@@ -78,7 +78,9 @@ class Physics:
         self.targets = torch.zeros(n, 12, device=device)
         self.history = wp.zeros(n, dtype=int)
         self.history_t = wp.to_torch(self.history)
-        rate = wp.array(rates, dtype=float)
+        rate = wp.array(rates[None].repeat(n, axis=0), dtype=float)
+        self.rates = wp.to_torch(rate)
+        self.nominal_rates = self.rates[0].clone()
         self.rate = rate
         self.wtargets = wp.from_torch(self.targets)
 
@@ -118,7 +120,7 @@ class Physics:
         self.ctrl[ids, 2:] = self.targets[ids]
         self.history_t[ids] = 0
 
-    def resize(self, ids, size, mass_scale=1.0, friction=None):
+    def resize(self, ids, size, mass_scale=1.0, friction=None, slew=1.0):
         """按箱体三边全长（m）更新各世界的碰撞边界、质量和惯量。"""
         from .objects import DIMENSIONS, inertia as principal_inertia
 
@@ -135,7 +137,8 @@ class Physics:
             geom[:, 1:] = 0
         f["geom_size"][ids, g] = geom
         if friction is not None:
-            f["geom_friction"][ids, g, 0] = friction
+            f["geom_friction"][ids, g] = friction
+        self.rates[ids] = self.nominal_rates * slew
         f["geom_aabb"][ids, g, 1] = size / 2
         f["geom_rbound"][ids, g] = geom.norm(dim=1)
         f["body_mass"][ids, b] = mass

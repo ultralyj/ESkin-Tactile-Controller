@@ -25,6 +25,8 @@ class CartesianObservation(ObservedKinematics):
         self.spin = torch.zeros_like(self.anchor)
         self.wrist_frame = torch.eye(3, device=device).repeat(n, 2, 1, 1)
         self.ids = torch.arange(n, device=device)
+        self.adaptive = False
+        self.arm_geometry = None
         self.armor_profile = None
         self.armor_gains = None
         self.armor_trim = None
@@ -137,12 +139,26 @@ class CartesianObservation(ObservedKinematics):
         # 在首次观测时选择朝向机器人的箱面，将其外法线保存在里程计系。
         # 箱面正对底盘时，两小臂可贴合一对平行侧面，箱角也更少扫过车体。
         direction = torch.nn.functional.normalize(-box[:, :2], dim=1)
-        alignment = (direction[:, :, None] * rel[:, :2, :2]).sum(1)
+        axes = rel[:, :2] if self.adaptive else rel[:, :2, :2]
+        alignment = (direction[:, :, None] * axes).sum(1)
         face = alignment.abs().argmax(1)
         normal = rel[self.ids, :2, face] * alignment[self.ids, face, None].sign()
         normal = torch.nn.functional.normalize(normal, dim=1)
         if self.primitives:
             normal = torch.where((size[:, 0] == size[:, 1])[:, None], direction, normal)
+        if self.adaptive:
+            # 横放桶从桶壁接近，双臂分别靠住两端盖。
+            barrel = (size[:, 0] == size[:, 1]) & (
+                (size[:, 2] - size[:, 0]).abs() > 1e-4
+            )
+            transverse = torch.stack((-rel[:, 1, 2], rel[:, 0, 2]), 1)
+            transverse = torch.nn.functional.normalize(transverse, dim=1)
+            transverse *= torch.where(
+                (transverse * direction).sum(1, keepdim=True) >= 0, 1.0, -1.0
+            )
+            normal = torch.where(
+                (barrel & (rel[:, 2, 2].abs() < 0.6))[:, None], transverse, normal
+            )
         initial = self.approach_normal.norm(dim=1) < 0.5
         measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
         self.approach_normal = torch.where(
@@ -152,6 +168,10 @@ class CartesianObservation(ObservedKinematics):
         depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
         if self.primitives:
             depth = torch.where(size[:, 0] == size[:, 1], size[:, 0] / 2, depth)
+        if self.adaptive:
+            direction3 = torch.nn.functional.pad(normal, (0, 1))
+            depth = self.support(rel, size, direction3)
+
         dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
         waypoint = box[:, :2] + normal * dock_radius[:, None]
         tangent = torch.stack((-normal[:, 1], normal[:, 0]), 1)
@@ -178,12 +198,36 @@ class CartesianObservation(ObservedKinematics):
         )
         return dock_radius, dock, approach_speed, approach_turn
 
+    @staticmethod
+    def support(rel, size, direction):
+        """计算识别外形在测量方向上的半径，大小 [B]，单位 m。"""
+        projection = (direction[:, None, :] @ rel).squeeze(1)
+        box = (projection.abs() * size).sum(1) / 2
+        cylinder = (
+            projection[:, :2].norm(dim=1) * size[:, 0]
+            + projection[:, 2].abs() * size[:, 2]
+        ) / 2
+        round_ = size[:, 0] == size[:, 1]
+        sphere = round_ & ((size[:, 2] - size[:, 0]).abs() < 1e-4)
+        return torch.where(sphere, size[:, 0] / 2, torch.where(round_, cylinder, box))
+
     def _chassis_clearance(self, box, rel, size):
         """从点云估计箱底高度、水平间隙和 160 ms 后的接近余量，单位 m。"""
         # 用当前点云拟合的箱体支撑半径和底盘外包围矩形估计平面净空。
         extent = (rel[:, :2].abs() * size[:, None]).sum(2) / 2
+        if self.adaptive:
+            x, y = (
+                torch.eye(3, device=box.device)[:2].expand(len(box), -1, -1).unbind(1)
+            )
+            extent = torch.stack(
+                (self.support(rel, size, x), self.support(rel, size, y)), 1
+            )
         gaps = box[:, :2].abs() - extent - box.new_tensor([0.20, 0.28])
         measured_bottom = box[:, 2] - (rel[:, 2].abs() * size).sum(1) / 2
+        if self.adaptive:
+            measured_bottom = box[:, 2] - self.support(
+                rel, size, box.new_tensor([0, 0, 1]).expand_as(box)
+            )
         # 采用车轴及箱面水平法线作为分离轴，消除斜对角时投影重叠的假警。
         axes_xy = torch.nn.functional.normalize(rel[:, :2, :2], dim=1)
         box_support = (
@@ -196,6 +240,9 @@ class CartesianObservation(ObservedKinematics):
             (box[:, :2, None] * axes_xy).sum(1).abs() - box_support - chassis_support
         )
         separation = torch.maximum(gaps.amax(1), face_gaps.amax(1))
+        if self.adaptive:
+            separation = torch.where(size[:, 0] == size[:, 1], gaps.amax(1), separation)
+
         rate = torch.nan_to_num((separation - self.previous_gap) / 0.02).clamp(
             -1.5, 1.5
         )
@@ -228,9 +275,19 @@ class CartesianObservation(ObservedKinematics):
         box[:, 2] += base[:, 2]
         target[:, 2] += base[:, 2]
         rel = to_local @ current_R
-        axis_id = rel[:, 0, :2].abs().argmax(1)
+        axes = rel[:, 0] if self.adaptive else rel[:, 0, :2]
+        axis_id = axes.abs().argmax(1)
         axis = rel[self.ids, :, axis_id] * rel[self.ids, 0, axis_id, None].sign()
         half_side = axis * size[self.ids, axis_id, None] / 2
+        if self.adaptive:
+            sym = size[:, 0] == size[:, 1]
+            point = box.new_tensor([1, 0, 0]).expand_as(box)
+            half_side = torch.where(
+                sym[:, None], point * self.support(rel, size, point)[:, None], half_side
+            )
+            top = self.support(rel, size, box.new_tensor([0, 0, 1]).expand_as(box))
+            sphere = sym & ((size[:, 2] - size[:, 0]).abs() < 1e-4)
+            self.arm_geometry = torch.stack((top, sphere, sym), 1)
         dock_radius = 0.52
         if self.profile is not None:
             dock_radius, dock, approach_speed, approach_turn = self._park_at_face(
@@ -335,6 +392,13 @@ class CartesianObservation(ObservedKinematics):
             self.ids, candidates.diagonal(dim1=-2, dim2=-1).sum(-1).argmax(1)
         ]
         angular = (to_local @ skew_vector(rot).unsqueeze(2)).squeeze(2)
+        if self.adaptive:
+            a, b = rel[:, :, 2], (to_local @ goal_R)[:, :, 2]
+            b = torch.where((a * b).sum(1, keepdim=True) >= 0, b, -b)
+            barrel_bias = torch.linalg.cross(a, b)
+            angular = torch.where(self.arm_geometry[:, 2:].bool(), barrel_bias, angular)
+            angular = torch.where(self.arm_geometry[:, 1:2].bool(), 0.0, angular)
+
         aligning = carry & (distance < 0.14)
         self.spin += 0.020 * angular * aligning[:, None]
         self.spin.clamp_(-1.15, 1.15)
@@ -773,22 +837,39 @@ class CartesianModel(MLPModel):
                     * (armor[:, 3] * closing)[:, None]
                 )
                 plan = torch.cat((center, separation, plan[:, 6:]), 1)
+                geometry = obs.get("armor_geometry")
+                if geometry is not None:
+                    top, sphere, _ = geometry.unbind(1)
+                    # 降到侧放物体的实际侧面高度，球体在赤道附近受力。
+                    correction = torch.where(
+                        sphere.bool(), -0.26, (0.88 * top - 0.26).clamp(-0.21, 0.035)
+                    )
+                    center[:, 2] += correction * context[:, 1]
+                    center[:, 1] += sphere * 0.025 * context[:, 1]
+                    separation -= (
+                        torch.nn.functional.normalize(separation, dim=1)
+                        * (0.03 * sphere * closing)[:, None]
+                    )
+                    plan = torch.cat((center, separation, plan[:, 6:]), 1)
                 left_roll, left_flex = armor[:, 4], armor[:, 5]
                 # 两件壳都向各自的局部 -Y 凸出。为使内侧同时对准箱面，右前臂须多转半圈。
                 right_roll = torch.atan2(left_roll.sin(), -left_roll.cos())
                 roll = torch.stack((left_roll, right_roll), 1)
                 flex = torch.stack((left_flex, -left_flex), 1)
-        mean = (
-            decode(
-                plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll
-            )
-            + self.scale * fit.tanh()
+        mean = decode(
+            plan, obs["kinematics"], self.home, self.upper, self.lower, flex, roll
         )
+        residual = self.scale * fit.tanh()
+        adaptive = "armor_geometry" in obs
+        if not adaptive:
+            mean = mean + residual
         trim = obs.get("armor_trim", None)
         if trim is not None:
             mean = align_with_armor(
                 mean, obs["kinematics"], trim, self.home, self.upper, self.lower
             )
+        if adaptive:
+            mean = mean + 3 * residual
         if adjust is not None:
             mean = protect_chassis(mean, adjust)
         if stochastic_output:

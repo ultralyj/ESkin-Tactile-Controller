@@ -55,6 +55,7 @@ def run(
     grasp_profile=None,
     armor_profile=None,
     multi_object=False,
+    adaptive=False,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -94,6 +95,7 @@ def run(
     multi_object = multi_object or bool(
         state and state["config"]["env"].get("kind") == "mixed"
     )
+    adaptive = adaptive or bool(state and state["config"]["env"].get("adaptive"))
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -102,6 +104,7 @@ def run(
         grasp_reward=grasp_reward,
         grasp_profile=grasp_profile,
         armor_profile=armor_profile,
+        adaptive=adaptive,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -237,6 +240,7 @@ def run(
                     grasp_profile,
                     armor_profile,
                     multi_object,
+                    adaptive,
                 )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
@@ -279,6 +283,7 @@ if __name__ == "__main__":
         help="用前臂甲抱持、腕端避让与末段点云对齐续训",
     )
     parser.add_argument("--multi-object", action="store_true")
+    parser.add_argument("--adaptive", action="store_true")
     args = parser.parse_args()
     run(
         args.envs,
@@ -292,4 +297,5 @@ if __name__ == "__main__":
         args.grasp_profile,
         args.armor_profile,
         args.multi_object,
+        args.adaptive,
     )

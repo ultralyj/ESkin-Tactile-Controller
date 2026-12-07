@@ -47,14 +47,16 @@ def scenarios(env, skip):
 
 
 @torch.inference_mode()
-def evaluate(checkpoint, kind, out, count=160, skip=49856):
+def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
+    adaptive = adaptive or cfg.get("adaptive", False)
     env = BoxEnv(
         count,
         seed=42,
         kind=kind,
         primitives=True,
+        adaptive=adaptive,
         randomize=True,
         auto_reset=False,
         geometry="cartesian",
@@ -65,6 +67,7 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856):
     )
     controller = BoxController(checkpoint, count, env.device)
     controller.observer.primitives = True
+    controller.observer.adaptive = adaptive
     cases, group = scenarios(env, skip)
     env.reset(env.ids, cases)
     env.set_target(env.target_world.clone())
@@ -179,5 +182,6 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--count", type=int, default=160)
     p.add_argument("--skip", type=int, default=49856)
+    p.add_argument("--adaptive", action="store_true")
     a = p.parse_args()
-    evaluate(a.checkpoint, a.kind, a.out, a.count, a.skip)
+    evaluate(a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive)

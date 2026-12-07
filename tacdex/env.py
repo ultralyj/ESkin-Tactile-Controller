@@ -47,6 +47,7 @@ class BoxEnv:
         kind="box",
         randomize=False,
         primitives=False,
+        adaptive=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -74,7 +75,10 @@ class BoxEnv:
         self.cfg["armor_profile"] = armor_profile
         self.kind = kind
         self.cfg.update(
-            kind=kind, randomize=randomize, primitives=primitives or kind != "box"
+            kind=kind,
+            randomize=randomize,
+            primitives=primitives or kind != "box",
+            adaptive=adaptive,
         )
         self.p = Physics(
             num_envs,
@@ -133,6 +137,7 @@ class BoxEnv:
             self.feedback.use_armor(armor_profile)
         if self.feedback is not None:
             self.feedback.primitives = self.cfg["primitives"]
+            self.feedback.adaptive = adaptive
         self.reset(self.ids)
 
     @torch.inference_mode()
@@ -163,11 +168,33 @@ class BoxEnv:
         rot = box_rotation(roll, pitch, yaw + (2 * u[:, 11] - 1) * math.pi)
         clearance = torch.where(floor, 0.0, 0.10 + 0.25 * (u[:, 8] - 0.2) / 0.8)
         roll0, pitch0 = yaw * 0, yaw * 0
-        mass_scale, mu = 1.0, None
+        mass_scale, mu, slew = 1.0, None, 1.0
         if self.cfg["randomize"]:
-            dr = torch.rand(n, 6, device=self.device, generator=self.rng)
+            dr = torch.rand(n, 9, device=self.device, generator=self.rng)
             mass_scale = 0.65 + 0.8 * dr[:, 0]
-            mu = 0.55 + 0.70 * dr[:, 1]
+            mu = torch.stack(
+                (
+                    0.55 + 0.70 * dr[:, 1],
+                    0.002 + 0.008 * dr[:, 6],
+                    0.00005 + 0.00030 * dr[:, 7],
+                ),
+                1,
+            )
+            slew = 0.85 + 0.30 * dr[:, 8:9]
+            if self.cfg["adaptive"]:
+                uangle = 2 * u[:, 9:12] - 1
+                roll = torch.where(
+                    floor,
+                    0.0,
+                    torch.where(
+                        dr[:, 5] < 0.2,
+                        0.5 * math.pi * torch.sign(uangle[:, 0]),
+                        0.65 * uangle[:, 0] * (dr[:, 5] > 0.52),
+                    ),
+                )
+                pitch = torch.where(floor, 0.0, 0.48 * uangle[:, 1] * (dr[:, 5] > 0.52))
+                rot = box_rotation(roll, pitch, yaw + uangle[:, 2] * math.pi / 2)
+
             roll0 = torch.where(
                 dr[:, 2] < 0.2,
                 math.pi / 2,
@@ -190,7 +217,7 @@ class BoxEnv:
                 else quaternion(orientation * 0, orientation * 0, orientation)
             )
         p.reset(ids)
-        p.resize(ids, size, mass_scale, mu)
+        p.resize(ids, size, mass_scale, mu, slew)
         p.q[ids[:, None], p.arm_q] = self.ready
         p.ctrl[ids, 2:] = self.ready
         p.targets[ids] = self.ready
@@ -360,6 +387,8 @@ class BoxEnv:
                 self.cached["grasp_adjust"] = self.feedback.adjust
             if self.feedback.armor_profile is not None:
                 self.cached["armor_profile"] = self.feedback.armor_profile
+            if self.feedback.arm_geometry is not None:
+                self.cached["armor_geometry"] = self.feedback.arm_geometry
             if self.feedback.armor_trim is not None:
                 self.cached["armor_trim"] = self.feedback.armor_trim
             return self.cached
@@ -419,7 +448,9 @@ class BoxEnv:
         self.max_height = torch.maximum(self.max_height, height)
         self.max_travel = torch.maximum(self.max_travel, travel)
         self.lifted |= height > 0.05
-        self.dropped |= self.lifted & (height < 0.012) & (p.v[:, -4] < -0.25)
+        drop = self.lifted & (height < 0.012) & (p.v[:, -4] < -0.25)
+        first_drop = drop & ~self.dropped
+        self.dropped |= drop
         self.tipped |= p.rot[:, p.base, 2, 2] < math.cos(math.radians(48))
         grip_distance = self.grasp_distance()
         approach_progress = self.prev_approach - approach
@@ -509,6 +540,16 @@ class BoxEnv:
                         loads[:, 5] / (0.02 * weight)
                     ).clamp(0, 3)
                     coverage *= clean_support
+                    if self.cfg["adaptive"]:
+                        # 防止通过推物体获得进度回报，抬起后奖励持续支撑并惩罚首次掉落。
+                        reward += (
+                            0.04
+                            * clean_support
+                            * (height / 0.10).clamp(0, 1)
+                            * torch.exp(-2 * err)
+                        )
+                        reward -= 2.0 * first_drop
+
                 goal_bottom = self.goal[:, 2] - support_height(
                     self.kind, self.size, self.goal_rot
                 )

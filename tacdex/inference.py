@@ -52,6 +52,9 @@ class BoxController:
                 state["config"]["env"].get("primitives", False)
             )
             if self.geometry == "cartesian":
+                self.observer.adaptive = bool(
+                    state["config"]["env"].get("adaptive", False)
+                )
                 self.observer.use_grasp_profile(
                     state["config"]["env"].get("grasp_profile")
                 )
@@ -148,6 +151,8 @@ class BoxController:
                 fields["grasp_adjust"] = self.observer.adjust
             if self.observer.armor_profile is not None:
                 fields["armor_profile"] = self.observer.armor_profile
+            if self.observer.arm_geometry is not None:
+                fields["armor_geometry"] = self.observer.arm_geometry
             if self.observer.armor_trim is not None:
                 fields["armor_trim"] = self.observer.armor_trim
         elif self.geometry == "feedback":

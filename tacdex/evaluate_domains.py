@@ -60,11 +60,14 @@ def evaluate(
     recovery=False,
     pedestal=False,
     pedestal_clearance=None,
+    com_shift=None,
 ):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
     adaptive = adaptive or cfg.get("adaptive", False)
     recovery = recovery or cfg.get("recovery", False)
+    if com_shift is None:
+        com_shift = cfg.get("com_shift", 0.0)
     env = BoxEnv(
         count,
         seed=42,
@@ -73,6 +76,7 @@ def evaluate(
         adaptive=adaptive,
         recovery=recovery,
         pedestal=pedestal,
+        com_shift=com_shift,
         randomize=True,
         auto_reset=False,
         geometry="cartesian",
@@ -214,6 +218,9 @@ def evaluate(
                 friction=float(p.fields["geom_friction"][i, p.geom, 0]),
                 friction_components=p.fields["geom_friction"][i, p.geom].tolist(),
                 slew_scale=float(p.rates[i, 0] / p.nominal_rates[0]),
+                com_offset_m=p.fields["body_ipos"][i, p.box].tolist()
+                if com_shift
+                else [0.0, 0.0, 0.0],
                 took_off=bool(took_off[i]),
                 pedestal_m=float(env.pedestal_height[i]),
                 peak_bottom_clearance_m=float(max_clearance[i]),
@@ -255,6 +262,7 @@ def evaluate(
         skip=skip,
         pedestal=pedestal,
         pedestal_clearance_m=pedestal_clearance,
+        com_shift=com_shift,
         summary=stats(rows),
         groups={
             label: stats([r for r in rows if r["group"] == i])
@@ -327,6 +335,7 @@ if __name__ == "__main__":
         metavar=("MIN", "MAX"),
         help="相对台面的目标箱底净空范围，单位 m",
     )
+    p.add_argument("--com-shift", type=float, help="随机质心偏移的各轴最大比例")
     a = p.parse_args()
     evaluate(
         a.checkpoint,
@@ -339,4 +348,5 @@ if __name__ == "__main__":
         a.recovery,
         a.pedestal,
         a.pedestal_clearance,
+        a.com_shift,
     )

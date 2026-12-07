@@ -18,7 +18,9 @@ PEDESTAL_HALF_HEIGHT = 0.16
 RADIUS, TRACK = 0.0845, 0.34375
 
 
-def build_model(native_pid=False, kind="box", randomize=False, pedestal=False):
+def build_model(
+    native_pid=False, kind="box", randomize=False, pedestal=False, offset_mass=False
+):
     """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
     robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
     scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
@@ -66,7 +68,12 @@ def build_model(native_pid=False, kind="box", randomize=False, pedestal=False):
     elif kind == "sphere":
         inert = np.repeat(0.4 * half[0] ** 2, 3)
     ET.SubElement(
-        box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert))
+        box,
+        "inertial",
+        # 偏心模式须在编译时启用完整的自由刚体变换。
+        pos=".001 0 0" if offset_mass else "0 0 0",
+        mass="1",
+        diaginertia=" ".join(map(str, inert)),
     )
     ET.SubElement(
         box,

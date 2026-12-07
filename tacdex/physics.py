@@ -35,6 +35,7 @@ class Physics:
         kind="box",
         randomize=False,
         pedestal=False,
+        offset_mass=False,
     ):
         wp.init()
         wp.set_device(device)
@@ -45,7 +46,9 @@ class Physics:
         wp.set_stream(self.wp_stream)
         self.device, self.n = device, n
         self.kind = kind
-        m, rates = build_model(kind=kind, randomize=randomize, pedestal=pedestal)
+        m, rates = build_model(
+            kind=kind, randomize=randomize, pedestal=pedestal, offset_mass=offset_mass
+        )
         m.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
         self.host = m
         self.box, self.geom = m.body("box").id, m.geom("carton").id
@@ -68,6 +71,8 @@ class Physics:
         )
         if randomize:
             fields += ("geom_friction",)
+        if offset_mass:
+            fields += ("body_ipos",)
         self.pedestal_geom = m.geom("pickup_pedestal").id if pedestal else None
 
         self.m = mjw.put_model(m, batch_sizes=dict.fromkeys(fields, n))
@@ -128,7 +133,9 @@ class Physics:
         self.ctrl[ids, 2:] = self.targets[ids]
         self.history_t[ids] = 0
 
-    def resize(self, ids, size, mass_scale=1.0, friction=None, slew=1.0):
+    def resize(
+        self, ids, size, mass_scale=1.0, friction=None, slew=1.0, center_of_mass=None
+    ):
         """按箱体三边全长（m）更新各世界的碰撞边界、质量和惯量。"""
         from .objects import DIMENSIONS, inertia as principal_inertia
 
@@ -153,9 +160,17 @@ class Physics:
         f["body_inertia"][ids, b] = inertia
         f["body_subtreemass"][ids, b] = mass
         f["body_subtreemass"][ids, 0] = float(self.host.body_subtreemass[0]) - 1 + mass
-        # 箱子是质心位于原点的独立自由刚体，参考逆权重有解析解。
-        f["body_invweight0"][ids, b] = torch.stack((1 / mass, inv_rot), 1)
-        f["dof_invweight0"][ids, -6:-3] = 1 / mass[:, None]
+        # 自由物体平移自由度的参考逆权重含偏心导致的转动耦合。
+        inv_trans = mass.reciprocal()
+        if "body_ipos" in f:
+            f["body_ipos"][ids, b] = 0 if center_of_mass is None else center_of_mass
+            if center_of_mass is not None:
+                sq = center_of_mass.square()
+                inv_trans = inv_trans + ((sq.sum(1, keepdim=True) - sq) / inertia).mean(
+                    1
+                )
+        f["body_invweight0"][ids, b] = torch.stack((mass.reciprocal(), inv_rot), 1)
+        f["dof_invweight0"][ids, -6:-3] = inv_trans[:, None]
         f["dof_invweight0"][ids, -3:] = inv_rot[:, None]
 
     def set_pedestal(self, ids, xy, top):

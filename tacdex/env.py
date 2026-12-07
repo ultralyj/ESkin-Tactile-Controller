@@ -51,7 +51,10 @@ class BoxEnv:
         recovery=False,
         carry_reward=False,
         pedestal=False,
+        com_shift=0.0,
     ):
+        if not 0 <= com_shift <= 0.25:
+            raise ValueError("质心偏移比例应为 0–0.25，以物体外尺寸为基准")
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
             seed=seed,
@@ -74,6 +77,10 @@ class BoxEnv:
         self.cfg["geometry"] = geometry
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.cfg["grasp_reward"] = grasp_reward
+        self.cfg["com_shift"] = com_shift
+        self.mass_rng = (
+            torch.Generator(device=device).manual_seed(seed) if com_shift else None
+        )
         self.cfg["grasp_profile"] = grasp_profile
         self.cfg["armor_profile"] = armor_profile
         self.kind = kind
@@ -92,6 +99,7 @@ class BoxEnv:
             kind=kind,
             randomize=randomize,
             pedestal=pedestal,
+            offset_mass=bool(com_shift),
         )
         self.pedestal_height = torch.zeros(num_envs, device=device)
         self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
@@ -247,7 +255,11 @@ class BoxEnv:
                 else quaternion(orientation * 0, orientation * 0, orientation)
             )
         p.reset(ids)
-        p.resize(ids, size, mass_scale, mu, slew)
+        displacement = None
+        if self.mass_rng is not None:
+            u_com = torch.rand(n, 3, device=self.device, generator=self.mass_rng)
+            displacement = (2 * u_com - 1) * self.cfg["com_shift"] * size
+        p.resize(ids, size, mass_scale, mu, slew, displacement)
         if self.p.pedestal_geom is not None:
             self.pedestal_height[ids] = top
             p.set_pedestal(

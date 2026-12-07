@@ -57,6 +57,7 @@ def run(
     multi_object=False,
     adaptive=False,
     task_residual=False,
+    com_shift=None,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -103,6 +104,8 @@ def run(
     task_residual = task_residual or previous_task_residual
     if task_residual and armor_profile is None:
         raise ValueError("任务空间残差需要存有盔甲参数的策略")
+    if com_shift is None:
+        com_shift = state["config"]["env"].get("com_shift", 0.0) if state else 0.0
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -113,6 +116,7 @@ def run(
         armor_profile=armor_profile,
         adaptive=adaptive,
         carry_reward=task_residual,
+        com_shift=com_shift,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -317,6 +321,7 @@ if __name__ == "__main__":
         action="store_true",
         help="由 PPO 学习甲片位置、压紧量和转角残差",
     )
+    parser.add_argument("--com-shift", type=float, help="随机质心偏移的各轴最大比例")
     args = parser.parse_args()
     run(
         args.envs,
@@ -332,4 +337,5 @@ if __name__ == "__main__":
         args.multi_object,
         args.adaptive,
         args.task_residual,
+        args.com_shift,
     )

@@ -64,6 +64,44 @@ def verify_physics():
     print("三种实体共 48 个世界通过物理参数隔离和 100 个控制步")
 
 
+def verify_offset_mass():
+    """用原生 MuJoCo 核对自由刚体的偏心参考逆权重。"""
+    import mujoco
+
+    from tacdex.env import BoxEnv
+    from tacdex.model import build_model
+
+    for kind in ("box", "cylinder", "sphere"):
+        env = BoxEnv(8, kind=kind, randomize=True, com_shift=0.08)
+        physics = env.p
+        assert physics.fields["body_ipos"][:, physics.box].abs().max() > 0
+        native, _ = build_model(kind=kind, offset_mass=True)
+        data = mujoco.MjData(native)
+        for i in range(8):
+            for key in ("body_mass", "body_inertia", "body_ipos"):
+                getattr(native, key)[physics.box] = (
+                    physics.fields[key][i, physics.box].cpu().numpy()
+                )
+            mujoco.mj_setConst(native, data)
+            for key, index in (
+                ("body_invweight0", physics.box),
+                ("dof_invweight0", slice(-6, None)),
+            ):
+                expected = torch.from_numpy(getattr(native, key)[index]).float()
+                torch.testing.assert_close(
+                    physics.fields[key][i, index].cpu(), expected, atol=1e-5, rtol=2e-6
+                )
+        stay = physics.fields["body_ipos"][4:, physics.box].clone()
+        env.reset(env.ids[:4])
+        torch.testing.assert_close(
+            physics.fields["body_ipos"][4:, physics.box], stay, atol=0, rtol=0
+        )
+        for _ in range(30):
+            env.step(env.previous * 0)
+        assert not physics.history_t.any()
+    print("24 个偏心刚体与原生 MuJoCo 参考权重一致，局部重置不影响其他世界")
+
+
 def verify_pedestal():
     """核对四个不同台面能支撑物体，台面外力归入环境支撑。"""
     from tacdex.armor import surface_groups
@@ -92,3 +130,4 @@ if __name__ == "__main__":
     if args.gpu:
         verify_physics()
         verify_pedestal()
+        verify_offset_mass()

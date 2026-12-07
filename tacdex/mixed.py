@@ -13,7 +13,7 @@ class MixedEnv:
     def __init__(self, n, seed, adaptive=False, transport_domain=False, **kwargs):
         if n < 4:
             raise ValueError("混合训练至少需要四个世界")
-        kinds = KINDS[:2] if transport_domain else KINDS
+        kinds = KINDS[:2] if transport_domain else KINDS[:3]
         portion = n // 4
         sizes = [n - (len(kinds) - 1) * portion] + [portion] * (len(kinds) - 1)
         self.shards = []

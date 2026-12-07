@@ -59,6 +59,7 @@ def run(
     task_residual=False,
     com_shift=None,
     transport_domain=False,
+    ground_friction=None,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -112,6 +113,8 @@ def run(
     )
     if transport_domain and armor_profile is None:
         raise ValueError("输运奖励需要存有盔甲参数的策略")
+    if ground_friction is None and state:
+        ground_friction = state["config"]["env"].get("ground_friction")
     env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
@@ -124,6 +127,7 @@ def run(
         carry_reward=task_residual or transport_domain,
         transport_domain=transport_domain,
         com_shift=com_shift,
+        ground_friction=ground_friction,
     )
     env.terminate_on_success = False
     env.cfg["terminate_on_success"] = False
@@ -334,6 +338,9 @@ if __name__ == "__main__":
         action="store_true",
         help="固定使用箱子和圆桶的承载、倾斜目标及输运奖励",
     )
+    parser.add_argument(
+        "--ground-friction", type=float, nargs=2, metavar=("MIN", "MAX")
+    )
     args = parser.parse_args()
     run(
         args.envs,
@@ -351,4 +358,5 @@ if __name__ == "__main__":
         args.task_residual,
         args.com_shift,
         args.transport_domain,
+        args.ground_friction,
     )

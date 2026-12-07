@@ -21,6 +21,8 @@ from .objects import (
     symmetric_score,
     quaternion,
     recover_round,
+    ROUND_KINDS,
+    crate_scoring_points,
     resting_sphere_orientation,
 )
 from .model import action_targets
@@ -54,9 +56,15 @@ class BoxEnv:
         pedestal=False,
         com_shift=0.0,
         transport_domain=False,
+        ground_friction=None,
     ):
         if not 0 <= com_shift <= 0.25:
             raise ValueError("质心偏移比例应为 0–0.25，以物体外尺寸为基准")
+        if ground_friction is not None and (
+            len(ground_friction) != 2
+            or not 0 < ground_friction[0] <= ground_friction[1] <= 3
+        ):
+            raise ValueError("地面摩擦需给出 0–3 内的正数下限和上限")
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
             seed=seed,
@@ -80,6 +88,12 @@ class BoxEnv:
         self.rng = torch.Generator(device=device).manual_seed(seed)
         self.cfg["grasp_reward"] = grasp_reward
         self.cfg["com_shift"] = com_shift
+        self.cfg["ground_friction"] = ground_friction
+        self.ground_rng = (
+            torch.Generator(device=device).manual_seed(seed ^ 0x0B95)
+            if ground_friction is not None
+            else None
+        )
         self.mass_rng = (
             torch.Generator(device=device).manual_seed(seed) if com_shift else None
         )
@@ -103,6 +117,7 @@ class BoxEnv:
             randomize=randomize,
             pedestal=pedestal,
             offset_mass=bool(com_shift),
+            ground_randomize=ground_friction is not None,
         )
         self.pedestal_height = torch.zeros(num_envs, device=device)
         self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
@@ -291,6 +306,11 @@ class BoxEnv:
                 (top > 0)[:, None], resting_sphere_orientation(displacement), pose
             )
         p.resize(ids, size, mass_scale, mu, slew, displacement)
+        if self.ground_rng is not None:
+            low, high = self.cfg["ground_friction"]
+            u_floor = torch.rand(n, device=self.device, generator=self.ground_rng)
+            p.fields["geom_friction"][ids, p.floor, 0] = low + (high - low) * u_floor
+
         if self.p.pedestal_geom is not None:
             self.pedestal_height[ids] = top
             p.set_pedestal(
@@ -310,11 +330,12 @@ class BoxEnv:
             self.box_start_rot[ids] = p.rot[ids, p.box]
             self.moved[ids] = False
         self.size[ids] = size
-        self.template[ids] = (
-            score_template(size, self.rng)
-            if self.kind == "box"
-            else sample_surface(self.kind, size, generator=self.rng)
-        )
+        if self.kind == "box":
+            self.template[ids] = score_template(size, self.rng)
+        elif self.kind == "beveled_crate":
+            self.template[ids] = crate_scoring_points(size, self.rng)
+        else:
+            self.template[ids] = sample_surface(self.kind, size, generator=self.rng)
         self.episode_length_buf[ids] = 0
         for attr in (self.reached, self.held, self.lifted, self.dropped, self.tipped):
             attr[ids] = False
@@ -358,7 +379,7 @@ class BoxEnv:
             pts = pts.expand(len(ids), -1, -1)
         if pts.shape != (len(ids), 128, 3):
             raise ValueError("目标形状应为 [B,128,3]")
-        if self.kind != "box":
+        if self.kind in ROUND_KINDS:
             origin, rot = recover_round(pts, self.size[ids], self.kind)
         else:
             fits = [
@@ -373,7 +394,7 @@ class BoxEnv:
 
     def _error(self, ids):
         p = self.p
-        if self.kind != "box":
+        if self.kind in ROUND_KINDS:
             return symmetric_score(
                 self.kind,
                 self.template[ids],

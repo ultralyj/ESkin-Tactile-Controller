@@ -64,6 +64,61 @@ def verify_physics():
     print("三种实体共 48 个世界通过物理参数隔离和 100 个控制步")
 
 
+def verify_crate_and_traction():
+    """核对倒角网格、外部目标恢复及求解器实际采用的接地摩擦。"""
+    import mujoco
+    import numpy as np
+    import warp as wp
+
+    from tacdex.crate import hull
+    from tacdex.env import BoxEnv
+
+    vertices, triangles, unit_inertia = hull()
+    asset = '<mesh name="crate" inertia="exact" vertex="{}" face="{}"/>'.format(
+        " ".join(map(str, vertices.ravel())),
+        " ".join(map(str, triangles.ravel())),
+    )
+    native = mujoco.MjModel.from_xml_string(
+        "<mujoco><asset>" + asset + '</asset><worldbody><body name="crate">'
+        '<freejoint/><geom type="mesh" mesh="crate" mass="1"/></body></worldbody></mujoco>'
+    )
+    np.testing.assert_allclose(
+        np.sort(native.body_inertia[native.body("crate").id]),
+        np.sort(unit_inertia),
+        atol=1e-7,
+        rtol=0,
+    )
+    env = BoxEnv(
+        8,
+        kind="beveled_crate",
+        randomize=True,
+        com_shift=0.08,
+        ground_friction=(0.68, 1.19),
+        monitor_contacts=True,
+    )
+    env.set_target(env.target_world.clone())
+    assert env.p.host.geom_type[env.p.geom] == mujoco.mjtGeom.mjGEOM_MESH
+    for _ in range(40):
+        env.step(env.previous * 0)
+    physics = env.p
+    contacts = physics.d.contact
+    count = int(wp.to_torch(physics.d.nacon)[0])
+    pair = wp.to_torch(contacts.geom)[:count]
+    hit_floor = (pair == physics.floor).any(1)
+    assert (hit_floor & (pair == physics.geom).any(1)).any()
+    world = wp.to_torch(contacts.worldid)[:count].long()
+    friction = wp.to_torch(contacts.friction)[:count]
+    ground_mu = physics.fields["geom_friction"][:, physics.floor, 0]
+    torch.testing.assert_close(
+        friction[hit_floor, :2],
+        ground_mu[world[hit_floor], None].expand(-1, 2),
+        atol=2e-6,
+        rtol=0,
+    )
+    assert not physics.history_t.any()
+    print("倒角网格的惯量、点云目标及 8 个世界的实际接地摩擦通过")
+
+
 def verify_box_tilt_groups():
     """逐组确认几何目标确实倾斜了所标的角度，箱底净空计算使用倾后外形。"""
     from tacdex.env import BoxEnv
@@ -153,3 +208,4 @@ if __name__ == "__main__":
         verify_pedestal()
         verify_offset_mass()
         verify_box_tilt_groups()
+        verify_crate_and_traction()

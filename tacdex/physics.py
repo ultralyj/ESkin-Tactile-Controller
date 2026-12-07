@@ -36,6 +36,7 @@ class Physics:
         randomize=False,
         pedestal=False,
         offset_mass=False,
+        ground_randomize=False,
     ):
         wp.init()
         wp.set_device(device)
@@ -47,12 +48,17 @@ class Physics:
         self.device, self.n = device, n
         self.kind = kind
         m, rates = build_model(
-            kind=kind, randomize=randomize, pedestal=pedestal, offset_mass=offset_mass
+            kind=kind,
+            randomize=randomize,
+            pedestal=pedestal,
+            offset_mass=offset_mass,
+            ground_randomize=ground_randomize,
         )
         m.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
         self.host = m
         self.box, self.geom = m.body("box").id, m.geom("carton").id
         self.base = m.body("base_link").id
+        self.floor = m.geom("floor").id
         self.arm_q = [int(m.joint(k).qposadr[0]) for k in ARMS]
         self.arm_v = [int(m.joint(k).dofadr[0]) for k in ARMS]
         assert [m.actuator(k).id for k in ARMS] == list(range(2, 14))
@@ -69,7 +75,7 @@ class Physics:
             "body_invweight0",
             "dof_invweight0",
         )
-        if randomize:
+        if randomize or ground_randomize:
             fields += ("geom_friction",)
         if offset_mass:
             fields += ("body_ipos",)
@@ -150,12 +156,13 @@ class Physics:
             geom[:, 2] = 0
         elif self.kind == "sphere":
             geom[:, 1:] = 0
-        f["geom_size"][ids, g] = geom
+        if self.kind != "beveled_crate":
+            f["geom_size"][ids, g] = geom
+            f["geom_aabb"][ids, g, 1] = size / 2
+            f["geom_rbound"][ids, g] = geom.norm(dim=1)
         if friction is not None:
             f["geom_friction"][ids, g] = friction
         self.rates[ids] = self.nominal_rates * slew
-        f["geom_aabb"][ids, g, 1] = size / 2
-        f["geom_rbound"][ids, g] = geom.norm(dim=1)
         f["body_mass"][ids, b] = mass
         f["body_inertia"][ids, b] = inertia
         f["body_subtreemass"][ids, b] = mass

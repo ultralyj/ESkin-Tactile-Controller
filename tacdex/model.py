@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 import mujoco
 import numpy as np
 
+from .crate import CRATE_SIZE, hull
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ARMS = [f"{side}_joint{i}" for side in ("l", "r") for i in range(1, 7)]
 NOMINAL = np.array([0.45, 0.35, 0.60])
@@ -13,20 +15,41 @@ DIMENSIONS = {
     "box": (0.45, 0.35, 0.60),
     "cylinder": (0.40, 0.40, 0.60),
     "sphere": (0.54,) * 3,
+    "beveled_crate": CRATE_SIZE,
 }
 PEDESTAL_HALF_HEIGHT = 0.16
 RADIUS, TRACK = 0.0845, 0.34375
 
 
 def build_model(
-    native_pid=False, kind="box", randomize=False, pedestal=False, offset_mass=False
+    native_pid=False,
+    kind="box",
+    randomize=False,
+    pedestal=False,
+    offset_mass=False,
+    ground_randomize=False,
 ):
-    """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
+    """编译自由底盘和刚体搬运物。
+
+    Args:
+        native_pid: 使用原生引擎的速率受限 PID。
+        kind: 物体碰撞形状。
+        randomize: 让物体的摩擦系数覆盖臂甲的材质参数。
+        pedestal: 加入可调高度的取物台。
+        offset_mass: 支持物体系质心偏移。
+        ground_randomize: 使用优先级独立控制地面接触的摩擦系数。
+
+    Returns:
+        MuJoCo 模型和双臂目标角速度上限 [12]（rad/s）。
+    """
     robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
     scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
     robot.find("compiler").set("meshdir", str(ASSETS / "meshes"))
     for mesh in robot.findall(".//mesh[@file]"):
         mesh.set("file", Path(mesh.get("file")).name)
+    if ground_randomize:
+        # 地面优先级高于物体与轮胎，接地摩擦独立于臂甲夹持材料。
+        scene.find("worldbody/geom[@name='floor']").set("priority", "2")
     for geom in scene.find("worldbody"):
         robot.find("worldbody").insert(0, geom)
     robot.find("asset").extend(scene.find("asset"))
@@ -67,6 +90,15 @@ def build_model(
         )
     elif kind == "sphere":
         inert = np.repeat(0.4 * half[0] ** 2, 3)
+    if kind == "beveled_crate":
+        vertices, triangles, inert = hull()
+        ET.SubElement(
+            robot.find("asset"),
+            "mesh",
+            name=kind,
+            vertex=" ".join(map(str, vertices.flatten())),
+            face=" ".join(map(str, triangles.flatten())),
+        )
     ET.SubElement(
         box,
         "inertial",
@@ -75,16 +107,19 @@ def build_model(
         mass="1",
         diaginertia=" ".join(map(str, inert)),
     )
-    ET.SubElement(
+    cargo = ET.SubElement(
         box,
         "geom",
         name="carton",
-        type=kind,
-        size=" ".join(map(str, shape_size)),
+        type="mesh" if kind == "beveled_crate" else kind,
         priority=str(int(randomize)),
         friction=".8 .005 .0001",
         rgba=".72 .41 .17 1",
     )
+    if kind == "beveled_crate":
+        cargo.set("mesh", kind)
+    else:
+        cargo.set("size", " ".join(map(str, shape_size)))
     rates = []
     for actuator in robot.findall("actuator/pid"):
         rates.append(float(actuator.attrib["slewmax"]))

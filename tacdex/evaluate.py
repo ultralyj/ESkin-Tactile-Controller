@@ -9,6 +9,8 @@ from pathlib import Path
 import subprocess
 
 import numpy as np
+
+from .crate import hull
 import torch
 import wandb
 from rsl_rl.algorithms import PPO
@@ -95,6 +97,7 @@ def render(trace, output, selected=None):
     kind = trace.get("kind", "box")
     m, _ = build_model(kind=kind, pedestal="pedestal" in trace)
     g = m.geom("carton").id
+    crate_vertices = hull()[0] if kind == "beveled_crate" else None
     group = len(trace["size"]) // 3
     rows = [0, group, 2 * group] if selected is None else [selected]
     width, height = 432, 336
@@ -150,14 +153,17 @@ def render(trace, output, selected=None):
                 if "pedestal" in trace:
                     data.mocap_pos[0, :2] = trace["start"][k, :2]
                     data.mocap_pos[0, 2] = trace["pedestal"][k] - PEDESTAL_HALF_HEIGHT
-                m.geom_size[g] = (
-                    half
-                    if kind == "box"
-                    else (
-                        [half[0], half[2], 0] if kind == "cylinder" else [half[0], 0, 0]
+                if crate_vertices is None:
+                    m.geom_size[g] = (
+                        half
+                        if kind == "box"
+                        else (
+                            [half[0], half[2], 0]
+                            if kind == "cylinder"
+                            else [half[0], 0, 0]
+                        )
                     )
-                )
-                m.geom_rbound[g] = np.linalg.norm(m.geom_size[g])
+                    m.geom_rbound[g] = np.linalg.norm(m.geom_size[g])
                 data.qpos[:] = states[k]
                 mujoco.mj_forward(m, data)
                 cam = mujoco.MjvCamera()
@@ -172,14 +178,28 @@ def render(trace, output, selected=None):
                 renderer.update_scene(data, camera=cam)
                 scene = renderer.scene
                 ghost = scene.geoms[scene.ngeom]
+                desired_rot = trace["rotation"][k].astype(float)
+                desired_pos = trace["goal"][k].astype(float)
+                if crate_vertices is not None:
+                    goal_mesh = next(
+                        node
+                        for node in scene.geoms[: scene.ngeom]
+                        if node.objtype == mujoco.mjtObj.mjOBJ_GEOM and node.objid == g
+                    )
+                    mesh_basis = np.empty(9)
+                    mujoco.mju_quat2Mat(mesh_basis, m.geom_quat[g])
+                    desired_pos = desired_pos + desired_rot @ m.geom_pos[g]
+                    desired_rot = desired_rot @ mesh_basis.reshape(3, 3)
                 mujoco.mjv_initGeom(
                     ghost,
                     m.geom_type[g],
                     m.geom_size[g],
-                    trace["goal"][k].astype(float),
-                    trace["rotation"][k].astype(float).flatten(),
+                    desired_pos,
+                    desired_rot.flatten(),
                     np.array([0.25, 0.95, 0.42, 0.23], dtype=np.float32),
                 )
+                if crate_vertices is not None:
+                    ghost.dataid = goal_mesh.dataid
                 scene.ngeom += 1
                 image = Image.fromarray(renderer.render())
                 box_rot = data.body("box").xmat.reshape(3, 3)
@@ -190,6 +210,8 @@ def render(trace, output, selected=None):
                     )
                 elif kind == "sphere":
                     extent = half[0]
+                if crate_vertices is not None:
+                    extent = (crate_vertices @ box_rot[2]).max()
                 clearance = states[k, -5] - extent
                 ImageDraw.Draw(image).text(
                     (8, 8),

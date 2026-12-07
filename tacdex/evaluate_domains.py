@@ -89,6 +89,7 @@ def evaluate(
     pedestal_clearance=None,
     com_shift=None,
     tilt_degrees=None,
+    ground_friction=None,
 ):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
@@ -96,6 +97,8 @@ def evaluate(
     recovery = recovery or cfg.get("recovery", False)
     if com_shift is None:
         com_shift = cfg.get("com_shift", 0.0)
+    if ground_friction is None:
+        ground_friction = cfg.get("ground_friction")
     env = BoxEnv(
         count,
         seed=42,
@@ -105,6 +108,7 @@ def evaluate(
         recovery=recovery,
         pedestal=pedestal,
         com_shift=com_shift,
+        ground_friction=ground_friction,
         randomize=True,
         auto_reset=False,
         geometry="cartesian",
@@ -256,6 +260,9 @@ def evaluate(
                 initial_wxyz=initial_orientation[i].tolist(),
                 goal_rotation=cases[4][i].tolist(),
                 friction=float(p.fields["geom_friction"][i, p.geom, 0]),
+                ground_friction=float(p.fields["geom_friction"][i, p.floor, 0])
+                if ground_friction is not None
+                else None,
                 friction_components=p.fields["geom_friction"][i, p.geom].tolist(),
                 slew_scale=float(p.rates[i, 0] / p.nominal_rates[0]),
                 com_offset_m=p.fields["body_ipos"][i, p.box].tolist()
@@ -304,6 +311,7 @@ def evaluate(
         pedestal_clearance_m=pedestal_clearance,
         com_shift=com_shift,
         tilt_degrees=tilt_degrees,
+        ground_friction=ground_friction,
         summary=stats(rows),
         groups={
             label: stats([r for r in rows if r["group"] == i])
@@ -379,6 +387,7 @@ if __name__ == "__main__":
         nargs="+",
         help="从直立起抱，按给定角度分组评估目标倾斜",
     )
+    p.add_argument("--ground-friction", type=float, nargs=2, metavar=("MIN", "MAX"))
     a = p.parse_args()
     evaluate(
         a.checkpoint,
@@ -393,4 +402,5 @@ if __name__ == "__main__":
         a.pedestal_clearance,
         a.com_shift,
         a.tilt_degrees,
+        a.ground_friction,
     )

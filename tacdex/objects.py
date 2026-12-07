@@ -1,13 +1,17 @@
 """刚体外形、表面点和随机动力学共用的米制尺寸约定。"""
 
 import math
+from functools import lru_cache
 
 import torch
 from .cloud import surface, transform, errors
 
 
-KINDS = ("box", "cylinder", "sphere")
 from .model import DIMENSIONS
+from .crate import hull
+
+KINDS = ("box", "cylinder", "sphere", "beveled_crate")
+ROUND_KINDS = ("cylinder", "sphere")
 
 
 def dimensions(kind, u):
@@ -17,7 +21,26 @@ def dimensions(kind, u):
         scale = scale[:, :1].expand(-1, 3)
     elif kind == "cylinder":
         scale = scale[:, [0, 0, 2]]
+    elif kind == "beveled_crate":
+        scale = torch.ones_like(u)
     return scale * scale.new_tensor(DIMENSIONS[kind])
+
+
+@lru_cache(maxsize=8)
+def crate_geometry(device, dtype):
+    vertices, faces, unit_inertia = hull()
+    vertices = torch.as_tensor(vertices, device=device, dtype=dtype)
+    triangles = vertices[torch.as_tensor(faces, device=device)]
+    weighted_area = torch.linalg.cross(
+        triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    ).norm(dim=1)
+    cdf = torch.cumsum(weighted_area / weighted_area.sum(), dim=0)
+    return (
+        vertices,
+        triangles,
+        cdf,
+        torch.as_tensor(unit_inertia, device=device, dtype=dtype),
+    )
 
 
 def sample_surface(kind, size, count=128, generator=None):
@@ -25,6 +48,13 @@ def sample_surface(kind, size, count=128, generator=None):
     if kind == "box":
         return surface(size, count, generator)
     u = torch.rand(len(size), count, 3, device=size.device, generator=generator)
+    if kind == "beveled_crate":
+        _, triangles, cdf, _ = crate_geometry(size.device, size.dtype)
+        face = torch.searchsorted(cdf, u[:, :, 0].contiguous()).clamp_max(len(cdf) - 1)
+        a, b, c = triangles[face].unbind(2)
+        root = u[:, :, 1:2].sqrt()
+        wedge = u[:, :, 2:3]
+        return (1 - root) * a + root * ((1 - wedge) * b + wedge * c)
     theta = 2 * math.pi * u[:, :, 0]
     z = 2 * u[:, :, 1] - 1
     r = size[:, :1] / 2
@@ -43,10 +73,20 @@ def sample_surface(kind, size, count=128, generator=None):
     return torch.stack((radial * theta.cos(), radial * theta.sin(), z), -1)
 
 
+def crate_scoring_points(size, generator):
+    """生成共享的 [B,128,3] 私有评分点，保留箱体三个主轴半圈对称。"""
+    signs = size.new_tensor([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
+    part = sample_surface("beveled_crate", size, 32, generator)
+    return (part[:, :, None] * signs).flatten(1, 2)
+
+
 def support_height(kind, size, rot):
     """计算物体中心至最低点的竖直距离 [B]，单位 m。"""
     if kind == "box":
         return (rot[:, 2].abs() * size / 2).sum(1)
+    if kind == "beveled_crate":
+        v, _, _, _ = crate_geometry(size.device, size.dtype)
+        return (rot[:, 2] @ v.T).amax(1)
     if kind == "sphere":
         return size[:, 0] / 2
     axis = rot[:, 2, 2]
@@ -76,6 +116,9 @@ def symmetric_score(kind, template, current, rot, goal, goal_rot, d0):
 
 def inertia(kind, size, mass):
     """返回均质刚体质心主惯量 [B,3]，单位 kg·m²。"""
+    if kind == "beveled_crate":
+        _, _, _, unit_inertia = crate_geometry(size.device, size.dtype)
+        return mass[:, None] * unit_inertia
     r2 = (size[:, 0] / 2).square()
     if kind == "sphere":
         return (0.4 * mass * r2)[:, None].expand(-1, 3)

@@ -23,6 +23,9 @@ def verify(checkpoint):
         geometry=cfg["env"].get("geometry", False),
         grasp_profile=cfg["env"].get("grasp_profile"),
         armor_profile=cfg["env"].get("armor_profile"),
+        primitives=cfg["env"].get("primitives", False),
+        adaptive=cfg["env"].get("adaptive", False),
+        recovery=cfg["env"].get("recovery", False),
     )
     controller = BoxController(checkpoint, 16, env.device)
     obs = env.get_observations()

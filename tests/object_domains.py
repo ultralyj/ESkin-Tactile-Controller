@@ -108,7 +108,7 @@ def verify_pedestal():
     from tacdex.env import BoxEnv
     from tacdex.evaluate_domains import scenarios
 
-    env = BoxEnv(4, kind="sphere", pedestal=True, monitor_contacts=True)
+    env = BoxEnv(4, kind="sphere", pedestal=True, monitor_contacts=True, com_shift=0.08)
     cases, _ = scenarios(env, 78080)
     top = env.size.new_tensor([0.26, 0.30, 0.24, 0.21])
     cases[1][:, 2] += top
@@ -117,6 +117,9 @@ def verify_pedestal():
         _, _, _, info = env.step(env.previous * 0)
     torch.testing.assert_close(info["metrics"]["height_m"], top, atol=0.002, rtol=0)
     assert (env.p.armor.tensor[:, 8, 1] > 0).all()
+    assert (
+        not (env.p.pos[:, env.p.box, :2] - cases[1][:, :2]).norm(dim=1).gt(0.002).any()
+    )
     assert surface_groups(env.p.host)[env.p.host.geom("pickup_pedestal").id] == 8
     assert not env.p.history_t.any()
     print("四个独立取物台通过实际碰撞与载荷归类")

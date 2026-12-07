@@ -109,6 +109,7 @@ def evaluate(
         cases[3][:, 2] += height
         cases = (*cases, height)
     env.reset(env.ids, cases)
+    initial_orientation = env.p.q[:, -4:].clone()
     env.set_target(env.target_world.clone())
     controller.set_target(env.target_world.clone())
     obs = env.get_observations()
@@ -213,7 +214,7 @@ def evaluate(
                 group=int(group[i]),
                 weight_N=weight,
                 size_m=cases[0][i].tolist(),
-                initial_wxyz=cases[2][i].tolist(),
+                initial_wxyz=initial_orientation[i].tolist(),
                 goal_rotation=cases[4][i].tolist(),
                 friction=float(p.fields["geom_friction"][i, p.geom, 0]),
                 friction_components=p.fields["geom_friction"][i, p.geom].tolist(),

@@ -21,6 +21,7 @@ from .objects import (
     symmetric_score,
     quaternion,
     recover_round,
+    resting_sphere_orientation,
 )
 from .model import action_targets
 from .physics import Physics
@@ -259,6 +260,15 @@ class BoxEnv:
         if self.mass_rng is not None:
             u_com = torch.rand(n, 3, device=self.device, generator=self.mass_rng)
             displacement = (2 * u_com - 1) * self.cfg["com_shift"] * size
+        if (
+            displacement is not None
+            and self.kind == "sphere"
+            and self.p.pedestal_geom is not None
+        ):
+            # 偏心球放上取物台时先处于重力平衡姿态，避免回合开始就被初始转矩推出台面。
+            pose = torch.where(
+                (top > 0)[:, None], resting_sphere_orientation(displacement), pose
+            )
         p.resize(ids, size, mass_scale, mu, slew, displacement)
         if self.p.pedestal_geom is not None:
             self.pedestal_height[ids] = top

@@ -69,7 +69,7 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
 
 ### 可变取物台的球体测试
 
-`evaluate_domains --pedestal --pedestal-clearance .085 .16` 从 18–32 cm 高的刚体取物台起抱。选取的目标球底比台面高 8.5–16 cm。台面和底盘、物体发生实际刚体碰撞，审计把台面产生的外力计到环境支撑。取物台场景中的离地计时从物体底部高于台面 5 cm 时开始。地面起抱基准单独计分。
+`evaluate_domains --pedestal --pedestal-clearance .085 .16` 从 18–32 cm 高的刚体取物台起抱。选取的目标球底比台面高 8.5–16 cm。台面和底盘、物体发生实际刚体碰撞，审计把台面产生的外力计到环境支撑。取物台场景中的离地计时从物体底部高于台面 5 cm 时开始。对偏心球体，回合在质心朝下的稳定静置姿态开始。地面起抱基准单独计分。
 
 在固定的 160 个球体留出场景中，经开发场景标定的实验配置完成了 42 次双侧臂甲持续承载、无腕端或底盘事件、向目标移动至少 0.5 m 的搬运，按 2 cm、0.5 秒完整要求通过 0 次。阿里云实验权重和逐例报告在 `runs/domain-v2/sphere-raised-policy-0.pt` 与 `runs/domain-v2/sphere-pedestal-release`。
 

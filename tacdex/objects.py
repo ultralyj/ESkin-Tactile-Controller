@@ -121,3 +121,16 @@ def recover_round(points, size, kind):
     if not torch.allclose(fitted[:, 0], size, atol=0.001) or (residual > 0.001).any():
         raise ValueError("目标点云与回合物体的外形或尺寸不匹配")
     return c, R
+
+
+def resting_sphere_orientation(offset):
+    """将球体的偏心质心转向下方，返回 [B,4] 的 wxyz 四元数。"""
+    direction = torch.nn.functional.normalize(offset, dim=1)
+    x, y, z = direction.unbind(1)
+    orientation = torch.stack((1 - z, -y, x, torch.zeros_like(z)), 1)
+    opposite = orientation.norm(dim=1, keepdim=True) < 1e-7
+    return torch.where(
+        opposite,
+        orientation.new_tensor([0, 1, 0, 0]),
+        torch.nn.functional.normalize(orientation, dim=1),
+    )

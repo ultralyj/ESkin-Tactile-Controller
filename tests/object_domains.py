@@ -64,6 +64,24 @@ def verify_physics():
     print("三种实体共 48 个世界通过物理参数隔离和 100 个控制步")
 
 
+def verify_box_tilt_groups():
+    """逐组确认几何目标确实倾斜了所标的角度，箱底净空计算使用倾后外形。"""
+    from tacdex.env import BoxEnv
+    from tacdex.evaluate_domains import tilt_scenarios
+
+    angles = (0.0, 5.0, 10.0, 20.0, 30.0)
+    env = BoxEnv(20, kind="box")
+    (size, start, _, goal, rotation), group = tilt_scenarios(env, 177920, angles)
+    degrees = torch.rad2deg(rotation[:, 2, 2].clamp(-1.0, 1.0).acos())
+    torch.testing.assert_close(
+        degrees, size.new_tensor(angles)[group], atol=2e-4, rtol=0
+    )
+    torch.testing.assert_close(start[:, 2], size[:, 2] / 2 + 0.0001)
+    bottom = goal[:, 2] - support_height("box", size, rotation)
+    assert (bottom >= 0.13999).all() and (bottom <= 0.28001).all()
+    print("20 个箱体目标的倾角、直立起点及实际箱底净空通过")
+
+
 def verify_offset_mass():
     """用原生 MuJoCo 核对自由刚体的偏心参考逆权重。"""
     import mujoco
@@ -134,3 +152,4 @@ if __name__ == "__main__":
         verify_physics()
         verify_pedestal()
         verify_offset_mass()
+        verify_box_tilt_groups()

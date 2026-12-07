@@ -48,6 +48,33 @@ def scenarios(env, skip):
     return (size, start, quaternion(roll0, 0 * yaw, yaw), goal, rot), group
 
 
+def tilt_scenarios(env, skip, angles):
+    """配对倾角试验。箱体从直立起抱，目标按指定度数沿俯仰或滚转倾斜。"""
+    if (
+        env.kind != "box"
+        or not angles
+        or len(set(angles)) != len(angles)
+        or not all(0 <= angle <= 90 for angle in angles)
+    ):
+        raise ValueError("倾角分组仅适用于箱体，需指定 0–90° 范围内互不重复的角度")
+    (size, start, initial, goal, original_goal), _ = scenarios(env, skip)
+    group = env.ids % len(angles)
+    yaw = 2 * torch.atan2(initial[:, 3], initial[:, 0])
+    zero = torch.zeros_like(yaw)
+    start[:, 2] = size[:, 2] / 2 + 0.0001
+    orientation = quaternion(zero, zero, yaw)
+    goal_yaw = torch.atan2(original_goal[:, 1, 0], original_goal[:, 0, 0])
+    phase = env.ids // len(angles)
+    tilt = size.new_tensor(angles)[group] * math.pi / 180
+    sign = torch.where(phase % 2 == 0, 1.0, -1.0)
+    use_roll = phase % 4 < 2
+    roll = torch.where(use_roll, tilt * sign, zero)
+    pitch = torch.where(use_roll, zero, tilt * sign)
+    rotation = box_rotation(roll, pitch, goal_yaw)
+    goal[:, 2] = support_height("box", size, rotation) + 0.14 + 0.14 * (phase % 11) / 10
+    return (size, start, orientation, goal, rotation), group
+
+
 @torch.inference_mode()
 def evaluate(
     checkpoint,
@@ -61,6 +88,7 @@ def evaluate(
     pedestal=False,
     pedestal_clearance=None,
     com_shift=None,
+    tilt_degrees=None,
 ):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
@@ -89,7 +117,18 @@ def evaluate(
     controller.observer.primitives = True
     controller.observer.adaptive = adaptive
     controller.observer.recovery = recovery
-    cases, group = scenarios(env, skip)
+    if tilt_degrees is None:
+        cases, group = scenarios(env, skip)
+        labels = (
+            "upright",
+            "tilt_goal",
+            "side_start_tilt_goal",
+            "tilt_start",
+            "side_goal",
+        )
+    else:
+        cases, group = tilt_scenarios(env, skip, tilt_degrees)
+        labels = tuple(f"{angle:g}deg" for angle in tilt_degrees)
     if pedestal_clearance is not None and not pedestal:
         raise ValueError("台面相对目标高度需要启用取物台")
     if pedestal:
@@ -264,18 +303,11 @@ def evaluate(
         pedestal=pedestal,
         pedestal_clearance_m=pedestal_clearance,
         com_shift=com_shift,
+        tilt_degrees=tilt_degrees,
         summary=stats(rows),
         groups={
             label: stats([r for r in rows if r["group"] == i])
-            for i, label in enumerate(
-                (
-                    "upright",
-                    "tilt_goal",
-                    "side_start_tilt_goal",
-                    "tilt_start",
-                    "side_goal",
-                )
-            )
+            for i, label in enumerate(labels)
         },
         cases=rows,
     )
@@ -302,7 +334,11 @@ def evaluate(
                 example = max(
                     examples,
                     key=lambda row: (
-                        row["group"] in (1, 2, 4),
+                        (
+                            row["group"] in (1, 2, 4)
+                            if tilt_degrees is None
+                            else tilt_degrees[row["group"]] > 0
+                        ),
                         row["group"] != 0,
                         row["armor_progress_m"],
                     ),
@@ -337,6 +373,12 @@ if __name__ == "__main__":
         help="相对台面的目标箱底净空范围，单位 m",
     )
     p.add_argument("--com-shift", type=float, help="随机质心偏移的各轴最大比例")
+    p.add_argument(
+        "--tilt-degrees",
+        type=float,
+        nargs="+",
+        help="从直立起抱，按给定角度分组评估目标倾斜",
+    )
     a = p.parse_args()
     evaluate(
         a.checkpoint,
@@ -350,4 +392,5 @@ if __name__ == "__main__":
         a.pedestal,
         a.pedestal_clearance,
         a.com_shift,
+        a.tilt_degrees,
     )

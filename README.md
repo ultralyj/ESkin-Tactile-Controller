@@ -67,6 +67,16 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
   --kind box --video --out runs/domain-v2/check-box
 ```
 
+### 按目标倾角检查箱子搬运
+
+在相同的偏心物性和直立起点下，箱子目标按 0°、5°、10°、20°、30° 分组。每组 128 例，倾斜方向在正负滚转和俯仰之间轮换。新标定各组的严格通过数依次为 7、4、5、1、1，原标定为 5、6、4、2、1。两套标定各通过 18 例。测试结果用于检查倾斜目标的可达性和当前的可靠性边界。
+
+```bash
+.venv/bin/python -m tacdex.evaluate_domains runs/domain-v2/deployment-placement.json \
+  --kind box --count 640 --skip 177920 --com-shift .08 --tilt-degrees 0 5 10 20 30 \
+  --video --out runs/domain-v3/angle-new
+```
+
 ### 可变取物台的球体测试
 
 `evaluate_domains --pedestal --pedestal-clearance .085 .16` 从 18–32 cm 高的刚体取物台起抱。选取的目标球底比台面高 8.5–16 cm。台面和底盘、物体发生实际刚体碰撞，审计把台面产生的外力计到环境支撑。取物台场景中的离地计时从物体底部高于台面 5 cm 时开始。对偏心球体，回合在质心朝下的稳定静置姿态开始。地面起抱基准单独计分。

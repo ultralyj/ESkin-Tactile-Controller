@@ -123,6 +123,8 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
 
 合计 101 例从失败转为成功，46 例反向变化。掉落事件由 3660 例降到 3626 例，底盘事件由 561 例降到 556 例。成功回合的平均受力接触足迹分别为 5.21 和 5.22 cm²。另一组 640 个带偏心的长方体场景两套标定均成功 10 例。箱体目标倾角按 0°、5°、10°、20°、30° 分组时，每组 128 例，加入阻尼后的通过数分别为 5、5、10、1、1。
 
+相同阻尼配合第 2000 轮续训权重，在这 6144 例中通过 326 例，其中长方体 115、圆桶 84、倒角周转箱 127。同期掉落 3757 例、底盘接触 567 例。用于长方体的部署配置继续采用第 1500 轮权重。第 2000 轮检查点和回放保存在阿里云的 `runs/domain-v3/transport-s42`，500 次续训的端到端吞吐为 11701 环境步/秒，未发生求解缓冲区溢出。
+
 ```bash
 .venv/bin/python -m tacdex.deployment runs/armor-surface-s42/checkpoints/iter_0001500.pt \
   --motion-calibrated --out runs/domain-v3/deployment-motion.json

@@ -47,7 +47,7 @@ def surface_groups(model):
             group = 5
         elif body == "base_link" or body.startswith("link_") and "wheel" in body:
             group = 7
-        elif body == "world":
+        elif body in ("world", "pedestal_body"):
             group = 8
         groups.append(group)
     return np.asarray(groups, dtype=np.int32)

@@ -64,6 +64,26 @@ def verify_physics():
     print("三种实体共 48 个世界通过物理参数隔离和 100 个控制步")
 
 
+def verify_pedestal():
+    """核对四个不同台面能支撑物体，台面外力归入环境支撑。"""
+    from tacdex.armor import surface_groups
+    from tacdex.env import BoxEnv
+    from tacdex.evaluate_domains import scenarios
+
+    env = BoxEnv(4, kind="sphere", pedestal=True, monitor_contacts=True)
+    cases, _ = scenarios(env, 78080)
+    top = env.size.new_tensor([0.26, 0.30, 0.24, 0.21])
+    cases[1][:, 2] += top
+    env.reset(env.ids, (*cases, top))
+    for _ in range(100):
+        _, _, _, info = env.step(env.previous * 0)
+    torch.testing.assert_close(info["metrics"]["height_m"], top, atol=0.002, rtol=0)
+    assert (env.p.armor.tensor[:, 8, 1] > 0).all()
+    assert surface_groups(env.p.host)[env.p.host.geom("pickup_pedestal").id] == 8
+    assert not env.p.history_t.any()
+    print("四个独立取物台通过实际碰撞与载荷归类")
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--gpu", action="store_true")
@@ -71,3 +91,4 @@ if __name__ == "__main__":
     verify_geometry("cuda:0" if args.gpu else "cpu")
     if args.gpu:
         verify_physics()
+        verify_pedestal()

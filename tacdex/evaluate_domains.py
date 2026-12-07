@@ -58,6 +58,8 @@ def evaluate(
     adaptive=False,
     video=False,
     recovery=False,
+    pedestal=False,
+    pedestal_clearance=None,
 ):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
@@ -70,6 +72,7 @@ def evaluate(
         primitives=True,
         adaptive=adaptive,
         recovery=recovery,
+        pedestal=pedestal,
         randomize=True,
         auto_reset=False,
         geometry="cartesian",
@@ -83,6 +86,24 @@ def evaluate(
     controller.observer.adaptive = adaptive
     controller.observer.recovery = recovery
     cases, group = scenarios(env, skip)
+    if pedestal_clearance is not None and not pedestal:
+        raise ValueError("台面相对目标高度需要启用取物台")
+    if pedestal:
+        seq = torch.quasirandom.SobolEngine(1, scramble=True, seed=42)
+        seq.fast_forward(skip)
+        u = seq.draw(count).to(env.device).flatten()
+        height = 0.18 + 0.14 * u
+        if pedestal_clearance is not None:
+            low, high = pedestal_clearance
+            if not 0.05 < low <= high:
+                raise ValueError("相对台面目标净空须大于 5 cm，单位 m")
+            cases[3][:, 2] = (
+                support_height(kind, cases[0], cases[4]) + low + (high - low) * u
+            )
+
+        cases[1][:, 2] += height
+        cases[3][:, 2] += height
+        cases = (*cases, height)
     env.reset(env.ids, cases)
     env.set_target(env.target_world.clone())
     controller.set_target(env.target_world.clone())
@@ -116,7 +137,7 @@ def evaluate(
         action = controller.act_local(current, target, obs["proprio"])
         obs, _, terminal, extra = env.step(action)
         m = extra["metrics"]
-        air = m["height_m"] > 0.05
+        air = m["height_m"] > (0.05 + env.pedestal_height)
         xy = p.pos[:, p.box, :2]
         takeoff = torch.where((air & ~previous_air)[:, None], xy, takeoff)
         progress = ((xy - takeoff) * axis).sum(1)
@@ -133,7 +154,10 @@ def evaluate(
             max_clearance, torch.where(active, m["height_m"], 0.0)
         )
         hit |= active & m["chassis_hit"].bool()
-        dropped |= active & env.dropped
+        fallen = env.dropped
+        if pedestal:
+            fallen = took_off & (m["height_m"] < 0.012) & (p.v[:, -4] < -0.25)
+        dropped |= active & fallen
         tip |= active & env.tipped
         positions.append(xy.clone())
         if video and t % 4 == 0:
@@ -191,6 +215,7 @@ def evaluate(
                 friction_components=p.fields["geom_friction"][i, p.geom].tolist(),
                 slew_scale=float(p.rates[i, 0] / p.nominal_rates[0]),
                 took_off=bool(took_off[i]),
+                pedestal_m=float(env.pedestal_height[i]),
                 peak_bottom_clearance_m=float(max_clearance[i]),
                 best_airborne_alignment_m=float(best_air_error[i])
                 if took_off[i]
@@ -228,6 +253,8 @@ def evaluate(
         kind=kind,
         checkpoint=str(checkpoint),
         skip=skip,
+        pedestal=pedestal,
+        pedestal_clearance_m=pedestal_clearance,
         summary=stats(rows),
         groups={
             label: stats([r for r in rows if r["group"] == i])
@@ -255,6 +282,8 @@ def evaluate(
             seconds=ended.cpu().numpy() * 0.02,
             armor_impulse_Ns=loads,
         )
+        if pedestal:
+            trace["pedestal"] = env.pedestal_height.cpu().numpy()
         for label, metric in (
             ("carry", "armor_carry"),
             ("transport", "armor_transport"),
@@ -288,7 +317,26 @@ if __name__ == "__main__":
     p.add_argument("--adaptive", action="store_true")
     p.add_argument("--video", action="store_true")
     p.add_argument("--recovery", action="store_true")
+    p.add_argument(
+        "--pedestal", action="store_true", help="从独立随机高度的刚体取物台起抱"
+    )
+    p.add_argument(
+        "--pedestal-clearance",
+        type=float,
+        nargs=2,
+        metavar=("MIN", "MAX"),
+        help="相对台面的目标箱底净空范围，单位 m",
+    )
     a = p.parse_args()
     evaluate(
-        a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive, a.video, a.recovery
+        a.checkpoint,
+        a.kind,
+        a.out,
+        a.count,
+        a.skip,
+        a.adaptive,
+        a.video,
+        a.recovery,
+        a.pedestal,
+        a.pedestal_clearance,
     )

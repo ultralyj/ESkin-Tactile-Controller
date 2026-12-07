@@ -14,10 +14,11 @@ DIMENSIONS = {
     "cylinder": (0.40, 0.40, 0.60),
     "sphere": (0.54,) * 3,
 }
+PEDESTAL_HALF_HEIGHT = 0.16
 RADIUS, TRACK = 0.0845, 0.34375
 
 
-def build_model(native_pid=False, kind="box", randomize=False):
+def build_model(native_pid=False, kind="box", randomize=False, pedestal=False):
     """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
     robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
     scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
@@ -33,6 +34,23 @@ def build_model(native_pid=False, kind="box", randomize=False):
     for body in robot.iter("body"):
         for site in body.findall("site"):
             body.remove(site)
+    if pedestal:
+        stand = ET.SubElement(
+            robot.find("worldbody"),
+            "body",
+            name="pedestal_body",
+            mocap="true",
+            pos="2 2 .16",
+        )
+        ET.SubElement(
+            stand,
+            "geom",
+            name="pickup_pedestal",
+            type="cylinder",
+            size=f".13 {PEDESTAL_HALF_HEIGHT}",
+            friction="1.0 .006 .0002",
+            rgba=".35 .38 .46 1",
+        )
     box = ET.SubElement(robot.find("worldbody"), "body", name="box", pos="0 -0.8 0.3")
     ET.SubElement(box, "freejoint", name="box_joint")
     dims = np.asarray(DIMENSIONS[kind])

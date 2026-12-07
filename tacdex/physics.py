@@ -7,7 +7,7 @@ import mujoco_warp as mjw
 import torch
 import warp as wp
 
-from .model import ARMS, RADIUS, TRACK, build_model
+from .model import ARMS, RADIUS, TRACK, build_model, PEDESTAL_HALF_HEIGHT
 
 
 @wp.kernel
@@ -28,7 +28,13 @@ class Physics:
     """管理独立的刚体世界、箱体物性和 2 ms 子步。"""
 
     def __init__(
-        self, n, device="cuda:0", monitor_contacts=False, kind="box", randomize=False
+        self,
+        n,
+        device="cuda:0",
+        monitor_contacts=False,
+        kind="box",
+        randomize=False,
+        pedestal=False,
     ):
         wp.init()
         wp.set_device(device)
@@ -39,7 +45,7 @@ class Physics:
         wp.set_stream(self.wp_stream)
         self.device, self.n = device, n
         self.kind = kind
-        m, rates = build_model(kind=kind, randomize=randomize)
+        m, rates = build_model(kind=kind, randomize=randomize, pedestal=pedestal)
         m.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
         self.host = m
         self.box, self.geom = m.body("box").id, m.geom("carton").id
@@ -62,6 +68,8 @@ class Physics:
         )
         if randomize:
             fields += ("geom_friction",)
+        self.pedestal_geom = m.geom("pickup_pedestal").id if pedestal else None
+
         self.m = mjw.put_model(m, batch_sizes=dict.fromkeys(fields, n))
         # 批量世界可共享接触池；单世界录像需独立容纳两臂同时夹持的峰值。
         contacts = 256 if n == 1 else 72
@@ -149,6 +157,14 @@ class Physics:
         f["body_invweight0"][ids, b] = torch.stack((1 / mass, inv_rot), 1)
         f["dof_invweight0"][ids, -6:-3] = 1 / mass[:, None]
         f["dof_invweight0"][ids, -3:] = inv_rot[:, None]
+
+    def set_pedestal(self, ids, xy, top):
+        """把刚体取物台布置到物体起点正下方，xy/top 的单位为 m。"""
+        if self.pedestal_geom is None:
+            return
+        center = wp.to_torch(self.d.mocap_pos)
+        center[ids, 0, :2] = xy
+        center[ids, 0, 2] = top - PEDESTAL_HALF_HEIGHT
 
     def refresh(self):
         """使身体位姿与积分后的关节坐标或刚重置的坐标一致。"""

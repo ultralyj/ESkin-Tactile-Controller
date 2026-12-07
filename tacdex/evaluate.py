@@ -18,7 +18,7 @@ from .deployment import load_policy
 from .cloud import box_rotation
 from . import source_revision
 from .env import BoxEnv
-from .model import NOMINAL, build_model
+from .model import NOMINAL, build_model, PEDESTAL_HALF_HEIGHT
 from .train import tracking
 
 LABELS = ("Lift", "Carry", "Rotate")
@@ -93,7 +93,7 @@ def render(trace, output, selected=None):
     from PIL import Image, ImageDraw
 
     kind = trace.get("kind", "box")
-    m, _ = build_model(kind=kind)
+    m, _ = build_model(kind=kind, pedestal="pedestal" in trace)
     g = m.geom("carton").id
     group = len(trace["size"]) // 3
     rows = [0, group, 2 * group] if selected is None else [selected]
@@ -147,6 +147,9 @@ def render(trace, output, selected=None):
             for k in rows:
                 name = "Carry" if "kind" in trace else LABELS[k // group]
                 half = trace["size"][k] / 2
+                if "pedestal" in trace:
+                    data.mocap_pos[0, :2] = trace["start"][k, :2]
+                    data.mocap_pos[0, 2] = trace["pedestal"][k] - PEDESTAL_HALF_HEIGHT
                 m.geom_size[g] = (
                     half
                     if kind == "box"

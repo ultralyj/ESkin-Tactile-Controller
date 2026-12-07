@@ -50,6 +50,7 @@ class BoxEnv:
         adaptive=False,
         recovery=False,
         carry_reward=False,
+        pedestal=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -90,7 +91,9 @@ class BoxEnv:
             monitor_contacts=monitor_contacts or grasp_reward,
             kind=kind,
             randomize=randomize,
+            pedestal=pedestal,
         )
+        self.pedestal_height = torch.zeros(num_envs, device=device)
         self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
         self.endpoint_touched = torch.zeros_like(self.chassis_touched)
         self.armor_lifted = torch.zeros_like(self.chassis_touched)
@@ -152,7 +155,14 @@ class BoxEnv:
 
     @torch.inference_mode()
     def reset(self, ids, cases=None):
-        """重置指定世界；cases 可提供固定评估的尺寸、起点、目标和姿态。"""
+        """重置指定世界，可提供固定评估场景。
+
+        Args:
+            ids: 要重置的并行世界行号。
+            cases: 外尺寸和起点 [B,3]（m）、偏航 [B]（rad）或 wxyz [B,4]、
+                目标位置 [B,3]（m）、目标旋转矩阵 [B,3,3]。第六项可提供
+                每例取物台面高度 [B]（m），需要启用刚体取物台。
+        """
         if self.feedback is not None:
             self.feedback.reset(ids)
         if self.memory is not None:
@@ -223,8 +233,14 @@ class BoxEnv:
             )
         goal[:, 2] = support_height(self.kind, size, rot) + clearance
         pose = quaternion(roll0, pitch0, yaw)
+        top = yaw * 0
         if cases is not None:
-            size, pos, orientation, goal, rot = cases
+            size, pos, orientation, goal, rot = cases[:5]
+            if len(cases) > 5:
+                if self.p.pedestal_geom is None:
+                    raise ValueError("台面高度需要启用取物台")
+                top = cases[5]
+
             pose = (
                 orientation
                 if orientation.ndim == 2
@@ -232,6 +248,14 @@ class BoxEnv:
             )
         p.reset(ids)
         p.resize(ids, size, mass_scale, mu, slew)
+        if self.p.pedestal_geom is not None:
+            self.pedestal_height[ids] = top
+            p.set_pedestal(
+                ids,
+                pos[:, :2] if cases is not None and len(cases) > 5 else pos[:, :2] + 10,
+                top,
+            )
+
         p.q[ids[:, None], p.arm_q] = self.ready
         p.ctrl[ids, 2:] = self.ready
         p.targets[ids] = self.ready

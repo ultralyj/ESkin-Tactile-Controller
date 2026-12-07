@@ -52,6 +52,19 @@ PYTHONPATH=. .venv/bin/python tests/object_domains.py --gpu
 
 `evaluate_domains` 默认对每种外形固定 160 个留出场景。逐例记录实际摩擦与关节限速、初始及目标姿态、腕端和底盘事件，以及离地后的最小对齐误差和最长持稳时间。箱体与桶按起始和目标姿态报告五组成绩。任一组球体的姿态变化都几何等价。每例同时报告双侧臂甲连续支撑的最大净搬运距离，以及按 0.5 m、2 cm、0.5 秒要求计算的完整成功。录像优先选取满足完整判据的案例。若同一批次只有支撑搬运成功，录像文件名使用 `transport`。
 
+### 随机化箱子与圆桶的末段标定
+
+第 1500 轮权重配合新的末段标定，在独立的 640 个随机物性箱子场景中严格通过 41 例，原始标定通过 26 例。按同一场景配对，有 21 例由失败变为通过、6 例反向变化。前者和后者分别记录 31 与 33 次箱体碰底盘，319 与 303 次掉箱。另一个 160 例随机物性箱子集从 3 例增到 7 例，同规模圆桶集从 6 例增到 9 例。在原始固定分布的 64 个箱子场景中，通过数由 8 例降为 6 例。90° 侧放起抱及从平地抱起球体仍未取得完整成功。
+
+下列命令把新标定和经过验证的原权重绑定。工程目录中也可直接加载已经生成的 `runs/domain-v2/deployment-placement.json`。
+
+```bash
+.venv/bin/python -m tacdex.deployment runs/armor-surface-s42/checkpoints/iter_0001500.pt \
+  --placement-calibrated --out runs/domain-v2/deployment-placement.json
+.venv/bin/python -m tacdex.evaluate_domains runs/domain-v2/deployment-placement.json \
+  --kind box --video --out runs/domain-v2/check-box
+```
+
 ## 工程和运行
 
 在阿里云进入 `/opt/luoyiji/code/projects/tacdex`。工程使用 Python 3.12、CUDA 13、EGL 和系统 ffmpeg。已有的独立环境为 `.venv`。重建环境时用 `uv venv --python 3.12.16` 和 `uv pip sync requirements.lock`，并确保 PyTorch 与 CUDA 13 的驱动兼容。

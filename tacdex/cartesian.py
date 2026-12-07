@@ -275,8 +275,8 @@ class CartesianObservation(ObservedKinematics):
         box[:, 2] += base[:, 2]
         target[:, 2] += base[:, 2]
         rel = to_local @ current_R
-        axes = rel[:, 0] if self.adaptive else rel[:, 0, :2]
-        axis_id = axes.abs().argmax(1)
+        side_axes = rel[:, 0] if self.adaptive else rel[:, 0, :2]
+        axis_id = side_axes.abs().argmax(1)
         axis = rel[self.ids, :, axis_id] * rel[self.ids, 0, axis_id, None].sign()
         half_side = axis * size[self.ids, axis_id, None] / 2
         if self.adaptive:

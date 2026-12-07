@@ -12,6 +12,7 @@ from .cloud import box_rotation
 from .deployment import load_policy
 from .env import BoxEnv
 from .inference import BoxController
+from .evaluate import render
 from .objects import KINDS, dimensions, quaternion, support_height
 
 
@@ -47,7 +48,7 @@ def scenarios(env, skip):
 
 
 @torch.inference_mode()
-def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
+def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False, video=False):
     """从点云控制接口逐拍驱动指定物体，输出逐例实际受力、持稳和碰撞结果。"""
     cfg = load_policy(checkpoint)["config"]["env"]
     adaptive = adaptive or cfg.get("adaptive", False)
@@ -83,6 +84,8 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
     dropped = landed.clone()
     previous_air = landed.clone()
     takeoff = cases[1][:, :2].clone()
+    frames = []
+    positions = []
     records = []
     areas = []
     airborne = []
@@ -105,6 +108,9 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
         hit |= active & m["chassis_hit"].bool()
         dropped |= active & env.dropped
         tip |= active & env.tipped
+        positions.append(xy.clone())
+        if video and t % 4 == 0:
+            frames.append(p.q.clone())
         records.append(p.armor.tensor.clone())
         areas.append(m["armor_area_cm2"])
         airborne.append(air)
@@ -118,6 +124,8 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
     loads, area, air = [
         torch.stack(x).cpu().numpy() for x in (records, areas, airborne)
     ]
+    points = torch.stack(positions).cpu().numpy()
+    directions = axis.cpu().numpy()
     rows = []
     for i, T in enumerate(ended.tolist()):
         weight = float(p.fields["body_mass"][i, p.box]) * 9.81
@@ -128,6 +136,22 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
             bool(carried[i] and not hit[i]),
             weight,
         )
+        load = loads[:T, i].astype(float)
+        dual = (load[:, 0, 0] + load[:, 2, 0] > 2e-5) & (
+            load[:, 1, 0] + load[:, 3, 0] > 2e-5
+        )
+        segments = np.r_[False, air[:T, i] & dual, False]
+        best = 0.0
+        for left, right in np.flatnonzero(segments[1:] != segments[:-1]).reshape(-1, 2):
+            cumulative = load[left:right].cumsum(0)
+            supported = cumulative[:, :5, 1].sum(1) >= 0.8 * weight * 0.02 * np.arange(
+                1, right - left + 1
+            )
+            supported &= cumulative[:, :5, 0].sum(1) >= 0.9 * cumulative[:, :8, 0].sum(
+                1
+            )
+            net = (points[left:right, i] - points[left, i]) @ directions[i]
+            best = max(best, float(net[supported].max(initial=0)))
         rows.append(
             dict(
                 case=i,
@@ -141,6 +165,10 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
                 drop=bool(dropped[i]),
                 tipped=bool(tip[i]),
                 air_progress_m=float(max_air[i]),
+                armor_progress_m=best,
+                armor_transport=bool(
+                    best >= 0.5 and not (hit[i] or tip[i] or values["endpoint_loaded"])
+                ),
                 **values,
             )
         )
@@ -149,7 +177,14 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
     def stats(group_rows):
         return {
             k: sum(r[k] for r in group_rows)
-            for k in ("armor_carry", "endpoint_loaded", "chassis", "drop", "tipped")
+            for k in (
+                "armor_carry",
+                "armor_transport",
+                "endpoint_loaded",
+                "chassis",
+                "drop",
+                "tipped",
+            )
         } | {"n": len(group_rows)}
 
     result = dict(
@@ -172,6 +207,33 @@ def evaluate(checkpoint, kind, out, count=160, skip=49856, adaptive=False):
         cases=rows,
     )
     (out / f"{kind}.json").write_text(json.dumps(result, indent=2))
+    if video:
+        trace = dict(
+            kind=kind,
+            size=cases[0].cpu().numpy(),
+            start=cases[1].cpu().numpy(),
+            goal=cases[3].cpu().numpy(),
+            rotation=cases[4].cpu().numpy(),
+            qpos=torch.stack(frames).cpu().numpy(),
+            seconds=ended.cpu().numpy() * 0.02,
+            armor_impulse_Ns=loads,
+        )
+        for label, metric in (
+            ("carry", "armor_carry"),
+            ("transport", "armor_transport"),
+        ):
+            examples = [r for r in rows if r[metric]]
+            if examples:
+                example = max(
+                    examples,
+                    key=lambda row: (row["group"] != 0, row["armor_progress_m"]),
+                )
+                render(
+                    trace,
+                    out / f"{kind}-{label}-{example['case']}.mp4",
+                    selected=example["case"],
+                )
+                break
     print(kind, result["summary"], result["groups"], flush=True)
 
 
@@ -183,5 +245,6 @@ if __name__ == "__main__":
     p.add_argument("--count", type=int, default=160)
     p.add_argument("--skip", type=int, default=49856)
     p.add_argument("--adaptive", action="store_true")
+    p.add_argument("--video", action="store_true")
     a = p.parse_args()
-    evaluate(a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive)
+    evaluate(a.checkpoint, a.kind, a.out, a.count, a.skip, a.adaptive, a.video)

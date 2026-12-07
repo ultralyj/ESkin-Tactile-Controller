@@ -92,7 +92,8 @@ def render(trace, output, selected=None):
     import mujoco
     from PIL import Image, ImageDraw
 
-    m, _ = build_model()
+    kind = trace.get("kind", "box")
+    m, _ = build_model(kind=kind)
     g = m.geom("carton").id
     group = len(trace["size"]) // 3
     rows = [0, group, 2 * group] if selected is None else [selected]
@@ -144,8 +145,15 @@ def render(trace, output, selected=None):
             if selected is not None and t * 0.08 > trace["seconds"][selected] + 0.08:
                 break
             for k in rows:
-                name = LABELS[k // group]
-                m.geom_size[g] = trace["size"][k] / 2
+                name = "Carry" if "kind" in trace else LABELS[k // group]
+                half = trace["size"][k] / 2
+                m.geom_size[g] = (
+                    half
+                    if kind == "box"
+                    else (
+                        [half[0], half[2], 0] if kind == "cylinder" else [half[0], 0, 0]
+                    )
+                )
                 m.geom_rbound[g] = np.linalg.norm(m.geom_size[g])
                 data.qpos[:] = states[k]
                 mujoco.mj_forward(m, data)
@@ -163,7 +171,7 @@ def render(trace, output, selected=None):
                 ghost = scene.geoms[scene.ngeom]
                 mujoco.mjv_initGeom(
                     ghost,
-                    mujoco.mjtGeom.mjGEOM_BOX,
+                    m.geom_type[g],
                     m.geom_size[g],
                     trace["goal"][k].astype(float),
                     trace["rotation"][k].astype(float).flatten(),
@@ -172,7 +180,14 @@ def render(trace, output, selected=None):
                 scene.ngeom += 1
                 image = Image.fromarray(renderer.render())
                 box_rot = data.body("box").xmat.reshape(3, 3)
-                clearance = states[k, -5] - abs(box_rot[2]) @ m.geom_size[g]
+                extent = abs(box_rot[2]) @ half
+                if kind == "cylinder":
+                    extent = half[0] * np.linalg.norm(box_rot[2, :2]) + half[2] * abs(
+                        box_rot[2, 2]
+                    )
+                elif kind == "sphere":
+                    extent = half[0]
+                clearance = states[k, -5] - extent
                 ImageDraw.Draw(image).text(
                     (8, 8),
                     f"{name} #{k}   {min(t * 0.08 + 0.02, trace['seconds'][k]):.1f} s   clearance {100 * clearance:.1f} cm   goal in green",

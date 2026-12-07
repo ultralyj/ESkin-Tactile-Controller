@@ -9,10 +9,15 @@ import numpy as np
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ARMS = [f"{side}_joint{i}" for side in ("l", "r") for i in range(1, 7)]
 NOMINAL = np.array([0.45, 0.35, 0.60])
+DIMENSIONS = {
+    "box": (0.45, 0.35, 0.60),
+    "cylinder": (0.40, 0.40, 0.60),
+    "sphere": (0.54,) * 3,
+}
 RADIUS, TRACK = 0.0845, 0.34375
 
 
-def build_model(native_pid=False):
+def build_model(native_pid=False, kind="box", randomize=False):
     """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
     robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
     scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
@@ -30,7 +35,18 @@ def build_model(native_pid=False):
             body.remove(site)
     box = ET.SubElement(robot.find("worldbody"), "body", name="box", pos="0 -0.8 0.3")
     ET.SubElement(box, "freejoint", name="box_joint")
-    inert = (np.sum(NOMINAL**2) - NOMINAL**2) / 12
+    dims = np.asarray(DIMENSIONS[kind])
+    half = dims / 2
+    shape_size = (
+        half if kind == "box" else (half[[0, 2]] if kind == "cylinder" else half[:1])
+    )
+    inert = (np.sum(dims**2) - dims**2) / 12
+    if kind == "cylinder":
+        inert = np.array(
+            [(3 * half[0] ** 2 + dims[2] ** 2) / 12] * 2 + [half[0] ** 2 / 2]
+        )
+    elif kind == "sphere":
+        inert = np.repeat(0.4 * half[0] ** 2, 3)
     ET.SubElement(
         box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert))
     )
@@ -38,8 +54,9 @@ def build_model(native_pid=False):
         box,
         "geom",
         name="carton",
-        type="box",
-        size=".225 .175 .30",
+        type=kind,
+        size=" ".join(map(str, shape_size)),
+        priority=str(int(randomize)),
         friction=".8 .005 .0001",
         rgba=".72 .41 .17 1",
     )

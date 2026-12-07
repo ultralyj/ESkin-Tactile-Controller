@@ -1,0 +1,123 @@
+"""刚体外形、表面点和随机动力学共用的米制尺寸约定。"""
+
+import math
+
+import torch
+from .cloud import surface, transform, errors
+
+
+KINDS = ("box", "cylinder", "sphere")
+from .model import DIMENSIONS
+
+
+def dimensions(kind, u):
+    """将 [B,3] 均匀样本映射到完整外尺寸 [B,3]（m），保留回转对称。"""
+    scale = 0.90 + 0.20 * u
+    if kind == "sphere":
+        scale = scale[:, :1].expand(-1, 3)
+    elif kind == "cylinder":
+        scale = scale[:, [0, 0, 2]]
+    return scale * scale.new_tensor(DIMENSIONS[kind])
+
+
+def sample_surface(kind, size, count=128, generator=None):
+    """面积均匀采样物体系表面，返回 [B,count,3]，单位 m。"""
+    if kind == "box":
+        return surface(size, count, generator)
+    u = torch.rand(len(size), count, 3, device=size.device, generator=generator)
+    theta = 2 * math.pi * u[:, :, 0]
+    z = 2 * u[:, :, 1] - 1
+    r = size[:, :1] / 2
+    if kind == "sphere":
+        radial = r * (1 - z.square()).clamp_min(0).sqrt()
+        z = r * z
+    else:
+        height = size[:, 2:3]
+        cap = u[:, :, 2] < r / (r + height)
+        radial = torch.where(cap, r * u[:, :, 1].sqrt(), r)
+        z = torch.where(
+            cap,
+            torch.where(u[:, :, 2] < 0.5 * r / (r + height), -0.5, 0.5) * height,
+            0.5 * height * z,
+        )
+    return torch.stack((radial * theta.cos(), radial * theta.sin(), z), -1)
+
+
+def support_height(kind, size, rot):
+    """计算物体中心至最低点的竖直距离 [B]，单位 m。"""
+    if kind == "box":
+        return (rot[:, 2].abs() * size / 2).sum(1)
+    if kind == "sphere":
+        return size[:, 0] / 2
+    axis = rot[:, 2, 2]
+    return (size[:, 0] * rot[:, 2, :2].norm(dim=1) + size[:, 2] * axis.abs()) / 2
+
+
+def symmetric_score(kind, template, current, rot, goal, goal_rot, d0):
+    """为回转体选择几何等价的目标方位，用相同评分点计算双向点距。"""
+    if kind == "sphere":
+        goal_rot = rot
+    else:
+        a, b = rot[:, :, 2], goal_rot[:, :, 2]
+        b = torch.where((a * b).sum(1, keepdim=True) < 0, -b, b)
+        x, y, z = torch.linalg.cross(a, b).unbind(1)
+        zero = torch.zeros_like(x)
+        k = torch.stack((zero, -z, y, z, zero, -x, -y, x, zero), 1).reshape(-1, 3, 3)
+        match = (
+            torch.eye(3, device=rot.device)
+            + k
+            + (k @ k) / (1 + (a * b).sum(1))[:, None, None]
+        )
+        goal_rot = match @ rot
+    return errors(
+        transform(template, current, rot), transform(template, goal, goal_rot), d0
+    )
+
+
+def inertia(kind, size, mass):
+    """返回均质刚体质心主惯量 [B,3]，单位 kg·m²。"""
+    r2 = (size[:, 0] / 2).square()
+    if kind == "sphere":
+        return (0.4 * mass * r2)[:, None].expand(-1, 3)
+    if kind == "cylinder":
+        perp = mass * (3 * r2 + size[:, 2].square()) / 12
+        return torch.stack((perp, perp, 0.5 * mass * r2), 1)
+    return mass[:, None] * (size.square().sum(1, keepdim=True) - size.square()) / 12
+
+
+def quaternion(roll, pitch, yaw):
+    """把世界系 Z-Y-X 欧拉角 [B]（rad）变成 MuJoCo 的 wxyz 四元数。"""
+    a, b, c = roll / 2, pitch / 2, yaw / 2
+    ca, cb, cc = a.cos(), b.cos(), c.cos()
+    sa, sb, sc = a.sin(), b.sin(), c.sin()
+    return torch.stack(
+        (
+            ca * cb * cc + sa * sb * sc,
+            sa * cb * cc - ca * sb * sc,
+            ca * sb * cc + sa * cb * sc,
+            ca * cb * sc - sa * sb * cc,
+        ),
+        1,
+    )
+
+
+def recover_round(points, size, kind):
+    """由外部世界系 [B,128,3] 目标云恢复中心和对称轴，并核对外形与米制尺寸。"""
+    from .geometry import box_features
+
+    pair = torch.cat((points, torch.zeros_like(points)), 2)[:, None].expand(
+        -1, 2, -1, -1
+    )
+    _, center, fitted, frame = box_features(pair, poses=True, primitives=True)
+    c, R = center[:, 0], frame[:, 0]
+    local = (points - c[:, None]) @ R
+    r = size[:, :1] / 2
+    if kind == "sphere":
+        residual = (local.norm(dim=2) - r).abs()
+    else:
+        radial = local[:, :, :2].norm(dim=2) - r
+        axial = local[:, :, 2].abs() - size[:, 2:3] / 2
+        residual = torch.maximum(radial, axial).abs()
+    if not torch.allclose(fitted[:, 0], size, atol=0.001) or (residual > 0.001).any():
+        raise ValueError("目标点云与回合物体的外形或尺寸不匹配")
+    return c, R

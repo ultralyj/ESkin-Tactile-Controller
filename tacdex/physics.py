@@ -1,11 +1,13 @@
 """RML63 单卡批量动力学；张量与 Warp 共用 CUDA stream。"""
 
+import math
+
 import mujoco
 import mujoco_warp as mjw
 import torch
 import warp as wp
 
-from .model import ARMS, NOMINAL, RADIUS, TRACK, build_model
+from .model import ARMS, RADIUS, TRACK, build_model
 
 
 @wp.kernel
@@ -25,7 +27,9 @@ def _track_overflow(overflow: wp.array[int], history: wp.array[int]):
 class Physics:
     """管理独立的刚体世界、箱体物性和 2 ms 子步。"""
 
-    def __init__(self, n, device="cuda:0", monitor_contacts=False):
+    def __init__(
+        self, n, device="cuda:0", monitor_contacts=False, kind="box", randomize=False
+    ):
         wp.init()
         wp.set_device(device)
         self.wp_stream = wp.Stream(device)
@@ -34,7 +38,8 @@ class Physics:
         torch.cuda.set_stream(self.torch_stream)
         wp.set_stream(self.wp_stream)
         self.device, self.n = device, n
-        m, rates = build_model()
+        self.kind = kind
+        m, rates = build_model(kind=kind, randomize=randomize)
         m.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_MULTICCD)
         self.host = m
         self.box, self.geom = m.body("box").id, m.geom("carton").id
@@ -55,6 +60,8 @@ class Physics:
             "body_invweight0",
             "dof_invweight0",
         )
+        if randomize:
+            fields += ("geom_friction",)
         self.m = mjw.put_model(m, batch_sizes=dict.fromkeys(fields, n))
         # 批量世界可共享接触池；单世界录像需独立容纳两臂同时夹持的峰值。
         contacts = 256 if n == 1 else 72
@@ -111,17 +118,26 @@ class Physics:
         self.ctrl[ids, 2:] = self.targets[ids]
         self.history_t[ids] = 0
 
-    def resize(self, ids, size):
+    def resize(self, ids, size, mass_scale=1.0, friction=None):
         """按箱体三边全长（m）更新各世界的碰撞边界、质量和惯量。"""
-        mass = size.prod(1) / float(NOMINAL.prod())
-        inertia = (
-            mass[:, None] * (size.square().sum(1, keepdim=True) - size.square()) / 12
-        )
+        from .objects import DIMENSIONS, inertia as principal_inertia
+
+        mass = mass_scale * size.prod(1) / math.prod(DIMENSIONS[self.kind])
+        inertia = principal_inertia(self.kind, size, mass)
         inv_rot = inertia.reciprocal().mean(1)
         f, b, g = self.fields, self.box, self.geom
-        f["geom_size"][ids, g] = size / 2
+        h = size / 2
+        geom = h.clone()
+        if self.kind == "cylinder":
+            geom[:, 1] = h[:, 2]
+            geom[:, 2] = 0
+        elif self.kind == "sphere":
+            geom[:, 1:] = 0
+        f["geom_size"][ids, g] = geom
+        if friction is not None:
+            f["geom_friction"][ids, g, 0] = friction
         f["geom_aabb"][ids, g, 1] = size / 2
-        f["geom_rbound"][ids, g] = size.norm(dim=1) / 2
+        f["geom_rbound"][ids, g] = geom.norm(dim=1)
         f["body_mass"][ids, b] = mass
         f["body_inertia"][ids, b] = inertia
         f["body_subtreemass"][ids, b] = mass

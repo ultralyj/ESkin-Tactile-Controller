@@ -54,7 +54,16 @@ def checkpoint_step(folder, iteration, state, wandb_dir=None):
     return path
 
 
-def record_step(folder, iteration, model, config, geometry=False, grasp_profile=None, armor_profile=None):
+def record_step(
+    folder,
+    iteration,
+    model,
+    config,
+    geometry=False,
+    grasp_profile=None,
+    armor_profile=None,
+    primitives=False,
+):
     """将本次更新后的 actor 通过内存传给独立渲染进程。"""
     if iteration <= 0 or iteration % VIDEO_EVERY:
         return None
@@ -66,6 +75,7 @@ def record_step(folder, iteration, model, config, geometry=False, grasp_profile=
             geometry=geometry,
             grasp_profile=grasp_profile,
             armor_profile=armor_profile,
+            primitives=primitives,
             weights=model.state_dict(),
             actor_config=config["actor"],
             groups=config["obs_groups"],

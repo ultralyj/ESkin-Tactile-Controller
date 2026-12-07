@@ -52,6 +52,7 @@ def cover_faces(
     sizes: wp.array2d[wp.vec3],
     box_geom: int,
     box_body: int,
+    kind: int,
     resolution: wp.vec3i,
     face_words: int,
     occupied: wp.array2d[int],
@@ -75,25 +76,51 @@ def cover_faces(
         return
     p = wp.transpose(rotation[w, box_body]) * (position[i] - origin[w, box_body])
     h = sizes[w, box_geom]
-    k = int(0)
-    gap = wp.abs(wp.abs(p[0]) - h[0])
-    for j in range(1, 3):
-        trial = wp.abs(wp.abs(p[j]) - h[j])
-        if trial < gap:
-            k = j
-            gap = trial
-    u, v = (k + 1) % 3, (k + 2) % 3
-    nu, nv = resolution[u], resolution[v]
-    x = wp.clamp(int((0.5 + 0.5 * p[u] / h[u]) * float(nu)), 0, nu - 1)
-    y = wp.clamp(int((0.5 + 0.5 * p[v] / h[v]) * float(nv)), 0, nv - 1)
-    face = 2 * k + int(p[k] >= 0.0)
-    cell = x * nv + y
+    face = int(0)
+    cell = int(0)
+    patch_area = float(0.0)
+    if kind != 0:
+        r = h[0]
+        nu, nv = resolution[0], resolution[1]
+        theta = wp.atan2(p[1], p[0]) / 6.2831853 + 0.5
+        band = float(0.0)
+        if kind == 2:
+            band = 0.5 + 0.5 * p[2] / r
+            patch_area = 125663.706 * r * r / float(nu * nv)
+        else:
+            half = h[1]
+            radius = wp.sqrt(p[0] * p[0] + p[1] * p[1])
+            if wp.abs(wp.abs(p[2]) - half) < wp.abs(radius - r):
+                face = 1 + int(p[2] >= 0.0)
+                band = (radius / r) * (radius / r)
+                patch_area = 31415.9265 * r * r / float(nu * nv)
+            else:
+                band = 0.5 + 0.5 * p[2] / half
+                patch_area = 125663.706 * r * half / float(nu * nv)
+        cell = wp.clamp(int(theta * float(nu)), 0, nu - 1) * nv + wp.clamp(
+            int(band * float(nv)), 0, nv - 1
+        )
+    else:
+        k = int(0)
+        gap = wp.abs(wp.abs(p[0]) - h[0])
+        for j in range(1, 3):
+            trial = wp.abs(wp.abs(p[j]) - h[j])
+            if trial < gap:
+                k = j
+                gap = trial
+        u, v = (k + 1) % 3, (k + 2) % 3
+        nu, nv = resolution[u], resolution[v]
+        x = wp.clamp(int((0.5 + 0.5 * p[u] / h[u]) * float(nu)), 0, nu - 1)
+        y = wp.clamp(int((0.5 + 0.5 * p[v] / h[v]) * float(nv)), 0, nv - 1)
+        face = 2 * k + int(p[k] >= 0.0)
+        cell = x * nv + y
+        patch_area = 40000.0 * h[u] * h[v] / float(nu * nv)
     word = face * face_words + cell // 32
     mask = int(1) << (cell % 32)
     previous = wp.atomic_or(occupied, w, word, mask)
     wp.atomic_or(sides, w, side)
     if (previous & mask) == 0:
-        wp.atomic_add(area, w, 40000.0 * h[u] * h[v] / float(nu * nv))
+        wp.atomic_add(area, w, patch_area)
 
 
 class GraspContacts:
@@ -105,6 +132,12 @@ class GraspContacts:
         bins = np.maximum(
             1, np.rint(2 * physics.host.geom_size[physics.geom] / 0.016).astype(int)
         )
+        self.kind = ("box", "cylinder", "sphere").index(physics.kind)
+        if self.kind:
+            r, h = physics.host.geom_size[physics.geom, :2]
+            nu = max(1, round(2 * np.pi * r / 0.016))
+            nv = max(1, round((2 * r if self.kind == 2 else 2 * h) / 0.016))
+            bins = np.array([nu, nv, 1])
         self.bins = wp.vec3i(*[int(i) for i in bins])
         self.face_words = (int(max(bins)) ** 2 + 31) // 32
         self.hit = wp.zeros(physics.n, dtype=int)
@@ -149,6 +182,7 @@ class GraspContacts:
                 p.m.geom_size,
                 p.geom,
                 p.box,
+                self.kind,
                 self.bins,
                 self.face_words,
                 self.cells,

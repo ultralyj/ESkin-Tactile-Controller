@@ -13,6 +13,7 @@ class ObservedKinematics:
 
     def __init__(self, n, device, model, ready, limits):
         self.yaw = torch.zeros(n, device=device)
+        self.primitives = False
         self.links = []
         self.rotations = []
         # 前两节为胸身和肩座，之后是六个绕局部 +Z 轴旋转的关节。
@@ -36,7 +37,9 @@ class ObservedKinematics:
 
     def measure(self, cloud, proprio):
         """由点云、关节角和底盘惯导重建箱体、目标、关节轴和腕姿。"""
-        features, centers, sizes, frames = box_features(cloud, poses=True)
+        features, centers, sizes, frames = box_features(
+            cloud, poses=True, primitives=self.primitives
+        )
         q = proprio[:, :12].reshape(-1, 2, 6)
         gravity = proprio[:, 30:33]
         self.yaw += 0.02 * (proprio[:, 27:30] * gravity).sum(1)

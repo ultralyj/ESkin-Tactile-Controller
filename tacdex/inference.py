@@ -48,6 +48,9 @@ class BoxController:
                 else ObservedFeedback
             )
             self.observer = measurement(worlds, self.device, m, self.home, self.limits)
+            self.observer.primitives = bool(
+                state["config"]["env"].get("primitives", False)
+            )
             if self.geometry == "cartesian":
                 self.observer.use_grasp_profile(
                     state["config"]["env"].get("grasp_profile")

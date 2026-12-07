@@ -24,6 +24,7 @@ def record(payload, dest):
         auto_reset=False,
         grasp_profile=payload.get("grasp_profile"),
         armor_profile=payload.get("armor_profile"),
+        primitives=payload.get("primitives", False),
         geometry=payload.get(
             "geometry", payload["actor_config"]["class_name"].endswith("CarryModel")
         ),

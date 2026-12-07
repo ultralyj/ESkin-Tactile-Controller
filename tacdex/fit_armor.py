@@ -65,8 +65,10 @@ def fit(
     fixed = None
     if candidates is not None:
         fixed = env.ready.new_tensor(json.loads(Path(candidates).read_text()))
-        if fixed.shape not in ((64, 6), (64, 15)):
-            raise ValueError("候选列表必须是 64 个同长度的六维或十五维姿态")
+        if fixed.shape not in ((64, 6), (64, 15), (64, 29)):
+            raise ValueError(
+                "需要 64 行同长度姿态，可在十五维盔甲配置前追加十四维运输参数"
+            )
     history = []
     for r in range(rounds):
         profiles = fixed
@@ -83,7 +85,11 @@ def fit(
                     * (0.40 if r < 2 else 0.23)
                 ).clamp(lo, hi)
                 profiles[start] = center
-        env.feedback.use_armor(profiles.repeat_interleave(32, dim=0))
+        batch = profiles.repeat_interleave(32, dim=0)
+        if batch.shape[1] == 29:
+            env.feedback.use_grasp_profile(batch[:, :14])
+            batch = batch[:, 14:]
+        env.feedback.use_armor(batch)
         cases = tuple(
             x[32:64].repeat((64,) + (1,) * (x.ndim - 1))
             for x in unseen_cases(env, skip=case_skip + 96 * r)

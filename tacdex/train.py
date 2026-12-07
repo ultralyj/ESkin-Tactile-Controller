@@ -54,6 +54,7 @@ def run(
     grasp_reward=False,
     grasp_profile=None,
     armor_profile=None,
+    multi_object=False,
 ):
     """使用固定种子 42 启动或续训，在每次更新后落盘指标。"""
     if n < 1 or updates < 1:
@@ -88,7 +89,12 @@ def run(
         if use_geometry != "cartesian" or grasp_profile is None:
             raise ValueError("前臂甲模式需要带夹持几何参数的笛卡尔检查点")
         grasp_reward = True
-    env = BoxEnv(
+    from .mixed import MixedEnv
+
+    multi_object = multi_object or bool(
+        state and state["config"]["env"].get("kind") == "mixed"
+    )
+    env = (MixedEnv if multi_object else BoxEnv)(
         n,
         seed,
         geometry=use_geometry,
@@ -179,7 +185,10 @@ def run(
             losses = alg.update()
             torch.cuda.synchronize()
             end = time.perf_counter()
-            if env.p.history_t.any() or not torch.isfinite(env.p.q).all():
+            if any(
+                e.p.history_t.any() or not torch.isfinite(e.p.q).all()
+                for e in getattr(env, "shards", [env])
+            ):
                 raise RuntimeError("物理状态非有限或约束缓冲区溢出")
             metrics = {k: torch.stack(v).mean().item() for k, v in sample.items()}
             metrics.update(
@@ -227,6 +236,7 @@ def run(
                     env.geometry,
                     grasp_profile,
                     armor_profile,
+                    multi_object,
                 )
                 upload["policy_video"] = wandb.Video(str(movie), format="mp4")
             log.log(upload, step=it)
@@ -268,6 +278,7 @@ if __name__ == "__main__":
         const=list(ARMOR_TRAIN_POSE + ARMOR_ALIGNMENT),
         help="用前臂甲抱持、腕端避让与末段点云对齐续训",
     )
+    parser.add_argument("--multi-object", action="store_true")
     args = parser.parse_args()
     run(
         args.envs,
@@ -280,4 +291,5 @@ if __name__ == "__main__":
         args.grasp_reward,
         args.grasp_profile,
         args.armor_profile,
+        args.multi_object,
     )

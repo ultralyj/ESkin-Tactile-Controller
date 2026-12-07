@@ -12,10 +12,17 @@ from .cloud import (
     encode_pair,
     recover_box,
     score_template,
-    surface,
     transform,
 )
-from .model import NOMINAL, action_targets
+from .objects import (
+    dimensions,
+    sample_surface,
+    support_height,
+    symmetric_score,
+    quaternion,
+    recover_round,
+)
+from .model import action_targets
 from .physics import Physics
 
 
@@ -37,6 +44,9 @@ class BoxEnv:
         grasp_profile=None,
         monitor_contacts=False,
         armor_profile=None,
+        kind="box",
+        randomize=False,
+        primitives=False,
     ):
         self.device, self.num_envs, self.auto_reset = device, num_envs, auto_reset
         self.cfg = dict(
@@ -62,8 +72,16 @@ class BoxEnv:
         self.cfg["grasp_reward"] = grasp_reward
         self.cfg["grasp_profile"] = grasp_profile
         self.cfg["armor_profile"] = armor_profile
+        self.kind = kind
+        self.cfg.update(
+            kind=kind, randomize=randomize, primitives=primitives or kind != "box"
+        )
         self.p = Physics(
-            num_envs, device, monitor_contacts=monitor_contacts or grasp_reward
+            num_envs,
+            device,
+            monitor_contacts=monitor_contacts or grasp_reward,
+            kind=kind,
+            randomize=randomize,
         )
         self.chassis_touched = torch.zeros(num_envs, device=device, dtype=torch.bool)
         self.endpoint_touched = torch.zeros_like(self.chassis_touched)
@@ -113,6 +131,8 @@ class BoxEnv:
             )
             self.feedback.use_grasp_profile(grasp_profile)
             self.feedback.use_armor(armor_profile)
+        if self.feedback is not None:
+            self.feedback.primitives = self.cfg["primitives"]
         self.reset(self.ids)
 
     @torch.inference_mode()
@@ -127,7 +147,7 @@ class BoxEnv:
         self.armor_lifted[ids] = False
         p, n = self.p, len(ids)
         u = torch.rand(n, 12, generator=self.rng, device=self.device)
-        size = u.new_tensor(NOMINAL) * (0.9 + 0.2 * u[:, :3])
+        size = dimensions(self.kind, u[:, :3])
         phi, radius = u[:, 3] * 2 * math.pi, 0.98 + 0.62 * u[:, 4]
         pos = torch.stack(
             (phi.cos() * radius, phi.sin() * radius, size[:, 2] / 2 + 0.0001), dim=1
@@ -142,31 +162,59 @@ class BoxEnv:
         roll = torch.where(floor, 0.0, (2 * u[:, 10] - 1) * math.pi)
         rot = box_rotation(roll, pitch, yaw + (2 * u[:, 11] - 1) * math.pi)
         clearance = torch.where(floor, 0.0, 0.10 + 0.25 * (u[:, 8] - 0.2) / 0.8)
-        goal[:, 2] = (rot[:, 2].abs() * size / 2).sum(1) + clearance
+        roll0, pitch0 = yaw * 0, yaw * 0
+        mass_scale, mu = 1.0, None
+        if self.cfg["randomize"]:
+            dr = torch.rand(n, 6, device=self.device, generator=self.rng)
+            mass_scale = 0.65 + 0.8 * dr[:, 0]
+            mu = 0.55 + 0.70 * dr[:, 1]
+            roll0 = torch.where(
+                dr[:, 2] < 0.2,
+                math.pi / 2,
+                torch.where(dr[:, 2] < 0.55, (2 * dr[:, 3] - 1) * 0.52, 0.0),
+            )
+            pitch0 = torch.where(
+                (dr[:, 2] >= 0.2) & (dr[:, 2] < 0.55), (2 * dr[:, 4] - 1) * 0.35, 0.0
+            )
+            pos[:, 2] = (
+                support_height(self.kind, size, box_rotation(roll0, pitch0, yaw))
+                + 0.0001
+            )
+        goal[:, 2] = support_height(self.kind, size, rot) + clearance
+        pose = quaternion(roll0, pitch0, yaw)
         if cases is not None:
-            size, pos, yaw, goal, rot = cases
+            size, pos, orientation, goal, rot = cases
+            pose = (
+                orientation
+                if orientation.ndim == 2
+                else quaternion(orientation * 0, orientation * 0, orientation)
+            )
         p.reset(ids)
-        p.resize(ids, size)
+        p.resize(ids, size, mass_scale, mu)
         p.q[ids[:, None], p.arm_q] = self.ready
         p.ctrl[ids, 2:] = self.ready
         p.targets[ids] = self.ready
         p.q[ids, -7:-4] = pos
-        p.q[ids, -4:] = torch.stack(
-            ((yaw / 2).cos(), yaw * 0, yaw * 0, (yaw / 2).sin()), 1
-        )
+        p.q[ids, -4:] = pose
         p.refresh()
         if self.cfg["alignment_reward"]:
             self.box_start[ids] = p.pos[ids, p.box]
             self.box_start_rot[ids] = p.rot[ids, p.box]
             self.moved[ids] = False
         self.size[ids] = size
-        self.template[ids] = score_template(size, self.rng)
+        self.template[ids] = (
+            score_template(size, self.rng)
+            if self.kind == "box"
+            else sample_surface(self.kind, size, generator=self.rng)
+        )
         self.episode_length_buf[ids] = 0
         for attr in (self.reached, self.held, self.lifted, self.dropped, self.tipped):
             attr[ids] = False
         self.max_height[ids], self.max_travel[ids] = 0.0, 0.0
         self.previous[ids] = 0.0
-        target = transform(surface(size, generator=self.rng), goal, rot)
+        target = transform(
+            sample_surface(self.kind, size, generator=self.rng), goal, rot
+        )
         self._set_goal(ids, target, goal, rot)
 
     def _set_goal(self, ids, points, origin, rotation):
@@ -202,11 +250,14 @@ class BoxEnv:
             pts = pts.expand(len(ids), -1, -1)
         if pts.shape != (len(ids), 128, 3):
             raise ValueError("目标形状应为 [B,128,3]")
-        fits = [
-            recover_box(a, s)
-            for a, s in zip(pts.cpu().numpy(), self.size[ids].cpu().numpy())
-        ]
-        origin, rot = [pts.new_tensor(np.stack(v)) for v in zip(*fits)]
+        if self.kind != "box":
+            origin, rot = recover_round(pts, self.size[ids], self.kind)
+        else:
+            fits = [
+                recover_box(a, s)
+                for a, s in zip(pts.cpu().numpy(), self.size[ids].cpu().numpy())
+            ]
+            origin, rot = [pts.new_tensor(np.stack(v)) for v in zip(*fits)]
         if self.geometry == "cartesian" and self.feedback.armor_gains is not None:
             changed = (self.target_world[ids] != pts).any(dim=(1, 2))
             self.feedback.new_target(ids[changed])
@@ -214,6 +265,16 @@ class BoxEnv:
 
     def _error(self, ids):
         p = self.p
+        if self.kind != "box":
+            return symmetric_score(
+                self.kind,
+                self.template[ids],
+                p.pos[ids, p.box],
+                p.rot[ids, p.box],
+                self.goal[ids],
+                self.goal_rot[ids],
+                self.cfg["d0"],
+            )
         points = transform(self.template[ids], p.pos[ids, p.box], p.rot[ids, p.box])
         return errors(points, self.score_world[ids], self.cfg["d0"])
 
@@ -264,7 +325,9 @@ class BoxEnv:
         yaw = torch.atan2(rot[:, 1, 0], rot[:, 0, 0])
         frame = box_rotation(yaw * 0, yaw * 0, yaw)
         current = transform(
-            surface(self.size, generator=self.rng), p.pos[:, p.box], p.rot[:, p.box]
+            sample_surface(self.kind, self.size, generator=self.rng),
+            p.pos[:, p.box],
+            p.rot[:, p.box],
         )
         a = (current - pos[:, None]) @ frame
         b = (self.target_world - pos[:, None]) @ frame
@@ -349,7 +412,9 @@ class BoxEnv:
         stable = self.streak >= self.cfg["hold_steps"]
         new_hold = stable & ~self.held
         self.held |= stable
-        height = p.pos[:, p.box, 2] - (p.rot[:, p.box, 2].abs() * self.size / 2).sum(1)
+        height = p.pos[:, p.box, 2] - support_height(
+            self.kind, self.size, p.rot[:, p.box]
+        )
         travel = p.pos[:, p.base, :2].norm(dim=1)
         self.max_height = torch.maximum(self.max_height, height)
         self.max_travel = torch.maximum(self.max_travel, travel)
@@ -371,9 +436,9 @@ class BoxEnv:
             shaping = 0.08 * torch.exp(-2 * grip_distance) + 0.20 * close + close * lift
             shaping += (close + 2 * lift) * torch.exp(-1.8 * err)
             if self.geometry in ("feedback", "memory", "cartesian"):
-                clearance = self.goal[:, 2] - (
-                    self.goal_rot[:, 2].abs() * self.size / 2
-                ).sum(1)
+                clearance = self.goal[:, 2] - support_height(
+                    self.kind, self.size, self.goal_rot
+                )
                 support = torch.where(
                     clearance > 0.05,
                     (height / 0.07).clamp(0, 1),
@@ -444,9 +509,9 @@ class BoxEnv:
                         loads[:, 5] / (0.02 * weight)
                     ).clamp(0, 3)
                     coverage *= clean_support
-                goal_bottom = self.goal[:, 2] - (
-                    self.goal_rot[:, 2].abs() * self.size / 2
-                ).sum(1)
+                goal_bottom = self.goal[:, 2] - support_height(
+                    self.kind, self.size, self.goal_rot
+                )
                 support = torch.where(
                     goal_bottom > 0.05, (height / 0.05).clamp(0, 1), 1.0
                 )

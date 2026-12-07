@@ -141,6 +141,8 @@ class CartesianObservation(ObservedKinematics):
         face = alignment.abs().argmax(1)
         normal = rel[self.ids, :2, face] * alignment[self.ids, face, None].sign()
         normal = torch.nn.functional.normalize(normal, dim=1)
+        if self.primitives:
+            normal = torch.where((size[:, 0] == size[:, 1])[:, None], direction, normal)
         initial = self.approach_normal.norm(dim=1) < 0.5
         measured = (frame[:, :2, :2] @ normal[:, :, None]).squeeze(2)
         self.approach_normal = torch.where(
@@ -148,6 +150,8 @@ class CartesianObservation(ObservedKinematics):
         )
         normal = (to_local[:, :2, :2] @ self.approach_normal[:, :, None]).squeeze(2)
         depth = ((normal[:, :, None] * rel[:, :2]).sum(1).abs() * size).sum(1) / 2
+        if self.primitives:
+            depth = torch.where(size[:, 0] == size[:, 1], size[:, 0] / 2, depth)
         dock_radius = (depth + 0.28 + self.profile[:, 0]).clamp_min(0.50)
         waypoint = box[:, :2] + normal * dock_radius[:, None]
         tangent = torch.stack((-normal[:, 1], normal[:, 0]), 1)
@@ -258,6 +262,8 @@ class CartesianObservation(ObservedKinematics):
         carry = tick >= 145
         turn = tick >= 91
         delta = torch.atan2(goal_R[:, 1, 0], goal_R[:, 0, 0]) - self.anchor_yaw
+        if self.primitives:
+            delta = torch.where(size[:, 0] == size[:, 1], 0.0, delta)
         target_heading = self.heading + 0.5 * torch.atan2(
             (2 * delta).sin(), (2 * delta).cos()
         )

@@ -1,0 +1,653 @@
+{
+  "version": "1.0",
+  "mujoco": "3.14.0",
+  "box_size_m": [
+    0.4,
+    0.5,
+    0.7
+  ],
+  "method": "grid_search",
+  "cases": [
+    {
+      "offset_x_y_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.982,
+          "open_s": 14.88,
+          "confirmed_duration_s": 0.342,
+          "duration_s": 18.28,
+          "peak_floor_weight_ratio": 3.878069958166501,
+          "max_drift_m": 0.15934201906483655,
+          "max_down_speed_m_s": 0.06649742881145153,
+          "final_offset_from_pickup_m": 0.02133598553868935,
+          "min_release_floor_ratio": 0.9751495909144285,
+          "final": {
+            "bottom_m": -0.00010775542214758183,
+            "floor_N": 1.962,
+            "floor_ratio": 0.9999999999999999,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 1.4787793334710982e-06,
+            "vz_m_s": 1.7355361041014505e-15,
+            "speed_m_s": 1.0595964630276576e-10
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.982,
+          "open_s": 14.88,
+          "confirmed_duration_s": 0.342,
+          "duration_s": 19.08,
+          "peak_floor_weight_ratio": 3.8837824206677056,
+          "max_drift_m": 0.15934201906483655,
+          "max_down_speed_m_s": 0.06649742881145153,
+          "final_offset_from_pickup_m": 0.021398537743479683,
+          "min_release_floor_ratio": 0.9177099429835025,
+          "final": {
+            "bottom_m": -0.00010775542224195078,
+            "floor_N": 1.9619999999999993,
+            "floor_ratio": 0.9999999999999996,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 8.537736462515939e-07,
+            "vz_m_s": 4.45886608312149e-15,
+            "speed_m_s": 1.0730483942664809e-10
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.22,
+          "open_s": 5.56,
+          "confirmed_duration_s": 0.354,
+          "duration_s": 8.96,
+          "peak_floor_weight_ratio": 2.5230208184463727,
+          "max_drift_m": 0.15999327278080697,
+          "max_down_speed_m_s": 0.06925719929874989,
+          "final_offset_from_pickup_m": 0.021047228559365323,
+          "min_release_floor_ratio": 0.9985991138083049,
+          "final": {
+            "bottom_m": -0.00010775542254154447,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.091309789151873e-06,
+            "vz_m_s": 3.0749852740501625e-15,
+            "speed_m_s": 9.85340504357717e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.22,
+          "open_s": 5.56,
+          "confirmed_duration_s": 0.354,
+          "duration_s": 9.76,
+          "peak_floor_weight_ratio": 2.5230208184463727,
+          "max_drift_m": 0.15999327278080697,
+          "max_down_speed_m_s": 0.06925719929874989,
+          "final_offset_from_pickup_m": 0.021196961812741062,
+          "min_release_floor_ratio": 0.9893111540273155,
+          "final": {
+            "bottom_m": -0.00010775542276786343,
+            "floor_N": 1.962,
+            "floor_ratio": 0.9999999999999999,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.4148365394514667e-06,
+            "vz_m_s": 3.0865298840114253e-15,
+            "speed_m_s": 9.03957450652286e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 3.996,
+          "open_s": 5.84,
+          "confirmed_duration_s": 0.32,
+          "duration_s": 9.24,
+          "peak_floor_weight_ratio": 2.2914021764028205,
+          "max_drift_m": 0.16002867271001228,
+          "max_down_speed_m_s": 0.07923384567478606,
+          "final_offset_from_pickup_m": 0.02096789173518425,
+          "min_release_floor_ratio": 0.9564063740135206,
+          "final": {
+            "bottom_m": -0.00010775542283897321,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 0.0,
+            "vz_m_s": -9.888932876642136e-16,
+            "speed_m_s": 8.49327315101051e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 3.996,
+          "open_s": 5.84,
+          "confirmed_duration_s": 0.32,
+          "duration_s": 10.04,
+          "peak_floor_weight_ratio": 2.610434735900312,
+          "max_drift_m": 0.16002867271001228,
+          "max_down_speed_m_s": 0.07923384567478606,
+          "final_offset_from_pickup_m": 0.02090367822801214,
+          "min_release_floor_ratio": 0.9054552872411805,
+          "final": {
+            "bottom_m": -0.00010775542257845938,
+            "floor_N": 1.9619999999999997,
+            "floor_ratio": 0.9999999999999998,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 3.306651113363206e-06,
+            "vz_m_s": 3.7333090652979667e-16,
+            "speed_m_s": 8.110719323757309e-11
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09639836949308861,
+        "max_bottom_m": 0.10217387902482028,
+        "final_bottom_m": 0.09964014006531524,
+        "max_tilt_deg": 0.9418361068659309,
+        "final_tilt_deg": 0.5326139818576193,
+        "both_loaded_all": true,
+        "peak_side_N": 52.69359341927679,
+        "max_approach_shift_mm": 0.0,
+        "max_shift_before_lift_mm": 1.0927550641441568,
+        "min_chassis_gap_before_lift_mm": 20.79001283025245,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    },
+    {
+      "offset_x_y_yaw": [
+        0.006,
+        0.004,
+        0.004
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 1.2
+          },
+          "passed": false,
+          "reason": "Ground unloaded during release",
+          "touchdown_s": 5.056,
+          "open_s": 5.84,
+          "confirmed_duration_s": 0.342,
+          "duration_s": 5.976,
+          "peak_floor_weight_ratio": 1.5611786093935665,
+          "max_drift_m": 0.15834084626713885,
+          "max_down_speed_m_s": 0.05151196983049266,
+          "final_offset_from_pickup_m": 0.021589502850625976,
+          "min_release_floor_ratio": 0.6998621553959652,
+          "final": {
+            "bottom_m": -0.00029837010104061257,
+            "floor_N": 1.3731295488868838,
+            "floor_ratio": 0.6998621553959652,
+            "left_N": 86.01128288586067,
+            "right_N": 86.07794540178132,
+            "bilateral": true,
+            "tilt_deg": 0.3017168253466325,
+            "vz_m_s": -0.0002790737931571533,
+            "speed_m_s": 0.0005564742624857059
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 2.0
+          },
+          "passed": false,
+          "reason": "Ground unloaded during release",
+          "touchdown_s": 5.056,
+          "open_s": 5.84,
+          "confirmed_duration_s": 0.342,
+          "duration_s": 5.978,
+          "peak_floor_weight_ratio": 1.5611786093935665,
+          "max_drift_m": 0.15834084626713885,
+          "max_down_speed_m_s": 0.05151196983049266,
+          "final_offset_from_pickup_m": 0.021589462942645948,
+          "min_release_floor_ratio": 0.698272281410482,
+          "final": {
+            "bottom_m": -0.0002975959816044482,
+            "floor_N": 1.370010216127366,
+            "floor_ratio": 0.698272281410482,
+            "left_N": 87.77333440513448,
+            "right_N": 87.84889391627206,
+            "bilateral": true,
+            "tilt_deg": 0.3015169010597681,
+            "vz_m_s": -0.00027472797234188295,
+            "speed_m_s": 0.0005648286344160356
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.29,
+          "open_s": 5.36,
+          "confirmed_duration_s": 0.354,
+          "duration_s": 8.76,
+          "peak_floor_weight_ratio": 2.0144255313383974,
+          "max_drift_m": 0.15865564502611287,
+          "max_down_speed_m_s": 0.06913938559272009,
+          "final_offset_from_pickup_m": 0.020491329630791952,
+          "min_release_floor_ratio": 0.9323700455389684,
+          "final": {
+            "bottom_m": -0.00010775542263391502,
+            "floor_N": 1.9619999999999997,
+            "floor_ratio": 0.9999999999999998,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 1.9090959104164224e-06,
+            "vz_m_s": 3.089394554734824e-15,
+            "speed_m_s": 9.273420109913181e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.29,
+          "open_s": 5.36,
+          "confirmed_duration_s": 0.354,
+          "duration_s": 9.56,
+          "peak_floor_weight_ratio": 2.092297364191909,
+          "max_drift_m": 0.15865564502611287,
+          "max_down_speed_m_s": 0.06913938559272009,
+          "final_offset_from_pickup_m": 0.020447952185065874,
+          "min_release_floor_ratio": 0.8682489717619797,
+          "final": {
+            "bottom_m": -0.00010775542239710445,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 3.4150945850063763e-06,
+            "vz_m_s": 3.0682932865750766e-15,
+            "speed_m_s": 8.58238419934755e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.08,
+          "open_s": 5.44,
+          "confirmed_duration_s": 0.358,
+          "duration_s": 8.84,
+          "peak_floor_weight_ratio": 1.9244886742573282,
+          "max_drift_m": 0.15848402834489633,
+          "max_down_speed_m_s": 0.0789571528479819,
+          "final_offset_from_pickup_m": 0.02120794342587666,
+          "min_release_floor_ratio": 0.9985177201425361,
+          "final": {
+            "bottom_m": -0.0001077554228169908,
+            "floor_N": 1.9619999999999997,
+            "floor_ratio": 0.9999999999999998,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 1.4787793334710982e-06,
+            "vz_m_s": 1.7291219905354242e-15,
+            "speed_m_s": 8.837781626674576e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.08,
+          "open_s": 5.44,
+          "confirmed_duration_s": 0.358,
+          "duration_s": 9.64,
+          "peak_floor_weight_ratio": 2.0656080236472705,
+          "max_drift_m": 0.15848402834489633,
+          "max_down_speed_m_s": 0.0789571528479819,
+          "final_offset_from_pickup_m": 0.021261181000103206,
+          "min_release_floor_ratio": 0.9888191679849038,
+          "final": {
+            "bottom_m": -0.00010775542268004479,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 8.537736462515939e-07,
+            "vz_m_s": 3.0772615202133505e-15,
+            "speed_m_s": 7.880029808041362e-11
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09666207619882272,
+        "max_bottom_m": 0.10168256418495059,
+        "final_bottom_m": 0.09968070657041317,
+        "max_tilt_deg": 0.9200483500963446,
+        "final_tilt_deg": 0.5846701663549791,
+        "both_loaded_all": true,
+        "peak_side_N": 52.30446759213338,
+        "max_approach_shift_mm": 0.0,
+        "max_shift_before_lift_mm": 1.1687864380316366,
+        "min_chassis_gap_before_lift_mm": 20.53555884557653,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    },
+    {
+      "offset_x_y_yaw": [
+        -0.006,
+        -0.004,
+        -0.004
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.91,
+          "open_s": 6.04,
+          "confirmed_duration_s": 0.338,
+          "duration_s": 9.44,
+          "peak_floor_weight_ratio": 2.458508341748813,
+          "max_drift_m": 0.15746737993594365,
+          "max_down_speed_m_s": 0.04878366852086575,
+          "final_offset_from_pickup_m": 0.01998046693356224,
+          "min_release_floor_ratio": 0.8748391660217752,
+          "final": {
+            "bottom_m": -0.00010775542226204582,
+            "floor_N": 1.962000000000001,
+            "floor_ratio": 1.0000000000000004,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 0.0,
+            "vz_m_s": 4.440615308289399e-15,
+            "speed_m_s": 1.1768010755347466e-10
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.025,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.91,
+          "open_s": 6.04,
+          "confirmed_duration_s": 0.338,
+          "duration_s": 10.24,
+          "peak_floor_weight_ratio": 2.296425434377013,
+          "max_drift_m": 0.15746737993594365,
+          "max_down_speed_m_s": 0.04878366852086575,
+          "final_offset_from_pickup_m": 0.019446848555353922,
+          "min_release_floor_ratio": 0.827321991948012,
+          "final": {
+            "bottom_m": -0.00010775542243596226,
+            "floor_N": 1.9620000000000006,
+            "floor_ratio": 1.0000000000000002,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 0.0,
+            "vz_m_s": 1.7282054728800881e-15,
+            "speed_m_s": 8.052478064346582e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.164,
+          "open_s": 5.68,
+          "confirmed_duration_s": 0.356,
+          "duration_s": 9.08,
+          "peak_floor_weight_ratio": 2.2100695587456425,
+          "max_drift_m": 0.1582537576686091,
+          "max_down_speed_m_s": 0.07081261789983884,
+          "final_offset_from_pickup_m": 0.019900456718128665,
+          "min_release_floor_ratio": 0.9991122249495832,
+          "final": {
+            "bottom_m": -0.00010775542225760493,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.831646840510158e-06,
+            "vz_m_s": 3.0770825785332593e-15,
+            "speed_m_s": 1.1721109326313216e-10
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.035,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.164,
+          "open_s": 5.68,
+          "confirmed_duration_s": 0.356,
+          "duration_s": 9.88,
+          "peak_floor_weight_ratio": 2.2100695587456425,
+          "max_drift_m": 0.1582537576686091,
+          "max_down_speed_m_s": 0.07081261789983884,
+          "final_offset_from_pickup_m": 0.020007698565679903,
+          "min_release_floor_ratio": 0.9991080546682255,
+          "final": {
+            "bottom_m": -0.00010775542285051953,
+            "floor_N": 1.9620000000000004,
+            "floor_ratio": 1.0000000000000002,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 0.0,
+            "vz_m_s": 3.077371106753656e-15,
+            "speed_m_s": 8.555199772658247e-11
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 3.948,
+          "open_s": 5.2,
+          "confirmed_duration_s": 0.334,
+          "duration_s": 8.6,
+          "peak_floor_weight_ratio": 2.191778154280335,
+          "max_drift_m": 0.1583447466354419,
+          "max_down_speed_m_s": 0.08648417391699789,
+          "final_offset_from_pickup_m": 0.019895696158022808,
+          "min_release_floor_ratio": 0.8575858964828645,
+          "final": {
+            "bottom_m": -0.00010775542258445459,
+            "floor_N": 1.9620000000000009,
+            "floor_ratio": 1.0000000000000004,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.2588727439225506e-06,
+            "vz_m_s": 3.0641366519885767e-15,
+            "speed_m_s": 1.1574049913247184e-10
+          }
+        },
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 2.0
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 3.948,
+          "open_s": 5.2,
+          "confirmed_duration_s": 0.334,
+          "duration_s": 9.4,
+          "peak_floor_weight_ratio": 2.191778154280335,
+          "max_drift_m": 0.1583447466354419,
+          "max_down_speed_m_s": 0.08648417391699789,
+          "final_offset_from_pickup_m": 0.019931746509251114,
+          "min_release_floor_ratio": 0.8056708475873571,
+          "final": {
+            "bottom_m": -0.00010775542278929073,
+            "floor_N": 1.962,
+            "floor_ratio": 0.9999999999999999,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 0.0,
+            "vz_m_s": 3.0797721351984592e-15,
+            "speed_m_s": 8.439483295049861e-11
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09657943633018362,
+        "max_bottom_m": 0.10209207976685941,
+        "final_bottom_m": 0.09965581838080007,
+        "max_tilt_deg": 0.9050951560483275,
+        "final_tilt_deg": 0.46269085490556877,
+        "both_loaded_all": true,
+        "peak_side_N": 52.57221819525876,
+        "max_approach_shift_mm": 0.0,
+        "max_shift_before_lift_mm": 1.2136571201620767,
+        "min_chassis_gap_before_lift_mm": 20.53332502995919,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "parameters": {
+        "descend_m_s": 0.04,
+        "open_s": 1.2
+      },
+      "successes": 3,
+      "worst_floor_ratio": 2.2914021764028205,
+      "total_duration_s": 26.68
+    },
+    {
+      "parameters": {
+        "descend_m_s": 0.035,
+        "open_s": 1.2
+      },
+      "successes": 3,
+      "worst_floor_ratio": 2.5230208184463727,
+      "total_duration_s": 26.8
+    },
+    {
+      "parameters": {
+        "descend_m_s": 0.035,
+        "open_s": 2.0
+      },
+      "successes": 3,
+      "worst_floor_ratio": 2.5230208184463727,
+      "total_duration_s": 29.200000000000003
+    },
+    {
+      "parameters": {
+        "descend_m_s": 0.04,
+        "open_s": 2.0
+      },
+      "successes": 3,
+      "worst_floor_ratio": 2.610434735900312,
+      "total_duration_s": 29.08
+    },
+    {
+      "parameters": {
+        "descend_m_s": 0.025,
+        "open_s": 1.2
+      },
+      "successes": 2,
+      "worst_floor_ratio": 3.878069958166501,
+      "total_duration_s": 33.696
+    },
+    {
+      "parameters": {
+        "descend_m_s": 0.025,
+        "open_s": 2.0
+      },
+      "successes": 2,
+      "worst_floor_ratio": 3.8837824206677056,
+      "total_duration_s": 35.298
+    }
+  ]
+}

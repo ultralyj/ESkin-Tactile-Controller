@@ -1,0 +1,10 @@
+{
+  "parameters": {
+    "closure_m": 0.021,
+    "forward_per_m": -1.15,
+    "extra_closure_per_m": 0.05,
+    "height_gain": 3.5
+  },
+  "method": "development_grid_search",
+  "development_cases": 9
+}

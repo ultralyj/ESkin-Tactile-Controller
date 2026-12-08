@@ -1,0 +1,25 @@
+<worldbody>
+  <geom name="stand" type="box" pos="0 -0.48 0.2895" size="0.1235 0.076 0.2895" rgba=".42 .40 .38 1" />
+  <body name="bin" pos="0 -0.48 0.58">
+    <freejoint name="bin_free" />
+    <geom name="bin_bottom" type="box" size="0.13 0.08 0.006" pos="0 0 0.006" mass="0.08" />
+    <geom name="bin_left" type="box" size="0.006 0.08 0.109" pos="0.124 0 0.12100000000000001" mass="0.05" />
+    <geom name="bin_left_pad" type="box" size="0.0225 0.047 0.045" pos="0.1525 0 0.12880000000000003" mass="0.015" />
+    <geom name="bin_right" type="box" size="0.006 0.08 0.109" pos="-0.124 0 0.12100000000000001" mass="0.05" />
+    <geom name="bin_right_pad" type="box" size="0.0225 0.047 0.045" pos="-0.1525 0 0.12880000000000003" mass="0.015" />
+    <geom name="bin_front" type="box" size="0.11800000000000001 0.006 0.109" pos="0 -0.074 0.12100000000000001" mass="0.05" />
+    <geom name="bin_back" type="box" size="0.11800000000000001 0.006 0.109" pos="0 0.074 0.12100000000000001" mass="0.05" />
+  </body>
+  <body name="payload" pos="0.065 -0.48 0.625">
+    <freejoint name="payload_free" />
+    <geom name="ball" type="sphere" size=".028" mass=".04" rgba=".95 .44 .05 1" friction=".4 .002 .0015" condim="6" />
+  </body>
+  <body name="receiver" pos="0 -.30 .36">
+    <geom name="receiver_bottom" type="box" size="0.16 0.085 0.016" pos="0.0 0.0 0.016" solref=".006 1" priority="1" />
+    <geom name="receiver_front" type="box" size="0.16 0.00204 0.057" pos="0.0 -0.08296 0.073" />
+    <geom name="receiver_back" type="box" size="0.16 0.00204 0.057" pos="0.0 0.08296 0.073" />
+    <geom name="receiver_left" type="box" size="0.0034285714285714284 0.08092 0.057" pos="0.15657142857142858 0.0 0.073" />
+    <geom name="receiver_right" type="box" size="0.0034285714285714284 0.08092 0.057" pos="-0.15657142857142858 0.0 0.073" />
+  </body>
+  <geom name="stand_receiver" type="box" pos="0 -.34 .18" size=".085 .022 .18" rgba=".42 .40 .38 1" />
+</worldbody>

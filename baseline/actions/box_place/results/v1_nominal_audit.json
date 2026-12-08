@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "mujoco": "3.14.0",
+  "front_m": 0.3127250806218806,
+  "stages": {
+    "approach": {
+      "steps": 3720,
+      "contact_steps": 0,
+      "min_gap_m": -0.031145263160465397,
+      "peak_tilt_deg": 0.0,
+      "tilt_sq_sum": 0.0,
+      "gap_cost_sum": 12584.647377449513
+    },
+    "grasp": {
+      "steps": 600,
+      "contact_steps": 0,
+      "min_gap_m": -0.030505783459361502,
+      "peak_tilt_deg": 0.4631424938165116,
+      "tilt_sq_sum": 30.362621427893153,
+      "gap_cost_sum": 15186.128661690791
+    },
+    "lift": {
+      "steps": 2399,
+      "contact_steps": 0,
+      "min_gap_m": -0.030398925860142145,
+      "peak_tilt_deg": 6.422270824605133,
+      "tilt_sq_sum": 25040.24174881652,
+      "gap_cost_sum": 9062.217110759224
+    },
+    "hold": {
+      "steps": 2501,
+      "contact_steps": 0,
+      "min_gap_m": 0.10034122305406395,
+      "peak_tilt_deg": 0.9418361068659309,
+      "tilt_sq_sum": 586.5114602132376,
+      "gap_cost_sum": 0.0
+    },
+    "placement": {
+      "steps": 4621,
+      "contact_steps": 1699,
+      "min_gap_m": -0.06105102862308298,
+      "peak_tilt_deg": 5.603706786967688,
+      "tilt_sq_sum": 23699.68219687068,
+      "gap_cost_sum": 220621.49818974835
+    }
+  },
+  "placement": {
+    "passed": true,
+    "reason": "Completed",
+    "touchdown_s": 3.996,
+    "open_s": 5.84,
+    "confirmed_duration_s": 0.32,
+    "duration_s": 9.24,
+    "peak_floor_weight_ratio": 2.291400402408713,
+    "max_drift_m": 0.16002791555354598,
+    "max_down_speed_m_s": 0.07923387028283208,
+    "final_offset_from_pickup_m": 0.020967892021085864,
+    "min_release_floor_ratio": 0.9564074065180521,
+    "final": {
+      "bottom_m": -0.00010775542283814055,
+      "floor_N": 1.9620000000000002,
+      "floor_ratio": 1.0,
+      "left_N": 0.0,
+      "right_N": 0.0,
+      "bilateral": false,
+      "tilt_deg": 2.561320938754782e-06,
+      "vz_m_s": -9.827976834471336e-16,
+      "speed_m_s": 8.491568451936663e-11
+    }
+  }
+}

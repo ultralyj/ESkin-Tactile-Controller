@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="dual_rml63_mobile">
+  <compiler angle="radian" eulerseq="XYZ" meshdir="meshes" inertiafromgeom="false" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" />
+    </default>
+    <default class="collision">
+      <geom group="3" rgba="0.3 0.7 0.5 0.35" />
+      <default class="tire">
+        <geom type="cylinder" quat="0.7071067812 0 0.7071067812 0" friction="1 0.005 0.0001" solref="0.008 1" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="base_link" file="base_link.STL" />
+    <mesh name="link_right_wheel" file="link_right_wheel.STL" />
+    <mesh name="link_left_wheel" file="link_left_wheel.STL" />
+    <mesh name="link_swivel_wheel_1_1" file="link_swivel_wheel_1_1.STL" />
+    <mesh name="link_swivel_wheel_1_2" file="link_swivel_wheel_1_2.STL" />
+    <mesh name="link_swivel_wheel_2_1" file="link_swivel_wheel_2_1.STL" />
+    <mesh name="link_swivel_wheel_2_2" file="link_swivel_wheel_2_2.STL" />
+    <mesh name="link_swivel_wheel_3_1" file="link_swivel_wheel_3_1.STL" />
+    <mesh name="link_swivel_wheel_3_2" file="link_swivel_wheel_3_2.STL" />
+    <mesh name="link_swivel_wheel_4_1" file="link_swivel_wheel_4_1.STL" />
+    <mesh name="link_swivel_wheel_4_2" file="link_swivel_wheel_4_2.STL" />
+    <mesh name="body_base_link" file="body_base_link.STL" />
+    <mesh name="l_base_link" file="l_base_link.STL" />
+    <mesh name="l_link1" file="l_link1.STL" />
+    <mesh name="l_link2" file="l_link2.STL" />
+    <mesh name="l_link3" file="l_link3.STL" />
+    <mesh name="l_link4" file="l_link4.STL" />
+    <mesh name="l_link5" file="l_link5.STL" />
+    <mesh name="l_link6" file="l_link6.STL" />
+    <mesh name="l_camera_link" file="l_camera_link.STL" />
+    <mesh name="r_base_link" file="r_base_link.STL" />
+    <mesh name="r_link1" file="r_link1.STL" />
+    <mesh name="r_link2" file="r_link2.STL" />
+    <mesh name="r_link3" file="r_link3.STL" />
+    <mesh name="r_link4" file="r_link4.STL" />
+    <mesh name="r_link5" file="r_link5.STL" />
+    <mesh name="r_link6" file="r_link6.STL" />
+    <mesh name="r_camera_link" file="r_camera_link.STL" />
+    <mesh name="head_link" file="head_link.STL" />
+    <mesh name="head_camera_link" file="head_camera_link.STL" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.25" euler="0 0 0">
+      <inertial pos="-0.012628 -0.016092 -0.060646" mass="50" fullinertia="0.066197 0.034903 0.097938 7.0297E-05 0.00017628 -0.00059595" />
+      <freejoint name="mobile_base" />
+      <geom class="visual" mesh="base_link" rgba="0.79216 0.81961 0.93333 1" />
+      <geom class="collision" type="box" pos="0 0.008 -0.077" size="0.19 0.27 0.073" />
+      <!-- Effective loaded ride height in this rigid model. URDF drive axle z = -0.153 m. -->
+      <body name="link_right_wheel" pos="-0.148 0.015574 -0.1609" euler="0 0 0">
+        <inertial pos="-0.024898 2.5665E-18 0" mass="2" fullinertia="0.0033125 0.0018066 0.0018066 1.5953E-19 1.2287E-20 2.5666E-19" />
+        <joint axis="1 0 0" name="joint_right_wheel" type="hinge" damping="0.04" armature="0.02" />
+        <geom class="visual" mesh="link_right_wheel" rgba="0.79216 0.81961 0.93333 1" />
+        <geom class="tire" name="tire_link_right_wheel" size="0.0845 0.008" />
+      </body>
+      <body name="link_left_wheel" pos="0.148 0.015574 -0.1609" euler="0 0 0">
+        <inertial pos="0.025224 -8.8034E-15 0" mass="2" fullinertia="0.0033996 0.0019593 0.0019593 -5.0277E-16 9.2981E-21 3.7534E-19" />
+        <joint axis="-1 0 0" name="jiont_left_wheel" type="hinge" damping="0.04" armature="0.02" />
+        <geom class="visual" mesh="link_left_wheel" rgba="0.79216 0.81961 0.93333 1" />
+        <geom class="tire" name="tire_link_left_wheel" size="0.0845 0.008" />
+      </body>
+      <body name="link_swivel_wheel_1_1" pos="0.124 -0.17843 -0.16254" euler="0 0 0">
+        <inertial pos="0.00067987 -0.0050012 -0.013414" mass="0.5" fullinertia="3.1679E-05 3.9438E-05 4.6143E-05 2.0129E-08 2.7021E-08 -3.2776E-06" />
+        <joint axis="0 0 1" name="joint_swivel_wheel_1_1" type="hinge" damping="0.012" armature="0.001" />
+        <geom class="visual" mesh="link_swivel_wheel_1_1" rgba="0.79216 0.81961 0.93333 1" />
+        <body name="link_swivel_wheel_1_2" pos="-0.0035 -0.022 -0.04516" euler="0 0 0">
+          <inertial pos="0.0010651 2.2204E-16 9.4369E-16" mass="0.5" fullinertia="0.00011169 6.0838E-05 6.084E-05 1.1345E-14 2.2064E-14 1.7051E-09" />
+          <joint axis="1 0 0" name="joint_swivel_wheel_1_2" type="hinge" damping="0.012" armature="0.001" />
+          <geom class="visual" mesh="link_swivel_wheel_1_2" rgba="0.79216 0.81961 0.93333 1" />
+          <geom class="tire" name="tire_link_swivel_wheel_1_2" size="0.0375 0.004" />
+        </body>
+      </body>
+      <body name="link_swivel_wheel_2_1" pos="-0.126 0.22157 -0.16254" euler="0 0 0">
+        <inertial pos="0.00067987 -0.0050012 -0.013414" mass="0.5" fullinertia="3.1679E-05 3.9438E-05 4.6143E-05 2.0129E-08 2.7021E-08 -3.2776E-06" />
+        <joint axis="0 0 1" name="joint_swivel_wheel_2_1" type="hinge" damping="0.012" armature="0.001" />
+        <geom class="visual" mesh="link_swivel_wheel_2_1" rgba="0.79216 0.81961 0.93333 1" />
+        <body name="link_swivel_wheel_2_2" pos="-0.0035 -0.022 -0.04516" euler="0 0 0">
+          <inertial pos="0.0010651 6.1062E-16 7.7716E-16" mass="0.5" fullinertia="0.00011169 6.084E-05 6.0838E-05 1.9869E-14 1.4856E-14 2.0109E-09" />
+          <joint axis="1 0 0" name="joint_swivel_wheel_2_2" type="hinge" damping="0.012" armature="0.001" />
+          <geom class="visual" mesh="link_swivel_wheel_2_2" rgba="0.79216 0.81961 0.93333 1" />
+          <geom class="tire" name="tire_link_swivel_wheel_2_2" size="0.0375 0.004" />
+        </body>
+      </body>
+      <body name="link_swivel_wheel_3_1" pos="0.124 0.22157 -0.16254" euler="0 0 0">
+        <inertial pos="0.00067987 -0.0050012 -0.013414" mass="0.5" fullinertia="3.1679E-05 3.9438E-05 4.6143E-05 2.0129E-08 2.7021E-08 -3.2776E-06" />
+        <joint axis="0 0 1" name="joint_swivel_wheel_3_1" type="hinge" damping="0.012" armature="0.001" />
+        <geom class="visual" mesh="link_swivel_wheel_3_1" rgba="0.79216 0.81961 0.93333 1" />
+        <body name="link_swivel_wheel_3_2" pos="-0.0035 -0.022 -0.04516" euler="0 0 0">
+          <inertial pos="0.0010651 -3.3307E-16 8.8818E-16" mass="0.5" fullinertia="0.00011169 6.0837E-05 6.0841E-05 -1.8513E-15 2.474E-14 -3.1204E-10" />
+          <joint axis="1 0 0" name="joint_swivel_wheel_3_2" type="hinge" damping="0.012" armature="0.001" />
+          <geom class="visual" mesh="link_swivel_wheel_3_2" rgba="0.79216 0.81961 0.93333 1" />
+          <geom class="tire" name="tire_link_swivel_wheel_3_2" size="0.0375 0.004" />
+        </body>
+      </body>
+      <body name="link_swivel_wheel_4_1" pos="-0.126 -0.17843 -0.1665" euler="0 0 0">
+        <inertial pos="0.00067987 -0.0050012 -0.0094542" mass="0.5" fullinertia="3.1679E-05 3.9438E-05 4.6143E-05 2.0129E-08 2.7021E-08 -3.2776E-06" />
+        <joint axis="0 0 1" name="joint_swivel_wheel_4_1" type="hinge" damping="0.012" armature="0.001" />
+        <geom class="visual" mesh="link_swivel_wheel_4_1" rgba="0.79216 0.81961 0.93333 1" />
+        <body name="link_swivel_wheel_4_2" pos="-0.0035 -0.022 -0.0412" euler="0 0 0">
+          <inertial pos="0.0010651 -4.996E-16 7.494E-16" mass="0.5" fullinertia="0.00011169 6.0837E-05 6.0841E-05 -7.4776E-15 2.3656E-14 -1.205E-09" />
+          <joint axis="1 0 0" name="joint_swivel_wheel_4_2" type="hinge" damping="0.012" armature="0.001" />
+          <geom class="visual" mesh="link_swivel_wheel_4_2" rgba="0.79216 0.81961 0.93333 1" />
+          <geom class="tire" name="tire_link_swivel_wheel_4_2" size="0.0375 0.004" />
+        </body>
+      </body>
+      <body name="body_base_link" pos="0 0.015 0" euler="0 0 0">
+        <inertial pos="-0.0002128 -0.02749 0.37118" mass="15" fullinertia="0.69175 0.68839 0.15316 3.0303E-06 -1.7947E-05 0.012363" />
+        <geom class="visual" mesh="body_base_link" rgba="0.79216 0.81961 0.93333 1" />
+        <geom class="collision" type="box" pos="0 0.03 0.53" size="0.085 0.10 0.47" />
+        <body name="l_base_link" pos="0.10007 -0.096392 0.89364" euler="0 -0.7854 -3.1416">
+          <inertial pos="-6.1727E-07 1.7007E-09 0.038162" mass="0.8" fullinertia="0.00017816 0.00017816 0.00019171 -5.5341E-12 3.5407E-09 -6.8466E-12" />
+          <geom class="visual" mesh="l_base_link" rgba="1 1 1 1" />
+          <body name="l_link1" pos="0 0 0.1493" euler="0 0 0">
+            <inertial pos="-0.043609 -0.0073006 -0.012554" mass="1.2" fullinertia="0.00091172 0.0020527 0.0019179 -0.0003091 0.00047502 0.0001024" />
+            <joint axis="0 0 1" name="l_joint1" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+            <geom class="visual" mesh="l_link1" rgba="1 1 1 1" />
+            <geom class="collision" type="capsule" size="0.034675885" fromto="-0.0964597017 -0.00414062478 -0.00964017026 0.00745382905 -0.00414062478 -0.00964017026" />
+            <body name="l_link2" pos="-0.086 0 0" euler="-1.5708 -1.5708 0">
+              <inertial pos="0.17252 6.7842E-07 -0.090388" mass="3" fullinertia="0.00097952 0.026356 0.026573 -6.9379E-08 -2.9119E-05 -1.6384E-08" />
+              <joint axis="0 0 1" name="l_joint2" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+              <geom class="visual" mesh="l_link2" rgba="1 1 1 1" />
+              <geom class="collision" type="capsule" size="0.0266110543" fromto="-0.0153889488 5.71832061e-07 -0.087260887 0.389388949 5.71832061e-07 -0.087260887" />
+              <body name="l_link3" pos="0.38 0 0" euler="0 0 1.5708">
+                <inertial pos="0.037186 -0.022013 -0.0049727" mass="1.8" fullinertia="0.00080532 0.0010927 0.0013586 0.00042172 -0.00014898 9.0606E-05" />
+                <joint axis="0 0 1" name="l_joint3" type="hinge" range="-3.107 2.531" damping="0.2" armature="0.025" />
+                <geom class="visual" mesh="l_link3" rgba="1 1 1 1" />
+                <geom class="collision" type="capsule" size="0.0318475887" fromto="-0.00415241346 -0.0234999433 -0.00796272047 0.0716523975 -0.0234999433 -0.00796272047" />
+                <body name="l_link4" pos="0.069 -0.405 0" euler="1.5708 0 0">
+                  <inertial pos="1.759E-06 -0.033576 -0.18294" mass="2.2" fullinertia="0.0071524 0.0067076 0.00074671 4.371E-08 -7.1523E-08 0.0016525" />
+                  <joint axis="0 0 1" name="l_joint4" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+                  <geom class="visual" mesh="l_link4" rgba="1 1 1 1" />
+                  <geom class="collision" type="capsule" size="0.025530003" fromto="-1.86264515e-09 -0.0283712912 -0.296169966 -1.86264515e-09 -0.0283712912 0.00346997008" />
+                  <body name="l_link5" pos="0 0 0" euler="1.5708 0 3.1416">
+                    <inertial pos="-4.9874E-07 0.028816 -0.0060894" mass="1.2" fullinertia="0.00039667 0.00017475 0.0003699 -7.0794E-09 -1.8293E-10 -8.3032E-05" />
+                    <joint axis="0 0 1" name="l_joint5" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+                    <geom class="visual" mesh="l_link5" rgba="1 1 1 1" />
+                    <geom class="collision" type="capsule" size="0.0214611534" fromto="4.991889e-07 -0.00753914006 -0.00964985043 4.991889e-07 0.0645385012 -0.00964985043" />
+                    <body name="l_link6" pos="0 0.1305 0" euler="1.5708 0 3.1416">
+                      <inertial pos="0.028763 -5.1226E-06 -0.019415" mass="0.6" fullinertia="0.0001376 0.00026856 0.00035277 -5.6925E-08 -1.6636E-05 1.8635E-08" />
+                      <joint axis="0 0 1" name="l_joint6" type="hinge" range="-6.28 6.28" damping="0.2" armature="0.025" />
+                      <geom class="visual" mesh="l_link6" rgba="0.75294 0.75294 0.75294 1" />
+                      <geom class="collision" type="capsule" size="0.0164650008" fromto="-0.0225356296 0 -0.0222500004 0.0618845001 0 -0.0222500004" />
+                      <body name="l_camera_link" pos="0.068349 0.029 -0.00090153" euler="0 0 1.5708">
+                        <inertial pos="-0.029112 0 -0.00063146" mass="0.2" fullinertia="2.8496E-08 1.0481E-06 1.0763E-06 1.6914E-22 9.0796E-11 -2.1176E-22" />
+                        <geom class="visual" mesh="l_camera_link" rgba="1 1 1 1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="r_base_link" pos="-0.09993 -0.096392 0.89364" euler="0 -0.7854 0">
+          <inertial pos="-6.1727E-07 1.7007E-09 0.038162" mass="0.8" fullinertia="0.00017816 0.00017816 0.00019171 -5.5341E-12 3.5407E-09 -6.8466E-12" />
+          <geom class="visual" mesh="r_base_link" rgba="1 1 1 1" />
+          <body name="r_link1" pos="0 0 0.1493" euler="0 0 0">
+            <inertial pos="-0.043609 -0.0073006 -0.012554" mass="1.2" fullinertia="0.00091172 0.0020527 0.0019179 -0.0003091 0.00047502 0.0001024" />
+            <joint axis="0 0 1" name="r_joint1" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+            <geom class="visual" mesh="r_link1" rgba="1 1 1 1" />
+            <geom class="collision" type="capsule" size="0.034675885" fromto="-0.0964597017 -0.00414062478 -0.00964017026 0.00745382905 -0.00414062478 -0.00964017026" />
+            <body name="r_link2" pos="-0.086 0 0" euler="-1.5708 -1.5708 0">
+              <inertial pos="0.17252 6.784E-07 -0.090388" mass="3" fullinertia="0.00097952 0.026356 0.026573 -6.9383E-08 -2.9119E-05 -1.6385E-08" />
+              <joint axis="0 0 1" name="r_joint2" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+              <geom class="visual" mesh="r_link2" rgba="1 1 1 1" />
+              <geom class="collision" type="capsule" size="0.0266110543" fromto="-0.0153889488 5.71832061e-07 -0.087260887 0.389388949 5.71832061e-07 -0.087260887" />
+              <body name="r_link3" pos="0.38 0 0" euler="0 0 1.5708">
+                <inertial pos="0.037186 -0.022013 -0.0049727" mass="1.8" fullinertia="0.00080532 0.0010927 0.0013586 0.00042172 -0.00014898 9.0606E-05" />
+                <joint axis="0 0 1" name="r_joint3" type="hinge" range="-3.107 2.531" damping="0.2" armature="0.025" />
+                <geom class="visual" mesh="r_link3" rgba="1 1 1 1" />
+                <geom class="collision" type="capsule" size="0.0318475887" fromto="-0.00415241346 -0.0234999433 -0.00796272047 0.0716523975 -0.0234999433 -0.00796272047" />
+                <body name="r_link4" pos="0.069 -0.405 0" euler="1.5708 0 0">
+                  <inertial pos="1.759E-06 -0.033576 -0.18294" mass="2.2" fullinertia="0.0071524 0.0067076 0.00074671 4.371E-08 -7.1523E-08 0.0016525" />
+                  <joint axis="0 0 1" name="r_joint4" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+                  <geom class="visual" mesh="r_link4" rgba="1 1 1 1" />
+                  <geom class="collision" type="capsule" size="0.025530003" fromto="-1.86264515e-09 -0.0283712912 -0.296169966 -1.86264515e-09 -0.0283712912 0.00346997008" />
+                  <body name="r_link5" pos="0 0 0" euler="1.5708 0 3.1416">
+                    <inertial pos="-5.0929E-07 0.028816 -0.0060894" mass="1.2" fullinertia="0.00039667 0.00017475 0.0003699 -7.0907E-09 -2.3205E-10 -8.3032E-05" />
+                    <joint axis="0 0 1" name="r_joint5" type="hinge" range="-3.107 3.107" damping="0.2" armature="0.025" />
+                    <geom class="visual" mesh="r_link5" rgba="1 1 1 1" />
+                    <geom class="collision" type="capsule" size="0.0214611534" fromto="4.991889e-07 -0.00753914006 -0.00964985043 4.991889e-07 0.0645385012 -0.00964985043" />
+                    <body name="r_link6" pos="0 0.1305 0" euler="1.5708 0 3.1416">
+                      <inertial pos="0.028763 -5.1226E-06 -0.019415" mass="0.6" fullinertia="0.0001376 0.00026856 0.00035277 -5.6925E-08 -1.6636E-05 1.8635E-08" />
+                      <joint axis="0 0 1" name="r_joint6" type="hinge" range="-6.28 6.28" damping="0.2" armature="0.025" />
+                      <geom class="visual" mesh="r_link6" rgba="0.75294 0.75294 0.75294 1" />
+                      <geom class="collision" type="capsule" size="0.0164650008" fromto="-0.0225356296 0 -0.0222500004 0.0618845001 0 -0.0222500004" />
+                      <body name="r_camera_link" pos="0.068349 0.029 -0.00090153" euler="0 0 1.5708">
+                        <inertial pos="-0.029112 1.1102E-16 -0.00063146" mass="0.2" fullinertia="2.8496E-08 1.0481E-06 1.0763E-06 -2.0485E-21 9.0796E-11 0" />
+                        <geom class="visual" mesh="r_camera_link" rgba="1 1 1 1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="head_link" pos="0.03157 -0.098392 1.1155" euler="0 0 0">
+          <inertial pos="-0.030621 -0.035318 0.021834" mass="0.7381" fullinertia="0.0022779 0.0057294 0.0039983 -1.0345E-05 -1.1089E-05 3.4857E-05" />
+          <geom class="visual" mesh="head_link" rgba="0.75294 0.75294 0.75294 1" />
+          <geom class="collision" type="box" pos="-0.03 0 0.02" size="0.098 0.060 0.073" />
+          <body name="head_camera_link" pos="-0.064 -0.075335 0.089292" euler="-1.5708 0 -3.1416">
+            <inertial pos="-0.032746 -0.0015121 -0.0089229" mass="0.2" fullinertia="4.1027E-06 2.8455E-05 2.8372E-05 -4.732E-08 -2.4987E-07 -1.3969E-08" />
+            <geom class="visual" mesh="head_camera_link" rgba="0.50196 0.50196 0.50196 1" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="joint_right_wheel" joint="joint_right_wheel" kv="60" ctrlrange="-10 10" forcerange="-100 100" />
+    <velocity name="jiont_left_wheel" joint="jiont_left_wheel" kv="60" ctrlrange="-10 10" forcerange="-100 100" />
+    <position name="l_joint1" joint="l_joint1" kp="650" kv="50" ctrlrange="-3.107 3.107" forcerange="-60 60" />
+    <position name="l_joint2" joint="l_joint2" kp="900" kv="60" ctrlrange="-3.107 3.107" forcerange="-60 60" />
+    <position name="l_joint3" joint="l_joint3" kp="600" kv="35" ctrlrange="-3.107 2.531" forcerange="-30 30" />
+    <position name="l_joint4" joint="l_joint4" kp="260" kv="14" ctrlrange="-3.107 3.107" forcerange="-30 30" />
+    <position name="l_joint5" joint="l_joint5" kp="180" kv="8" ctrlrange="-3.107 3.107" forcerange="-10 10" />
+    <position name="l_joint6" joint="l_joint6" kp="100" kv="4" ctrlrange="-6.28 6.28" forcerange="-10 10" />
+    <position name="r_joint1" joint="r_joint1" kp="650" kv="50" ctrlrange="-3.107 3.107" forcerange="-60 60" />
+    <position name="r_joint2" joint="r_joint2" kp="900" kv="60" ctrlrange="-3.107 3.107" forcerange="-60 60" />
+    <position name="r_joint3" joint="r_joint3" kp="600" kv="35" ctrlrange="-3.107 2.531" forcerange="-30 30" />
+    <position name="r_joint4" joint="r_joint4" kp="260" kv="14" ctrlrange="-3.107 3.107" forcerange="-30 30" />
+    <position name="r_joint5" joint="r_joint5" kp="180" kv="8" ctrlrange="-3.107 3.107" forcerange="-10 10" />
+    <position name="r_joint6" joint="r_joint6" kp="100" kv="4" ctrlrange="-6.28 6.28" forcerange="-10 10" />
+  </actuator>
+</mujoco>

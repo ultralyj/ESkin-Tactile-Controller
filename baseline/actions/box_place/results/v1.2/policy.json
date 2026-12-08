@@ -1,0 +1,14 @@
+{
+  "version": "1.2",
+  "switch_height_m": 0.65,
+  "short": {
+    "height_m": 0.60,
+    "trajectory": "short_box.npz",
+    "grasp": {"front": 0.34, "bias": 0.060, "patch_height": 0.693}
+  },
+  "standard": {
+    "height_m": 0.70,
+    "trajectory": "../v1.1/policy.npz",
+    "grasp": {"front": 0.34, "bias": 0.030, "patch_height": 0.715}
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "version": "1.2",
+  "initial_xy_nominal_m": [
+    0,
+    -2
+  ],
+  "yaw_rad": 0,
+  "width_m": 0.4,
+  "depth_m": 0.5,
+  "mass_kg": 0.2,
+  "method": "Offline finite-difference trajectory fit at h=.60; finite-horizon simulation perturbations of four mirrored arm commands. References and gates from v1.1. Box-frame docking uses actual wheel dynamics.",
+  "grasp_grid_fixed_reference": [
+    {
+      "height": 0.6,
+      "z": 0.605,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.61,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.61,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.61,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.625,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.645,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.65,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.65,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.6,
+      "z": 0.65,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.665,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.685,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Grasp: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.686,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.686,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.686,
+      "y": 0.08,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.686,
+      "y": 0.09,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.68,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.68,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.68,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.045,
+      "front": 0.325,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.053,
+      "front": 0.333,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.055,
+      "front": 0.325,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.063,
+      "front": 0.333,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.067,
+      "front": 0.347,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.075,
+      "front": 0.355,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.077,
+      "front": 0.347,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.085,
+      "front": 0.355,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.08,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.693,
+      "y": 0.09,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.707,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.707,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.707,
+      "y": 0.08,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.707,
+      "y": 0.09,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.715,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.72,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.72,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.72,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.74,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.74,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.74,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.045,
+      "front": 0.325,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.053,
+      "front": 0.333,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.055,
+      "front": 0.325,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.063,
+      "front": 0.333,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.067,
+      "front": 0.347,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.075,
+      "front": 0.355,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.077,
+      "front": 0.347,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.085,
+      "front": 0.355,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.08,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.09,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.11,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.6,
+      "z": 0.7,
+      "y": 0.15,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.8,
+      "z": 0.715,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": true,
+      "reason": "Completed"
+    },
+    {
+      "height": 0.8,
+      "z": 0.735,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.8,
+      "z": 0.755,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.8,
+      "z": 0.775,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.685,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.693,
+      "y": 0.04,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.693,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.693,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.693,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.64,
+      "z": 0.715,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.715,
+      "y": 0.04,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.715,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.01 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.715,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.715,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.64,
+      "z": 0.7,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.64,
+      "z": 0.7,
+      "y": 0.04,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.64,
+      "z": 0.7,
+      "y": 0.05,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.64,
+      "z": 0.7,
+      "y": 0.06,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.64,
+      "z": 0.7,
+      "y": 0.07,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Lift: tilt 2.00 deg"
+    },
+    {
+      "height": 0.66,
+      "z": 0.685,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.66,
+      "z": 0.715,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": true,
+      "reason": "Completed"
+    },
+    {
+      "height": 0.66,
+      "z": 0.7,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    },
+    {
+      "height": 0.68,
+      "z": 0.685,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Box moved more than 5 mm before lift"
+    },
+    {
+      "height": 0.68,
+      "z": 0.715,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": true,
+      "reason": "Completed"
+    },
+    {
+      "height": 0.68,
+      "z": 0.7,
+      "y": 0.03,
+      "front": 0.34,
+      "amp": 1.0,
+      "passed": false,
+      "reason": "Bilateral grasp not confirmed"
+    }
+  ],
+  "frozen_short_profile": {
+    "height_m": 0.6,
+    "trajectory": "short_box.npz",
+    "grasp": {
+      "front": 0.34,
+      "bias": 0.06,
+      "patch_height": 0.693
+    }
+  },
+  "short_fit_nominal": {
+    "passed": true,
+    "reason": "Completed",
+    "hold_steps": 2500,
+    "settle_steps": 500,
+    "max_prelift_shift_m": 0.0007646979605192578
+  },
+  "short_commands_reproduced_exactly": true,
+  "switch_calibration": {
+    "threshold_m": 0.65,
+    "short_model_at_h64_nominal": {
+      "passed": true,
+      "reason": "Completed",
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "max_prelift_shift_m": 0.0007933486928753846
+    },
+    "short_model_at_h64_dx30cm_dy_minus30cm": {
+      "passed": true,
+      "reason": "Completed",
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "max_prelift_shift_m": 0.0007718447823236544
+    },
+    "standard_at_h66_nominal": true
+  },
+  "sha256": {
+    "policy.json": "851f82243161823949bc7851005939a3d2b696f1beaae1734c4afa9b04b12ba4",
+    "short_box.npz": "763ec057937a38cf2ff0d4f830047995898be6422163c85055ef4972debe59cc",
+    "policy.npz": "e4075eb7f0dae47fe8e863bda9014ea7850ae89001d770e5b60bbb1978a0cad4"
+  }
+}

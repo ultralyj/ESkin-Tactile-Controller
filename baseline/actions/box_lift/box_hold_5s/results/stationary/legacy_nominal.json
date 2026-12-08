@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "samples": 2501,
+  "duration_s": 5.0,
+  "min_bottom_m": 0.09930406336509207,
+  "max_bottom_m": 0.09970487830659952,
+  "final_bottom_m": 0.0995830155898682,
+  "max_tilt_deg": 1.5604952557336647,
+  "final_tilt_deg": 1.5604952557336647,
+  "both_loaded_all": true,
+  "peak_side_N": 40.536141682830646,
+  "max_approach_shift_mm": 655.5710426307825,
+  "max_shift_before_lift_mm": 658.8169149199916,
+  "min_chassis_gap_before_lift_mm": -0.6144773743055978,
+  "first_approach_contact": "base_link",
+  "approach_contacts": [
+    "base_link"
+  ],
+  "chassis_hit_before_lift": true
+}

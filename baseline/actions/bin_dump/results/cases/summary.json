@@ -1,0 +1,4541 @@
+{
+  "version": "2.2",
+  "mujoco": "3.14.0",
+  "policy": "2.1",
+  "nominal_bin_world_m": [
+    0.0,
+    -0.48,
+    0.58
+  ],
+  "cases": [
+    {
+      "id": "nominal",
+      "label": "标称",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": true,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": true,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.777999999999696,
+          "tip": 6.903999999999462,
+          "mouth_crossing": 7.57322820148917,
+          "emptied": 7.621999999999383,
+          "caught": 9.19399999999974,
+          "upright": 11.840000000000623
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.0005420433712347826,
+            -0.6851993264399427
+          ],
+          "mouth_center_xy_m": [
+            0.000877497782068921,
+            -0.570637646754894
+          ],
+          "tray_target_xy_m": [
+            0.0005420433712347826,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.53960115274643,
+          "right": 88.52013525963584
+        },
+        "peak_pad_N": {
+          "left": 88.53960115274643,
+          "right": 88.52013525963584
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.220891122882776,
+            "peak_right_skin_N": 61.22368220447217,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22707463328649,
+            "peak_right_skin_N": 61.2336382928417,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.01009608880337,
+            "peak_right_skin_N": 74.92433224401529,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.22775208802334,
+            "peak_right_skin_N": 33.644354865972076,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.53960115274643,
+            "peak_right_skin_N": 88.52013525963584,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 605,
+            "left_pad_N": {
+              "min": 57.490672545883704,
+              "mean": 58.51710832063607,
+              "max": 60.695951620298494
+            },
+            "right_pad_N": {
+              "min": 57.489928711363206,
+              "mean": 58.516856359077444,
+              "max": 60.69919088637536
+            },
+            "left_skin_N": {
+              "min": 57.490672545883704,
+              "mean": 58.51710832063607,
+              "max": 60.695951620298494
+            },
+            "right_skin_N": {
+              "min": 57.489928711363206,
+              "mean": 58.516856359077444,
+              "max": 60.69919088637536
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.248369666339876,
+              "mean": 53.817627080183115,
+              "max": 75.01009608880337
+            },
+            "right_pad_N": {
+              "min": 31.664141595933035,
+              "mean": 53.87183848865107,
+              "max": 74.92433224401529
+            },
+            "left_skin_N": {
+              "min": 31.248369666339876,
+              "mean": 53.817627080183115,
+              "max": 75.01009608880337
+            },
+            "right_skin_N": {
+              "min": 31.664141595933035,
+              "mean": 53.87183848865107,
+              "max": 74.92433224401529
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.54634178774127,
+              "mean": 32.69378294907252,
+              "max": 33.22775208802334
+            },
+            "right_pad_N": {
+              "min": 31.98170969604772,
+              "mean": 33.09818522519206,
+              "max": 33.644354865972076
+            },
+            "left_skin_N": {
+              "min": 31.54634178774127,
+              "mean": 32.69378294907252,
+              "max": 33.22775208802334
+            },
+            "right_skin_N": {
+              "min": 31.98170969604772,
+              "mean": 33.09818522519206,
+              "max": 33.644354865972076
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.15316880680992,
+              "mean": 56.85845727770863,
+              "max": 88.53960115274643
+            },
+            "right_pad_N": {
+              "min": 33.543044360094854,
+              "mean": 56.836231797992475,
+              "max": 88.52013525963584
+            },
+            "left_skin_N": {
+              "min": 33.15316880680992,
+              "mean": 56.85845727770863,
+              "max": 88.53960115274643
+            },
+            "right_skin_N": {
+              "min": 33.543044360094854,
+              "mean": 56.836231797992475,
+              "max": 88.52013525963584
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0082592297104056,
+        "max_forward_tilt_deg": 99.01273353335519,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 4.756000000001588,
+        "final_upright_s": 1.9600000000006546,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.085154677261045,
+          "right_pad_N": 58.08379646899717,
+          "left_skin_N": 58.085154677261045,
+          "right_skin_N": 58.08379646899717,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05672122257524048,
+          "forward_tilt_deg": 4.785459770483758,
+          "tilt_deg": 4.7854956089210265,
+          "payload_local_z_m": -0.19778642870428798,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 9.617801584597644e-13
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "short",
+      "label": "矮桶",
+      "height_m": 0.19,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": false,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": false,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.773999999999696,
+          "tip": null,
+          "mouth_crossing": null,
+          "emptied": null,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": null,
+        "peak_skin_N": {
+          "left": 88.88041598121933,
+          "right": 88.84327984461078
+        },
+        "peak_pad_N": {
+          "left": 88.88041598121933,
+          "right": 88.84327984461078
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.22088533739448,
+            "peak_right_skin_N": 61.2235309401504,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22707700169204,
+            "peak_right_skin_N": 61.23350659080613,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 74.9905203521498,
+            "peak_right_skin_N": 74.91035721673326,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.10978320872646,
+            "peak_right_skin_N": 33.86216958772332,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.88041598121933,
+            "peak_right_skin_N": 88.84327984461078,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 603,
+            "left_pad_N": {
+              "min": 57.490694734360886,
+              "mean": 58.508951123326526,
+              "max": 60.699487566963754
+            },
+            "right_pad_N": {
+              "min": 57.4897627153203,
+              "mean": 58.50848157520079,
+              "max": 60.7013042647053
+            },
+            "left_skin_N": {
+              "min": 57.490694734360886,
+              "mean": 58.508951123326526,
+              "max": 60.699487566963754
+            },
+            "right_skin_N": {
+              "min": 57.4897627153203,
+              "mean": 58.50848157520079,
+              "max": 60.7013042647053
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.27672052073271,
+              "mean": 53.814017829302536,
+              "max": 74.9905203521498
+            },
+            "right_pad_N": {
+              "min": 31.7236635198957,
+              "mean": 53.87038583882329,
+              "max": 74.91035721673326
+            },
+            "left_skin_N": {
+              "min": 31.27672052073271,
+              "mean": 53.814017829302536,
+              "max": 74.9905203521498
+            },
+            "right_skin_N": {
+              "min": 31.7236635198957,
+              "mean": 53.87038583882329,
+              "max": 74.91035721673326
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.574354290885857,
+              "mean": 32.69980911407149,
+              "max": 33.10978320872646
+            },
+            "right_pad_N": {
+              "min": 32.04175929347117,
+              "mean": 33.169393489236676,
+              "max": 33.86216958772332
+            },
+            "left_skin_N": {
+              "min": 31.574354290885857,
+              "mean": 32.69980911407149,
+              "max": 33.10978320872646
+            },
+            "right_skin_N": {
+              "min": 32.04175929347117,
+              "mean": 33.169393489236676,
+              "max": 33.86216958772332
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.134231217272585,
+              "mean": 56.865181621829905,
+              "max": 88.88041598121933
+            },
+            "right_pad_N": {
+              "min": 33.56877151464784,
+              "mean": 56.83310015807451,
+              "max": 88.84327984461078
+            },
+            "left_skin_N": {
+              "min": 33.134231217272585,
+              "mean": 56.865181621829905,
+              "max": 88.88041598121933
+            },
+            "right_skin_N": {
+              "min": 33.56877151464784,
+              "mean": 56.83310015807451,
+              "max": 88.84327984461078
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0013479478040703,
+        "max_forward_tilt_deg": 91.96538276257218,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.07435976485726,
+          "right_pad_N": 58.07119551914917,
+          "left_skin_N": 58.07435976485726,
+          "right_skin_N": 58.07119551914917,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05774892455460523,
+          "forward_tilt_deg": -5.2628064426457275,
+          "tilt_deg": 5.263148696565164,
+          "payload_local_z_m": 0.03960046993808592,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.010045828550294842
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "tall",
+      "label": "高桶",
+      "height_m": 0.27,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.779999999999696,
+          "tip": 6.639999999999491,
+          "mouth_crossing": 7.317585554751367,
+          "emptied": 7.351999999999412,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.0022055348034678915,
+            -0.7092790526267441
+          ],
+          "mouth_center_xy_m": [
+            -0.002917038256085969,
+            -0.574802138770203
+          ],
+          "tray_target_xy_m": [
+            -0.0022055348034678915,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.42638213333896,
+          "right": 88.40966069852529
+        },
+        "peak_pad_N": {
+          "left": 88.42638213333896,
+          "right": 88.40966069852529
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 7.789999999999364,
+          "geom": "body_base_link/geom22",
+          "normal_N": 6.223787381000763
+        },
+        "post_exit_obstacle_peak_N": {
+          "body_base_link/geom22": 6.223787381000763,
+          "base_link/geom4": 15.80214371737158,
+          "stand_receiver": 3.6526928144665995,
+          "floor": 6.294987491056808
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.220908183176746,
+            "peak_right_skin_N": 61.22383524848045,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.227081518791294,
+            "peak_right_skin_N": 61.233768496862,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.0170469084434,
+            "peak_right_skin_N": 74.92577910944806,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.0910578685959,
+            "peak_right_skin_N": 33.47515864051572,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.42638213333896,
+            "peak_right_skin_N": 88.40966069852529,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 608,
+            "left_pad_N": {
+              "min": 57.49111614319833,
+              "mean": 58.52959768688812,
+              "max": 60.69299888861631
+            },
+            "right_pad_N": {
+              "min": 57.49067187160404,
+              "mean": 58.529529831129516,
+              "max": 60.697606619931015
+            },
+            "left_skin_N": {
+              "min": 57.49111614319833,
+              "mean": 58.52959768688812,
+              "max": 60.69299888861631
+            },
+            "right_skin_N": {
+              "min": 57.49067187160404,
+              "mean": 58.529529831129516,
+              "max": 60.697606619931015
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.253940228461932,
+              "mean": 53.82232093010341,
+              "max": 75.0170469084434
+            },
+            "right_pad_N": {
+              "min": 31.670543321802437,
+              "mean": 53.874704692581766,
+              "max": 74.92577910944806
+            },
+            "left_skin_N": {
+              "min": 31.253940228461932,
+              "mean": 53.82232093010341,
+              "max": 75.0170469084434
+            },
+            "right_skin_N": {
+              "min": 31.670543321802437,
+              "mean": 53.874704692581766,
+              "max": 74.92577910944806
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.550114387110206,
+              "mean": 32.6776439939467,
+              "max": 33.0910578685959
+            },
+            "right_pad_N": {
+              "min": 31.985739419438968,
+              "mean": 33.07799961884446,
+              "max": 33.47515864051572
+            },
+            "left_skin_N": {
+              "min": 31.550114387110206,
+              "mean": 32.6776439939467,
+              "max": 33.0910578685959
+            },
+            "right_skin_N": {
+              "min": 31.985739419438968,
+              "mean": 33.07799961884446,
+              "max": 33.47515864051572
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.133729812620686,
+              "mean": 56.84139368575338,
+              "max": 88.42638213333896
+            },
+            "right_pad_N": {
+              "min": 33.52005462678487,
+              "mean": 56.8214588947861,
+              "max": 88.40966069852529
+            },
+            "left_skin_N": {
+              "min": 33.133729812620686,
+              "mean": 56.84139368575338,
+              "max": 88.42638213333896
+            },
+            "right_skin_N": {
+              "min": 33.52005462678487,
+              "mean": 56.8214588947861,
+              "max": 88.40966069852529
+            }
+          }
+        },
+        "max_clearance_gain_m": 0.9876001797168362,
+        "max_forward_tilt_deg": 107.23878684238088,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.08541139877681,
+          "right_pad_N": 58.08554086371743,
+          "left_skin_N": 58.08541139877681,
+          "right_skin_N": 58.08554086371743,
+          "mouth_over_tray": false,
+          "directed_at_tray": true,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.040091413903048156,
+          "forward_tilt_deg": 18.077152160686715,
+          "tilt_deg": 18.07716686266377,
+          "payload_local_z_m": -0.49325502977368535,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 1.3067590632801455e-06
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "offset_left",
+      "label": "左移",
+      "height_m": 0.23,
+      "dx_m": 0.01,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.01,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.352000000000001,
+          "lift": 4.779999999999696,
+          "tip": 6.851999999999467,
+          "mouth_crossing": 7.518724266502548,
+          "emptied": 7.563999999999389,
+          "caught": null,
+          "upright": 11.808000000000613
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.002421073925004842,
+            -0.6944872963052224
+          ],
+          "mouth_center_xy_m": [
+            0.0033175365881497184,
+            -0.5799288915352478
+          ],
+          "tray_target_xy_m": [
+            0.002421073925004842,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.47757314081741,
+          "right": 88.46198744835414
+        },
+        "peak_pad_N": {
+          "left": 88.47757314081741,
+          "right": 88.46198744835414
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 8.071999999999365,
+          "geom": "base_link/geom4",
+          "normal_N": 14.277266726400377
+        },
+        "post_exit_obstacle_peak_N": {
+          "base_link/geom4": 14.277266726400377,
+          "floor": 9.33162502508114
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 199,
+            "peak_left_skin_N": 61.33974505247244,
+            "peak_right_skin_N": 61.108917442151395,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.34479475744571,
+            "peak_right_skin_N": 61.12748421790342,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 73.32995125671722,
+            "peak_right_skin_N": 73.22511479780293,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.245320009396956,
+            "peak_right_skin_N": 33.66596525029999,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.47757314081741,
+            "peak_right_skin_N": 88.46198744835414,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 594,
+            "left_pad_N": {
+              "min": 57.49215261865317,
+              "mean": 58.52621569088439,
+              "max": 60.87074796681101
+            },
+            "right_pad_N": {
+              "min": 57.49251445554719,
+              "mean": 58.52711429744319,
+              "max": 60.862664179899085
+            },
+            "left_skin_N": {
+              "min": 57.49215261865317,
+              "mean": 58.52621569088439,
+              "max": 60.87074796681101
+            },
+            "right_skin_N": {
+              "min": 57.49251445554719,
+              "mean": 58.52711429744319,
+              "max": 60.862664179899085
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.27913989739409,
+              "mean": 53.65519842502879,
+              "max": 73.32995125671722
+            },
+            "right_pad_N": {
+              "min": 31.697086946621535,
+              "mean": 53.704968220462675,
+              "max": 73.22511479780293
+            },
+            "left_skin_N": {
+              "min": 31.27913989739409,
+              "mean": 53.65519842502879,
+              "max": 73.32995125671722
+            },
+            "right_skin_N": {
+              "min": 31.697086946621535,
+              "mean": 53.704968220462675,
+              "max": 73.22511479780293
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.584679606689487,
+              "mean": 32.721431065075286,
+              "max": 33.245320009396956
+            },
+            "right_pad_N": {
+              "min": 32.02255089229849,
+              "mean": 33.12866019851507,
+              "max": 33.66596525029999
+            },
+            "left_skin_N": {
+              "min": 31.584679606689487,
+              "mean": 32.721431065075286,
+              "max": 33.245320009396956
+            },
+            "right_skin_N": {
+              "min": 32.02255089229849,
+              "mean": 33.12866019851507,
+              "max": 33.66596525029999
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.1740706606702,
+              "mean": 57.054873208858034,
+              "max": 88.47757314081741
+            },
+            "right_pad_N": {
+              "min": 33.566857745084526,
+              "mean": 57.05188475339241,
+              "max": 88.46198744835414
+            },
+            "left_skin_N": {
+              "min": 33.1740706606702,
+              "mean": 57.054873208858034,
+              "max": 88.47757314081741
+            },
+            "right_skin_N": {
+              "min": 33.566857745084526,
+              "mean": 57.05188475339241,
+              "max": 88.46198744835414
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.006566091152695,
+        "max_forward_tilt_deg": 100.02063080564717,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 1.9920000000006652,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.357958613133675,
+          "right_pad_N": 58.36345476333829,
+          "left_skin_N": 58.357958613133675,
+          "right_skin_N": 58.36345476333829,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.0568523454158234,
+          "forward_tilt_deg": 4.756472928172348,
+          "tilt_deg": 4.756494655734056,
+          "payload_local_z_m": -0.41058996900648026,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.0002987054979345203
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "offset_right",
+      "label": "右移",
+      "height_m": 0.23,
+      "dx_m": -0.01,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        -0.01,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.352000000000001,
+          "lift": 4.781999999999695,
+          "tip": 6.8779999999994645,
+          "mouth_crossing": 7.5283679308894556,
+          "emptied": 7.573999999999388,
+          "caught": null,
+          "upright": 11.792000000000607
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.0016627006110000466,
+            -0.6898574387920716
+          ],
+          "mouth_center_xy_m": [
+            -0.002132642089410521,
+            -0.5753021248335626
+          ],
+          "tray_target_xy_m": [
+            -0.0016627006110000466,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.59031281425662,
+          "right": 88.56804584627702
+        },
+        "peak_pad_N": {
+          "left": 88.59031281425662,
+          "right": 88.56804584627702
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 8.11799999999938,
+          "geom": "base_link/geom4",
+          "normal_N": 10.723840246860693
+        },
+        "post_exit_obstacle_peak_N": {
+          "base_link/geom4": 10.723840246860693,
+          "floor": 9.101041323020251
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 199,
+            "peak_left_skin_N": 61.132560700019745,
+            "peak_right_skin_N": 61.32338502318071,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.139685650629225,
+            "peak_right_skin_N": 61.33217360026893,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 76.4794633238795,
+            "peak_right_skin_N": 76.42819639864537,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.2199382199704,
+            "peak_right_skin_N": 33.636594451432764,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.59031281425662,
+            "peak_right_skin_N": 88.56804584627702,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 590,
+            "left_pad_N": {
+              "min": 57.49823366809138,
+              "mean": 58.52662926178543,
+              "max": 60.80695994042259
+            },
+            "right_pad_N": {
+              "min": 57.49533711393986,
+              "mean": 58.524157821367545,
+              "max": 60.81761946928438
+            },
+            "left_skin_N": {
+              "min": 57.49823366809138,
+              "mean": 58.52662926178543,
+              "max": 60.80695994042259
+            },
+            "right_skin_N": {
+              "min": 57.49533711393986,
+              "mean": 58.524157821367545,
+              "max": 60.81761946928438
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.226130776305222,
+              "mean": 53.85650512815447,
+              "max": 76.4794633238795
+            },
+            "right_pad_N": {
+              "min": 31.64018525536017,
+              "mean": 53.91334548868336,
+              "max": 76.42819639864537
+            },
+            "left_skin_N": {
+              "min": 31.226130776305222,
+              "mean": 53.85650512815447,
+              "max": 76.4794633238795
+            },
+            "right_skin_N": {
+              "min": 31.64018525536017,
+              "mean": 53.91334548868336,
+              "max": 76.42819639864537
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.527582126034318,
+              "mean": 32.67543669447263,
+              "max": 33.2199382199704
+            },
+            "right_pad_N": {
+              "min": 31.96113953810357,
+              "mean": 33.077899945384665,
+              "max": 33.636594451432764
+            },
+            "left_skin_N": {
+              "min": 31.527582126034318,
+              "mean": 32.67543669447263,
+              "max": 33.2199382199704
+            },
+            "right_skin_N": {
+              "min": 31.96113953810357,
+              "mean": 33.077899945384665,
+              "max": 33.636594451432764
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.136924051759046,
+              "mean": 57.0703944231447,
+              "max": 88.59031281425662
+            },
+            "right_pad_N": {
+              "min": 33.523682798212334,
+              "mean": 57.018564792243936,
+              "max": 88.56804584627702
+            },
+            "left_skin_N": {
+              "min": 33.136924051759046,
+              "mean": 57.0703944231447,
+              "max": 88.59031281425662
+            },
+            "right_skin_N": {
+              "min": 33.523682798212334,
+              "mean": 57.018564792243936,
+              "max": 88.56804584627702
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0068855191573647,
+        "max_forward_tilt_deg": 99.77801273885069,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 2.0080000000006706,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.36014294406654,
+          "right_pad_N": 58.32265645766904,
+          "left_skin_N": 58.36014294406654,
+          "right_skin_N": 58.32265645766904,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05750098739127896,
+          "forward_tilt_deg": 4.316694852348908,
+          "tilt_deg": 4.316918262602469,
+          "payload_local_z_m": -0.4936505650073283,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 6.56801120893649e-05
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "offset_far",
+      "label": "远离机器人",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": -0.015,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.495,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": false,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": false,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.729999999999701,
+          "tip": null,
+          "mouth_crossing": null,
+          "emptied": null,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": null,
+        "peak_skin_N": {
+          "left": 88.76021304446155,
+          "right": 88.73215022193891
+        },
+        "peak_pad_N": {
+          "left": 88.76021304446155,
+          "right": 88.73215022193891
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.20735371644059,
+            "peak_right_skin_N": 61.21701262280841,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.21364940944629,
+            "peak_right_skin_N": 61.226850743092996,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.06755404400536,
+            "peak_right_skin_N": 74.97036047157737,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.10064024501156,
+            "peak_right_skin_N": 33.610100644611634,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.76021304446155,
+            "peak_right_skin_N": 88.73215022193891,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 704,
+            "left_pad_N": {
+              "min": 57.498264817414956,
+              "mean": 58.59354896501692,
+              "max": 60.814862362707245
+            },
+            "right_pad_N": {
+              "min": 57.49738783708205,
+              "mean": 58.5928088391487,
+              "max": 60.81608776509254
+            },
+            "left_skin_N": {
+              "min": 57.498264817414956,
+              "mean": 58.59354896501692,
+              "max": 60.814862362707245
+            },
+            "right_skin_N": {
+              "min": 57.49738783708205,
+              "mean": 58.5928088391487,
+              "max": 60.81608776509254
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.26627154091763,
+              "mean": 53.822557373434734,
+              "max": 75.06755404400536
+            },
+            "right_pad_N": {
+              "min": 31.717547719306506,
+              "mean": 53.87861901964328,
+              "max": 74.97036047157737
+            },
+            "left_skin_N": {
+              "min": 31.26627154091763,
+              "mean": 53.822557373434734,
+              "max": 75.06755404400536
+            },
+            "right_skin_N": {
+              "min": 31.717547719306506,
+              "mean": 53.87861901964328,
+              "max": 74.97036047157737
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.56472190655385,
+              "mean": 32.70187901278268,
+              "max": 33.10064024501156
+            },
+            "right_pad_N": {
+              "min": 32.03572827591077,
+              "mean": 33.17240051527308,
+              "max": 33.610100644611634
+            },
+            "left_skin_N": {
+              "min": 31.56472190655385,
+              "mean": 32.70187901278268,
+              "max": 33.10064024501156
+            },
+            "right_skin_N": {
+              "min": 32.03572827591077,
+              "mean": 33.17240051527308,
+              "max": 33.610100644611634
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.1439599968177,
+              "mean": 56.83668014445406,
+              "max": 88.76021304446155
+            },
+            "right_pad_N": {
+              "min": 33.58266169919658,
+              "mean": 56.80752228905117,
+              "max": 88.73215022193891
+            },
+            "left_skin_N": {
+              "min": 33.1439599968177,
+              "mean": 56.83668014445406,
+              "max": 88.76021304446155
+            },
+            "right_skin_N": {
+              "min": 33.58266169919658,
+              "mean": 56.80752228905117,
+              "max": 88.73215022193891
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0155284844472723,
+        "max_forward_tilt_deg": 89.60139753812967,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.077423717678144,
+          "right_pad_N": 58.07527858444922,
+          "left_skin_N": 58.077423717678144,
+          "right_skin_N": 58.07527858444922,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.04726417841981079,
+          "forward_tilt_deg": -16.22621196199433,
+          "tilt_deg": 16.226328972889437,
+          "payload_local_z_m": 0.039610833589336356,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.00648950520634593
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "offset_near",
+      "label": "靠近机器人",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.015,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.46499999999999997,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.356000000000001,
+          "lift": 4.821999999999691,
+          "tip": 6.765999999999477,
+          "mouth_crossing": 7.43021343821902,
+          "emptied": 7.475999999999399,
+          "caught": null,
+          "upright": 11.23000000000042
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.0008467461942476401,
+            -0.7092328935052866
+          ],
+          "mouth_center_xy_m": [
+            -0.0011640931737187912,
+            -0.5946717188919824
+          ],
+          "tray_target_xy_m": [
+            -0.0008467461942476401,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 90.92563933197034,
+          "right": 90.8904781810627
+        },
+        "peak_pad_N": {
+          "left": 90.92563933197034,
+          "right": 90.8904781810627
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "left_lower_outside_1_s3",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 7.965999999999345,
+          "geom": "base_link/geom4",
+          "normal_N": 15.996035341300175
+        },
+        "post_exit_obstacle_peak_N": {
+          "base_link/geom4": 15.996035341300175,
+          "floor": 9.15728784459447
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 197,
+            "peak_left_skin_N": 59.90621304448683,
+            "peak_right_skin_N": 60.97057862679712,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 63.394088109329495,
+            "peak_right_skin_N": 62.16290315778495,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.60774462638459,
+            "peak_right_skin_N": 75.53388398411037,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 32.891403034947224,
+            "peak_right_skin_N": 33.32346389123524,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 90.92563933197034,
+            "peak_right_skin_N": 90.8904781810627,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 308,
+            "left_pad_N": {
+              "min": 57.94660296052225,
+              "mean": 58.56168226019592,
+              "max": 59.69279406649204
+            },
+            "right_pad_N": {
+              "min": 57.94827203520947,
+              "mean": 58.574779965024675,
+              "max": 59.69342812307096
+            },
+            "left_skin_N": {
+              "min": 57.94660296052225,
+              "mean": 58.56168226019592,
+              "max": 59.69279406649204
+            },
+            "right_skin_N": {
+              "min": 57.94827203520947,
+              "mean": 58.574779965024675,
+              "max": 59.69342812307096
+            }
+          },
+          "tip": {
+            "samples": 1954,
+            "left_pad_N": {
+              "min": 30.93729969899855,
+              "mean": 53.84235576775132,
+              "max": 75.60774462638459
+            },
+            "right_pad_N": {
+              "min": 31.546828218688994,
+              "mean": 53.90403100008849,
+              "max": 75.53388398411037
+            },
+            "left_skin_N": {
+              "min": 30.93729969899855,
+              "mean": 53.84235576775132,
+              "max": 75.60774462638459
+            },
+            "right_skin_N": {
+              "min": 31.546828218688994,
+              "mean": 53.90403100008849,
+              "max": 75.53388398411037
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.236536128245277,
+              "mean": 32.375729439309396,
+              "max": 32.891403034947224
+            },
+            "right_pad_N": {
+              "min": 31.129491443955867,
+              "mean": 32.68987892394683,
+              "max": 33.32346389123524
+            },
+            "left_skin_N": {
+              "min": 31.236536128245277,
+              "mean": 32.375729439309396,
+              "max": 32.891403034947224
+            },
+            "right_skin_N": {
+              "min": 31.129491443955867,
+              "mean": 32.68987892394683,
+              "max": 33.32346389123524
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 32.93653250882298,
+              "mean": 57.791564483747024,
+              "max": 90.92563933197034
+            },
+            "right_pad_N": {
+              "min": 33.36859766130479,
+              "mean": 58.580000408806185,
+              "max": 90.8904781810627
+            },
+            "left_skin_N": {
+              "min": 32.93653250882298,
+              "mean": 57.791564483747024,
+              "max": 90.92563933197034
+            },
+            "right_skin_N": {
+              "min": 33.36859766130479,
+              "mean": 58.580000408806185,
+              "max": 90.8904781810627
+            }
+          }
+        },
+        "max_clearance_gain_m": 0.9850895275051329,
+        "max_forward_tilt_deg": 100.85849018015918,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.2880000000000962,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.86784621052641,
+          "right_pad_N": 60.506980318872166,
+          "left_skin_N": 58.86784621052641,
+          "right_skin_N": 60.506980318872166,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.057742272901742164,
+          "forward_tilt_deg": -6.7190532409033885,
+          "tilt_deg": 6.736882431973147,
+          "payload_local_z_m": -0.9125459731331491,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.00028630603134031327
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "raised",
+      "label": "承桶台升高",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.02,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.6
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.376000000000001,
+          "lift": 4.785999999999695,
+          "tip": 6.527999999999503,
+          "mouth_crossing": 7.137536038061653,
+          "emptied": 7.171999999999432,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.003719499814882629,
+            -0.7228647157611235
+          ],
+          "mouth_center_xy_m": [
+            -0.004546130669461202,
+            -0.6083105619055394
+          ],
+          "tray_target_xy_m": [
+            -0.003719499814882629,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 89.02583271814845,
+          "right": 89.58217612145742
+        },
+        "peak_pad_N": {
+          "left": 89.02583271814845,
+          "right": 89.58217612145742
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "tip",
+          "time_s": 7.637999999999381,
+          "geom": "base_link/geom4",
+          "normal_N": 20.9699102152936
+        },
+        "post_exit_obstacle_peak_N": {
+          "base_link/geom4": 20.9699102152936,
+          "floor": 9.218355256130705
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 187,
+            "peak_left_skin_N": 59.65028960982528,
+            "peak_right_skin_N": 62.25503254381052,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 60.13127969670552,
+            "peak_right_skin_N": 60.05572977477081,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 76.94283513577012,
+            "peak_right_skin_N": 77.0939133512786,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.03142243820477,
+            "peak_right_skin_N": 33.56109235528844,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 89.02583271814845,
+            "peak_right_skin_N": 89.58217612145742,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 593,
+            "left_pad_N": {
+              "min": 57.6850445713424,
+              "mean": 58.78293239993115,
+              "max": 59.97335330877738
+            },
+            "right_pad_N": {
+              "min": 57.68705263392095,
+              "mean": 58.783686446455235,
+              "max": 59.972177097811965
+            },
+            "left_skin_N": {
+              "min": 57.6850445713424,
+              "mean": 58.78293239993115,
+              "max": 59.97335330877738
+            },
+            "right_skin_N": {
+              "min": 57.68705263392095,
+              "mean": 58.783686446455235,
+              "max": 59.972177097811965
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.143681309468956,
+              "mean": 54.18453155900542,
+              "max": 76.94283513577012
+            },
+            "right_pad_N": {
+              "min": 31.55897633658412,
+              "mean": 54.26198529031286,
+              "max": 77.0939133512786
+            },
+            "left_skin_N": {
+              "min": 31.143681309468956,
+              "mean": 54.18453155900542,
+              "max": 76.94283513577012
+            },
+            "right_skin_N": {
+              "min": 31.55897633658412,
+              "mean": 54.26198529031286,
+              "max": 77.0939133512786
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.464874522233828,
+              "mean": 32.607650428726714,
+              "max": 33.03142243820477
+            },
+            "right_pad_N": {
+              "min": 31.898195690895438,
+              "mean": 33.12694693291692,
+              "max": 33.56109235528844
+            },
+            "left_skin_N": {
+              "min": 31.464874522233828,
+              "mean": 32.607650428726714,
+              "max": 33.03142243820477
+            },
+            "right_skin_N": {
+              "min": 31.898195690895438,
+              "mean": 33.12694693291692,
+              "max": 33.56109235528844
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.07703904579723,
+              "mean": 56.972888196369794,
+              "max": 89.02583271814845
+            },
+            "right_pad_N": {
+              "min": 33.60799169999314,
+              "mean": 57.02165605519766,
+              "max": 89.58217612145742
+            },
+            "left_skin_N": {
+              "min": 33.07703904579723,
+              "mean": 56.972888196369794,
+              "max": 89.02583271814845
+            },
+            "right_skin_N": {
+              "min": 33.60799169999314,
+              "mean": 57.02165605519766,
+              "max": 89.58217612145742
+            }
+          }
+        },
+        "max_clearance_gain_m": 0.965908573541855,
+        "max_forward_tilt_deg": 111.61480339093686,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.191017982754644,
+          "right_pad_N": 58.18591950845325,
+          "left_skin_N": 58.191017982754644,
+          "right_skin_N": 58.18591950845325,
+          "mouth_over_tray": false,
+          "directed_at_tray": true,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.03315053919863775,
+          "forward_tilt_deg": 25.870189544121782,
+          "tilt_deg": 25.870247856706108,
+          "payload_local_z_m": -0.09089224283306441,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 5.744942352354561e-06
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "yaw",
+      "label": "桶身偏航",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 5.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": false,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": false,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.350000000000001,
+          "lift": 4.783999999999695,
+          "tip": null,
+          "mouth_crossing": null,
+          "emptied": null,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": null,
+        "peak_skin_N": {
+          "left": 88.97070437299155,
+          "right": 88.93523960405888
+        },
+        "peak_pad_N": {
+          "left": 88.97070437299155,
+          "right": 88.93523960405888
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 200,
+            "peak_left_skin_N": 65.95038517733344,
+            "peak_right_skin_N": 60.861064721216664,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 65.9500636217237,
+            "peak_right_skin_N": 60.99509317641321,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 77.11259174891902,
+            "peak_right_skin_N": 77.0108239248973,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 32.966818434746926,
+            "peak_right_skin_N": 33.524259463257245,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.97070437299155,
+            "peak_right_skin_N": 88.93523960405888,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 611,
+            "left_pad_N": {
+              "min": 62.04482609835282,
+              "mean": 62.76458352491311,
+              "max": 64.72079159220544
+            },
+            "right_pad_N": {
+              "min": 58.65525281843846,
+              "mean": 59.67782870401583,
+              "max": 60.99509317641321
+            },
+            "left_skin_N": {
+              "min": 62.04482609835282,
+              "mean": 62.76458352491311,
+              "max": 64.72079159220544
+            },
+            "right_skin_N": {
+              "min": 58.65525281843846,
+              "mean": 59.67782870401583,
+              "max": 60.99509317641321
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.037304674718303,
+              "mean": 54.68164989726853,
+              "max": 77.11259174891902
+            },
+            "right_pad_N": {
+              "min": 31.4309900733577,
+              "mean": 54.033937761363106,
+              "max": 77.0108239248973
+            },
+            "left_skin_N": {
+              "min": 31.037304674718303,
+              "mean": 54.68164989726853,
+              "max": 77.11259174891902
+            },
+            "right_skin_N": {
+              "min": 31.4309900733577,
+              "mean": 54.033937761363106,
+              "max": 77.0108239248973
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.33434125070532,
+              "mean": 32.49480185749965,
+              "max": 32.966818434746926
+            },
+            "right_pad_N": {
+              "min": 31.749144975825395,
+              "mean": 32.890169809067196,
+              "max": 33.524259463257245
+            },
+            "left_skin_N": {
+              "min": 31.33434125070532,
+              "mean": 32.49480185749965,
+              "max": 32.966818434746926
+            },
+            "right_skin_N": {
+              "min": 31.749144975825395,
+              "mean": 32.890169809067196,
+              "max": 33.524259463257245
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.00597096205673,
+              "mean": 57.13969273240628,
+              "max": 88.97070437299155
+            },
+            "right_pad_N": {
+              "min": 33.43254454343382,
+              "mean": 57.15061385687233,
+              "max": 88.93523960405888
+            },
+            "left_skin_N": {
+              "min": 33.00597096205673,
+              "mean": 57.13969273240628,
+              "max": 88.97070437299155
+            },
+            "right_skin_N": {
+              "min": 33.43254454343382,
+              "mean": 57.15061385687233,
+              "max": 88.93523960405888
+            }
+          }
+        },
+        "max_clearance_gain_m": 0.9972499866649126,
+        "max_forward_tilt_deg": 91.2361248802005,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.19805341682952,
+          "right_pad_N": 58.20024386504183,
+          "left_skin_N": 58.19805341682952,
+          "right_skin_N": 58.20024386504183,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.06221866831123901,
+          "forward_tilt_deg": 0.38203695933768694,
+          "tilt_deg": 0.3840488267512166,
+          "payload_local_z_m": 0.039599375248566326,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.013285145889315743
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "centered",
+      "label": "球从桶中央出发",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.0,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.775999999999696,
+          "tip": 6.92199999999946,
+          "mouth_crossing": 7.573695407283394,
+          "emptied": 7.621999999999383,
+          "caught": null,
+          "upright": 11.82800000000062
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.0010549069275300662,
+            -0.6821467976297556
+          ],
+          "mouth_center_xy_m": [
+            -0.001412816169928069,
+            -0.5675899175635606
+          ],
+          "tray_target_xy_m": [
+            -0.0010549069275300662,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.59114739193726,
+          "right": 88.57031234695876
+        },
+        "peak_pad_N": {
+          "left": 88.59114739193726,
+          "right": 88.57031234695876
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "tip",
+          "time_s": 7.655999999999379,
+          "geom": "r_link2/geom497",
+          "normal_N": 4.307679866943591
+        },
+        "post_exit_obstacle_peak_N": {
+          "r_link2/geom497": 4.307679866943591,
+          "floor": 23.400011750150778
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.22375694130495,
+            "peak_right_skin_N": 61.22094701003767,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22992122173998,
+            "peak_right_skin_N": 61.230909646468504,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 76.4873544141111,
+            "peak_right_skin_N": 76.43882203401621,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.18944395408367,
+            "peak_right_skin_N": 33.606894078264816,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.59114739193726,
+            "peak_right_skin_N": 88.57031234695876,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 612,
+            "left_pad_N": {
+              "min": 57.49133731754065,
+              "mean": 58.52669156618494,
+              "max": 60.7644208370894
+            },
+            "right_pad_N": {
+              "min": 57.49126057145954,
+              "mean": 58.526760142877414,
+              "max": 60.76281951741941
+            },
+            "left_skin_N": {
+              "min": 57.49133731754065,
+              "mean": 58.52669156618494,
+              "max": 60.7644208370894
+            },
+            "right_skin_N": {
+              "min": 57.49126057145954,
+              "mean": 58.526760142877414,
+              "max": 60.76281951741941
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.237377519332433,
+              "mean": 53.83079206768064,
+              "max": 76.4873544141111
+            },
+            "right_pad_N": {
+              "min": 31.653735373205073,
+              "mean": 53.89397100894284,
+              "max": 76.43882203401621
+            },
+            "left_skin_N": {
+              "min": 31.237377519332433,
+              "mean": 53.83079206768064,
+              "max": 76.4873544141111
+            },
+            "right_skin_N": {
+              "min": 31.653735373205073,
+              "mean": 53.89397100894284,
+              "max": 76.43882203401621
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.59573583387251,
+              "mean": 32.68354919596742,
+              "max": 33.18944395408367
+            },
+            "right_pad_N": {
+              "min": 32.032598479296986,
+              "mean": 33.08772612898314,
+              "max": 33.606894078264816
+            },
+            "left_skin_N": {
+              "min": 31.59573583387251,
+              "mean": 32.68354919596742,
+              "max": 33.18944395408367
+            },
+            "right_skin_N": {
+              "min": 32.032598479296986,
+              "mean": 33.08772612898314,
+              "max": 33.606894078264816
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.131930569382696,
+              "mean": 56.86226439827156,
+              "max": 88.59114739193726
+            },
+            "right_pad_N": {
+              "min": 33.52004509417209,
+              "mean": 56.83906891681194,
+              "max": 88.57031234695876
+            },
+            "left_skin_N": {
+              "min": 33.131930569382696,
+              "mean": 56.86226439827156,
+              "max": 88.59114739193726
+            },
+            "right_skin_N": {
+              "min": 33.52004509417209,
+              "mean": 56.83906891681194,
+              "max": 88.57031234695876
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0082508294189063,
+        "max_forward_tilt_deg": 98.86399135020008,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 1.9720000000006586,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.08535719563592,
+          "right_pad_N": 58.08360871016012,
+          "left_skin_N": 58.08535719563592,
+          "right_skin_N": 58.08360871016012,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.056991937931633485,
+          "forward_tilt_deg": 4.608389509439015,
+          "tilt_deg": 4.608462908558099,
+          "payload_local_z_m": -0.5560787210684526,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 7.678174584205858e-06
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "outer_payload",
+      "label": "球靠近桶侧壁",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.08,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": true,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": true,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.777999999999696,
+          "tip": 6.901999999999462,
+          "mouth_crossing": 7.576165377915366,
+          "emptied": 7.623999999999382,
+          "caught": 8.847999999999624,
+          "upright": 11.844000000000625
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.0013347678164390537,
+            -0.6856602265725239
+          ],
+          "mouth_center_xy_m": [
+            0.002006542639428388,
+            -0.5711019935530142
+          ],
+          "tray_target_xy_m": [
+            0.0013347678164390537,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.51456351686761,
+          "right": 88.49570082823904
+        },
+        "peak_pad_N": {
+          "left": 88.51456351686761,
+          "right": 88.49570082823904
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.22004896849219,
+            "peak_right_skin_N": 61.224490891310204,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22624024394512,
+            "peak_right_skin_N": 61.234449236464656,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 74.28412058047337,
+            "peak_right_skin_N": 74.18934349006109,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.202035420381975,
+            "peak_right_skin_N": 33.61548504288721,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.51456351686761,
+            "peak_right_skin_N": 88.49570082823904,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 603,
+            "left_pad_N": {
+              "min": 57.49057833004535,
+              "mean": 58.51260040382238,
+              "max": 60.86402965580021
+            },
+            "right_pad_N": {
+              "min": 57.489793124570284,
+              "mean": 58.51224828579019,
+              "max": 60.8722903412031
+            },
+            "left_skin_N": {
+              "min": 57.49057833004535,
+              "mean": 58.51260040382238,
+              "max": 60.86402965580021
+            },
+            "right_skin_N": {
+              "min": 57.489793124570284,
+              "mean": 58.51224828579019,
+              "max": 60.8722903412031
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.254162467722253,
+              "mean": 53.76111353606575,
+              "max": 74.28412058047337
+            },
+            "right_pad_N": {
+              "min": 31.66997650513267,
+              "mean": 53.812641994525734,
+              "max": 74.18934349006109
+            },
+            "left_skin_N": {
+              "min": 31.254162467722253,
+              "mean": 53.76111353606575,
+              "max": 74.28412058047337
+            },
+            "right_skin_N": {
+              "min": 31.66997650513267,
+              "mean": 53.812641994525734,
+              "max": 74.18934349006109
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.55262843269443,
+              "mean": 32.69895877355351,
+              "max": 33.202035420381975
+            },
+            "right_pad_N": {
+              "min": 31.988069692204505,
+              "mean": 33.103679856701234,
+              "max": 33.61548504288721
+            },
+            "left_skin_N": {
+              "min": 31.55262843269443,
+              "mean": 32.69895877355351,
+              "max": 33.202035420381975
+            },
+            "right_skin_N": {
+              "min": 31.988069692204505,
+              "mean": 33.103679856701234,
+              "max": 33.61548504288721
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.11819871058581,
+              "mean": 56.856773270776415,
+              "max": 88.51456351686761
+            },
+            "right_pad_N": {
+              "min": 33.496197720424085,
+              "mean": 56.8350501682384,
+              "max": 88.49570082823904
+            },
+            "left_skin_N": {
+              "min": 33.11819871058581,
+              "mean": 56.856773270776415,
+              "max": 88.51456351686761
+            },
+            "right_skin_N": {
+              "min": 33.496197720424085,
+              "mean": 56.8350501682384,
+              "max": 88.49570082823904
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.008258631733983,
+        "max_forward_tilt_deg": 98.98720441997934,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 5.102000000001704,
+        "final_upright_s": 1.9560000000006532,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.08504080310921,
+          "right_pad_N": 58.08388521647472,
+          "left_skin_N": 58.08504080310921,
+          "right_skin_N": 58.08388521647472,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.056647864340264364,
+          "forward_tilt_deg": 4.841024234628831,
+          "tilt_deg": 4.84104659874225,
+          "payload_local_z_m": -0.20378570061112053,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 2.8944218220776132e-12
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "heavy",
+      "label": "载荷加倍",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.08,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.781999999999695,
+          "tip": 7.01199999999945,
+          "mouth_crossing": 7.729063225857227,
+          "emptied": 7.789999999999364,
+          "caught": 9.061999999999696,
+          "upright": 11.718000000000583
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.003127532236175931,
+            -0.6682284864985338
+          ],
+          "mouth_center_xy_m": [
+            0.00460453570991098,
+            -0.5536790025209558
+          ],
+          "tray_target_xy_m": [
+            0.003127532236175931,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.45393981976004,
+          "right": 88.43509033393079
+        },
+        "peak_pad_N": {
+          "left": 88.45393981976004,
+          "right": 88.43509033393079
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 7.8499999999993575,
+          "geom": "r_link2/geom497",
+          "normal_N": 6.978454823011005
+        },
+        "post_exit_obstacle_peak_N": {
+          "r_link2/geom497": 6.978454823011005
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.2161192804606,
+            "peak_right_skin_N": 61.21538381388264,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22230877837404,
+            "peak_right_skin_N": 61.22532804560764,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 72.89191036967466,
+            "peak_right_skin_N": 72.77532565283438,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.14915097121435,
+            "peak_right_skin_N": 33.52584315448851,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.45393981976004,
+            "peak_right_skin_N": 88.43509033393079,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 563,
+            "left_pad_N": {
+              "min": 57.48801632960434,
+              "mean": 58.526062531780724,
+              "max": 60.68392997494284
+            },
+            "right_pad_N": {
+              "min": 57.48761315473146,
+              "mean": 58.52476651318255,
+              "max": 60.69330417918565
+            },
+            "left_skin_N": {
+              "min": 57.48801632960434,
+              "mean": 58.526062531780724,
+              "max": 60.68392997494284
+            },
+            "right_skin_N": {
+              "min": 57.48761315473146,
+              "mean": 58.52476651318255,
+              "max": 60.69330417918565
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.2391582257162,
+              "mean": 53.54434044166367,
+              "max": 72.89191036967466
+            },
+            "right_pad_N": {
+              "min": 31.69963558150863,
+              "mean": 53.5922755156015,
+              "max": 72.77532565283438
+            },
+            "left_skin_N": {
+              "min": 31.2391582257162,
+              "mean": 53.54434044166367,
+              "max": 72.89191036967466
+            },
+            "right_skin_N": {
+              "min": 31.69963558150863,
+              "mean": 53.5922755156015,
+              "max": 72.77532565283438
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.538708725153047,
+              "mean": 32.68949890127895,
+              "max": 33.14915097121435
+            },
+            "right_pad_N": {
+              "min": 32.02103538145698,
+              "mean": 33.095455818785595,
+              "max": 33.52584315448851
+            },
+            "left_skin_N": {
+              "min": 31.538708725153047,
+              "mean": 32.68949890127895,
+              "max": 33.14915097121435
+            },
+            "right_skin_N": {
+              "min": 32.02103538145698,
+              "mean": 33.095455818785595,
+              "max": 33.52584315448851
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.1693333742944,
+              "mean": 57.106711574664196,
+              "max": 88.45393981976004
+            },
+            "right_pad_N": {
+              "min": 33.55978139259306,
+              "mean": 56.91232160837271,
+              "max": 88.43509033393079
+            },
+            "left_skin_N": {
+              "min": 33.1693333742944,
+              "mean": 57.106711574664196,
+              "max": 88.45393981976004
+            },
+            "right_skin_N": {
+              "min": 33.55978139259306,
+              "mean": 56.91232160837271,
+              "max": 88.43509033393079
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.007406844162476,
+        "max_forward_tilt_deg": 96.41203862476291,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 4.888000000001632,
+        "final_upright_s": 2.0820000000006953,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.45406204992324,
+          "right_pad_N": 58.15992154703311,
+          "left_skin_N": 58.45406204992324,
+          "right_skin_N": 58.15992154703311,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05823886184603,
+          "forward_tilt_deg": 3.29575980190557,
+          "tilt_deg": 3.296617943651074,
+          "payload_local_z_m": -0.2091128529809109,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 3.430727809290504e-11
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "short_diagonal",
+      "label": "矮桶斜移",
+      "height_m": 0.19,
+      "dx_m": 0.01,
+      "dy_m": -0.01,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.01,
+        -0.49,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": false,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": false,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.352000000000001,
+          "lift": 4.7439999999997,
+          "tip": null,
+          "mouth_crossing": null,
+          "emptied": null,
+          "caught": null,
+          "upright": null
+        },
+        "tip_geometry": null,
+        "peak_skin_N": {
+          "left": 88.84736209069465,
+          "right": 88.80965872245113
+        },
+        "peak_pad_N": {
+          "left": 88.84736209069465,
+          "right": 88.80965872245113
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 199,
+            "peak_left_skin_N": 61.28401448479741,
+            "peak_right_skin_N": 61.15038176533097,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.28970915202363,
+            "peak_right_skin_N": 61.16122804809434,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 73.75067969106577,
+            "peak_right_skin_N": 73.64815163740023,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.08731596943312,
+            "peak_right_skin_N": 33.519642345732905,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.84736209069465,
+            "peak_right_skin_N": 88.80965872245113,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 655,
+            "left_pad_N": {
+              "min": 57.49559797523353,
+              "mean": 58.542757285463495,
+              "max": 60.875500569934225
+            },
+            "right_pad_N": {
+              "min": 57.4958778234572,
+              "mean": 58.54322501538115,
+              "max": 60.87045584202062
+            },
+            "left_skin_N": {
+              "min": 57.49559797523353,
+              "mean": 58.542757285463495,
+              "max": 60.875500569934225
+            },
+            "right_skin_N": {
+              "min": 57.4958778234572,
+              "mean": 58.54322501538115,
+              "max": 60.87045584202062
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.2604787462118,
+              "mean": 53.70842543499655,
+              "max": 73.75067969106577
+            },
+            "right_pad_N": {
+              "min": 31.776731870083278,
+              "mean": 53.76381961840417,
+              "max": 73.64815163740023
+            },
+            "left_skin_N": {
+              "min": 31.2604787462118,
+              "mean": 53.70842543499655,
+              "max": 73.75067969106577
+            },
+            "right_skin_N": {
+              "min": 31.776731870083278,
+              "mean": 53.76381961840417,
+              "max": 73.64815163740023
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.57323299495672,
+              "mean": 32.70482374640565,
+              "max": 33.08731596943312
+            },
+            "right_pad_N": {
+              "min": 32.071965315692154,
+              "mean": 33.16771492410095,
+              "max": 33.519642345732905
+            },
+            "left_skin_N": {
+              "min": 31.57323299495672,
+              "mean": 32.70482374640565,
+              "max": 33.08731596943312
+            },
+            "right_skin_N": {
+              "min": 32.071965315692154,
+              "mean": 33.16771492410095,
+              "max": 33.519642345732905
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.131413119522975,
+              "mean": 56.83388018675188,
+              "max": 88.84736209069465
+            },
+            "right_pad_N": {
+              "min": 33.56456197302945,
+              "mean": 56.79778178352004,
+              "max": 88.80965872245113
+            },
+            "left_skin_N": {
+              "min": 33.131413119522975,
+              "mean": 56.83388018675188,
+              "max": 88.84736209069465
+            },
+            "right_skin_N": {
+              "min": 33.56456197302945,
+              "mean": 56.79778178352004,
+              "max": 88.80965872245113
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0007724655539367,
+        "max_forward_tilt_deg": 87.16771939936773,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.077077749732986,
+          "right_pad_N": 58.07086183615698,
+          "left_skin_N": 58.077077749732986,
+          "right_skin_N": 58.07086183615698,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.048477242821701294,
+          "forward_tilt_deg": -15.543433796880342,
+          "tilt_deg": 15.5439816087735,
+          "payload_local_z_m": 0.039609846137867555,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 0.009969737454151079
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "tall_diagonal_yaw",
+      "label": "高桶斜移并偏航",
+      "height_m": 0.27,
+      "dx_m": -0.01,
+      "dy_m": 0.01,
+      "dz_m": 0.0,
+      "yaw_deg": -5.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        -0.01,
+        -0.47,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": false,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.358000000000001,
+          "lift": 4.809999999999692,
+          "tip": 6.771999999999476,
+          "mouth_crossing": 7.464022365054578,
+          "emptied": 7.499999999999396,
+          "caught": null,
+          "upright": 12.346000000000792
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.006319185653456233,
+            -0.6896829376814848
+          ],
+          "mouth_center_xy_m": [
+            0.00813532481548236,
+            -0.5552109740452311
+          ],
+          "tray_target_xy_m": [
+            0.006319185653456233,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.67956876581363,
+          "right": 88.35340587391875
+        },
+        "peak_pad_N": {
+          "left": 88.67956876581363,
+          "right": 88.35340587391875
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 7.957999999999346,
+          "geom": "body_base_link/geom22",
+          "normal_N": 6.240426538454357
+        },
+        "post_exit_obstacle_peak_N": {
+          "body_base_link/geom22": 6.240426538454357,
+          "base_link/geom4": 16.899362171733433,
+          "stand": 2.794417597635755,
+          "floor": 7.328175219818392
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 196,
+            "peak_left_skin_N": 60.47177024840709,
+            "peak_right_skin_N": 60.27942792935882,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 60.48009207356098,
+            "peak_right_skin_N": 61.219962568437744,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.49534984736803,
+            "peak_right_skin_N": 75.47158969477253,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.417425362766494,
+            "peak_right_skin_N": 33.84452988613824,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.67956876581363,
+            "peak_right_skin_N": 88.35340587391875,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 530,
+            "left_pad_N": {
+              "min": 58.1802745765694,
+              "mean": 59.1102478451969,
+              "max": 60.17716564972436
+            },
+            "right_pad_N": {
+              "min": 58.192371902822075,
+              "mean": 59.871739776440144,
+              "max": 61.219962568437744
+            },
+            "left_skin_N": {
+              "min": 58.1802745765694,
+              "mean": 59.1102478451969,
+              "max": 60.17716564972436
+            },
+            "right_skin_N": {
+              "min": 58.192371902822075,
+              "mean": 59.871739776440144,
+              "max": 61.219962568437744
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.62940778322893,
+              "mean": 53.42721522260811,
+              "max": 75.49534984736803
+            },
+            "right_pad_N": {
+              "min": 32.08766623766063,
+              "mean": 53.8621708605867,
+              "max": 75.47158969477253
+            },
+            "left_skin_N": {
+              "min": 31.62940778322893,
+              "mean": 53.42721522260811,
+              "max": 75.49534984736803
+            },
+            "right_skin_N": {
+              "min": 32.08766623766063,
+              "mean": 53.8621708605867,
+              "max": 75.47158969477253
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.940069471036423,
+              "mean": 33.033150794811164,
+              "max": 33.417425362766494
+            },
+            "right_pad_N": {
+              "min": 32.41414180265033,
+              "mean": 33.47711413977399,
+              "max": 33.84452988613824
+            },
+            "left_skin_N": {
+              "min": 31.940069471036423,
+              "mean": 33.033150794811164,
+              "max": 33.417425362766494
+            },
+            "right_skin_N": {
+              "min": 32.41414180265033,
+              "mean": 33.47711413977399,
+              "max": 33.84452988613824
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.460487696574496,
+              "mean": 57.25031861264936,
+              "max": 88.67956876581363
+            },
+            "right_pad_N": {
+              "min": 33.88868695947902,
+              "mean": 57.210472544977094,
+              "max": 88.35340587391875
+            },
+            "left_skin_N": {
+              "min": 33.460487696574496,
+              "mean": 57.25031861264936,
+              "max": 88.67956876581363
+            },
+            "right_skin_N": {
+              "min": 33.88868695947902,
+              "mean": 57.210472544977094,
+              "max": 88.35340587391875
+            }
+          }
+        },
+        "max_clearance_gain_m": 0.9890902407133321,
+        "max_forward_tilt_deg": 104.47223592105533,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 0.0,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.6641476454113,
+          "right_pad_N": 58.67327738281397,
+          "left_skin_N": 58.6641476454113,
+          "right_skin_N": 58.67327738281397,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.04764476798801276,
+          "forward_tilt_deg": 9.496815140116183,
+          "tilt_deg": 9.496817621958007,
+          "payload_local_z_m": -0.5634162288952849,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 1.0866757775762168e-05
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "height_minus_2",
+      "label": "桶高减少 2 mm",
+      "height_m": 0.228,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": true,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": true,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.777999999999696,
+          "tip": 6.92199999999946,
+          "mouth_crossing": 7.591893267398814,
+          "emptied": 7.64199999999938,
+          "caught": 9.049999999999692,
+          "upright": 11.80200000000061
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.0007936021835343015,
+            -0.6830122011126079
+          ],
+          "mouth_center_xy_m": [
+            0.0012410671957526292,
+            -0.5694535748195592
+          ],
+          "tray_target_xy_m": [
+            0.0007936021835343015,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.55906043109155,
+          "right": 88.53906414750232
+        },
+        "peak_pad_N": {
+          "left": 88.55906043109155,
+          "right": 88.53906414750232
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.220903249099294,
+            "peak_right_skin_N": 61.22366196906072,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22708714998685,
+            "peak_right_skin_N": 61.23361916412351,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.00303365012675,
+            "peak_right_skin_N": 74.91742332036583,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.22073469730882,
+            "peak_right_skin_N": 33.63990665199745,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.55906043109155,
+            "peak_right_skin_N": 88.53906414750232,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 604,
+            "left_pad_N": {
+              "min": 57.49274913852762,
+              "mean": 58.51721416469637,
+              "max": 60.69611627918345
+            },
+            "right_pad_N": {
+              "min": 57.49220743229882,
+              "mean": 58.51691818158586,
+              "max": 60.6992855637822
+            },
+            "left_skin_N": {
+              "min": 57.49274913852762,
+              "mean": 58.51721416469637,
+              "max": 60.69611627918345
+            },
+            "right_skin_N": {
+              "min": 57.49220743229882,
+              "mean": 58.51691818158586,
+              "max": 60.6992855637822
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.24819729135981,
+              "mean": 53.817088780309334,
+              "max": 75.00303365012675
+            },
+            "right_pad_N": {
+              "min": 31.663944676072617,
+              "mean": 53.87143517723258,
+              "max": 74.91742332036583
+            },
+            "left_skin_N": {
+              "min": 31.24819729135981,
+              "mean": 53.817088780309334,
+              "max": 75.00303365012675
+            },
+            "right_skin_N": {
+              "min": 31.663944676072617,
+              "mean": 53.87143517723258,
+              "max": 74.91742332036583
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.546409424284054,
+              "mean": 32.694342647889286,
+              "max": 33.22073469730882
+            },
+            "right_pad_N": {
+              "min": 31.981765605921385,
+              "mean": 33.09891107913887,
+              "max": 33.63990665199745
+            },
+            "left_skin_N": {
+              "min": 31.546409424284054,
+              "mean": 32.694342647889286,
+              "max": 33.22073469730882
+            },
+            "right_skin_N": {
+              "min": 31.981765605921385,
+              "mean": 33.09891107913887,
+              "max": 33.63990665199745
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.14303817858262,
+              "mean": 56.86008666758755,
+              "max": 88.55906043109155
+            },
+            "right_pad_N": {
+              "min": 33.53158198131944,
+              "mean": 56.83754886519037,
+              "max": 88.53906414750232
+            },
+            "left_skin_N": {
+              "min": 33.14303817858262,
+              "mean": 56.86008666758755,
+              "max": 88.55906043109155
+            },
+            "right_skin_N": {
+              "min": 33.53158198131944,
+              "mean": 56.83754886519037,
+              "max": 88.53906414750232
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0082816736781202,
+        "max_forward_tilt_deg": 98.60766525323226,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 4.900000000001636,
+        "final_upright_s": 1.9980000000006672,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.0851535163995,
+          "right_pad_N": 58.0836515678226,
+          "left_skin_N": 58.0851535163995,
+          "right_skin_N": 58.0836515678226,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.057680890969252,
+          "forward_tilt_deg": 4.155236233150243,
+          "tilt_deg": 4.155294884888031,
+          "payload_local_z_m": -0.20629352031707604,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 5.694837303460186e-12
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "height_plus_2",
+      "label": "桶高增加 2 mm",
+      "height_m": 0.232,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": false,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": false,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.777999999999696,
+          "tip": 6.889999999999463,
+          "mouth_crossing": 7.556958015316308,
+          "emptied": 7.603999999999385,
+          "caught": null,
+          "upright": 11.880000000000637
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.00035093338717902847,
+            -0.6867029053047133
+          ],
+          "mouth_center_xy_m": [
+            0.0006013965656501434,
+            -0.5711472562586176
+          ],
+          "tray_target_xy_m": [
+            0.00035093338717902847,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.51637494334837,
+          "right": 88.49741706210106
+        },
+        "peak_pad_N": {
+          "left": 88.51637494334837,
+          "right": 88.49741706210106
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 8.157999999999394,
+          "geom": "base_link/geom4",
+          "normal_N": 9.65935294202188
+        },
+        "post_exit_obstacle_peak_N": {
+          "base_link/geom4": 9.65935294202188,
+          "floor": 9.193954888336851
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.22087886011168,
+            "peak_right_skin_N": 61.22370260350933,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22706197657048,
+            "peak_right_skin_N": 61.233657578979745,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.00308709650997,
+            "peak_right_skin_N": 74.91696112982545,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.17077497516771,
+            "peak_right_skin_N": 33.57538769774772,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.51637494334837,
+            "peak_right_skin_N": 88.49741706210106,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 604,
+            "left_pad_N": {
+              "min": 57.49241000759501,
+              "mean": 58.51525479866311,
+              "max": 60.69578848444182
+            },
+            "right_pad_N": {
+              "min": 57.492058371757864,
+              "mean": 58.51488480120009,
+              "max": 60.69909761270998
+            },
+            "left_skin_N": {
+              "min": 57.49241000759501,
+              "mean": 58.51525479866311,
+              "max": 60.69578848444182
+            },
+            "right_skin_N": {
+              "min": 57.492058371757864,
+              "mean": 58.51488480120009,
+              "max": 60.69909761270998
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.247769432789042,
+              "mean": 53.81741804239003,
+              "max": 75.00308709650997
+            },
+            "right_pad_N": {
+              "min": 31.66357429096717,
+              "mean": 53.87146947026291,
+              "max": 74.91696112982545
+            },
+            "left_skin_N": {
+              "min": 31.247769432789042,
+              "mean": 53.81741804239003,
+              "max": 75.00308709650997
+            },
+            "right_skin_N": {
+              "min": 31.66357429096717,
+              "mean": 53.87146947026291,
+              "max": 74.91696112982545
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.5471212650931,
+              "mean": 32.69359438190492,
+              "max": 33.17077497516771
+            },
+            "right_pad_N": {
+              "min": 31.982540767833253,
+              "mean": 33.09782825997817,
+              "max": 33.57538769774772
+            },
+            "left_skin_N": {
+              "min": 31.5471212650931,
+              "mean": 32.69359438190492,
+              "max": 33.17077497516771
+            },
+            "right_skin_N": {
+              "min": 31.982540767833253,
+              "mean": 33.09782825997817,
+              "max": 33.57538769774772
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.07641473956886,
+              "mean": 56.85663313693464,
+              "max": 88.51637494334837
+            },
+            "right_pad_N": {
+              "min": 33.44297575939925,
+              "mean": 56.83479605110773,
+              "max": 88.49741706210106
+            },
+            "left_skin_N": {
+              "min": 33.07641473956886,
+              "mean": 56.85663313693464,
+              "max": 88.51637494334837
+            },
+            "right_skin_N": {
+              "min": 33.44297575939925,
+              "mean": 56.83479605110773,
+              "max": 88.49741706210106
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.008257280990832,
+        "max_forward_tilt_deg": 99.40471477402893,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 0.0,
+        "final_upright_s": 1.9200000000006412,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.08513575404381,
+          "right_pad_N": 58.083957664212186,
+          "left_skin_N": 58.08513575404381,
+          "right_skin_N": 58.083957664212186,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05573420122863293,
+          "forward_tilt_deg": 5.439115565997927,
+          "tilt_deg": 5.4391344501466365,
+          "payload_local_z_m": -0.47138489462559297,
+          "payload_in_tray": false,
+          "payload_speed_m_s": 5.457146574978763e-05
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "x_minus_2",
+      "label": "小幅横移",
+      "height_m": 0.23,
+      "dx_m": -0.002,
+      "dy_m": 0.0,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        -0.002,
+        -0.48,
+        0.58
+      ],
+      "result": {
+        "success": true,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": true,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.350000000000001,
+          "lift": 4.777999999999696,
+          "tip": 6.893999999999463,
+          "mouth_crossing": 7.553923294795959,
+          "emptied": 7.601999999999385,
+          "caught": 9.063999999999696,
+          "upright": 11.822000000000617
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            -0.0004091695215405482,
+            -0.6868269560476423
+          ],
+          "mouth_center_xy_m": [
+            -0.0004644308606140978,
+            -0.5722667738353626
+          ],
+          "tray_target_xy_m": [
+            -0.0004091695215405482,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.554815424279,
+          "right": 88.53477026657082
+        },
+        "peak_pad_N": {
+          "left": 88.554815424279,
+          "right": 88.53477026657082
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": null,
+        "post_exit_obstacle_peak_N": {},
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 200,
+            "peak_left_skin_N": 61.180552638223546,
+            "peak_right_skin_N": 61.265439337067406,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.18688882136827,
+            "peak_right_skin_N": 61.275210767082584,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.97708199938542,
+            "peak_right_skin_N": 75.90782441981814,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.22515794198936,
+            "peak_right_skin_N": 33.64107051546134,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.554815424279,
+            "peak_right_skin_N": 88.53477026657082,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 599,
+            "left_pad_N": {
+              "min": 57.492036447004146,
+              "mean": 58.51410079336827,
+              "max": 60.7477539228577
+            },
+            "right_pad_N": {
+              "min": 57.49090407527451,
+              "mean": 58.51353265613077,
+              "max": 60.7582780466153
+            },
+            "left_skin_N": {
+              "min": 57.492036447004146,
+              "mean": 58.51410079336827,
+              "max": 60.7477539228577
+            },
+            "right_skin_N": {
+              "min": 57.49090407527451,
+              "mean": 58.51353265613077,
+              "max": 60.7582780466153
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.240764332882332,
+              "mean": 53.865463145297255,
+              "max": 75.97708199938542
+            },
+            "right_pad_N": {
+              "min": 31.656007138938442,
+              "mean": 53.920940679241006,
+              "max": 75.90782441981814
+            },
+            "left_skin_N": {
+              "min": 31.240764332882332,
+              "mean": 53.865463145297255,
+              "max": 75.97708199938542
+            },
+            "right_skin_N": {
+              "min": 31.656007138938442,
+              "mean": 53.920940679241006,
+              "max": 75.90782441981814
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.539484576269956,
+              "mean": 32.687097496479744,
+              "max": 33.22515794198936
+            },
+            "right_pad_N": {
+              "min": 31.974266034151505,
+              "mean": 33.09080177773209,
+              "max": 33.64107051546134
+            },
+            "left_skin_N": {
+              "min": 31.539484576269956,
+              "mean": 32.687097496479744,
+              "max": 33.22515794198936
+            },
+            "right_skin_N": {
+              "min": 31.974266034151505,
+              "mean": 33.09080177773209,
+              "max": 33.64107051546134
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.14672540955747,
+              "mean": 57.08557653288187,
+              "max": 88.554815424279
+            },
+            "right_pad_N": {
+              "min": 33.53582210552093,
+              "mean": 56.879003644552725,
+              "max": 88.53477026657082
+            },
+            "left_skin_N": {
+              "min": 33.14672540955747,
+              "mean": 57.08557653288187,
+              "max": 88.554815424279
+            },
+            "right_skin_N": {
+              "min": 33.53582210552093,
+              "mean": 56.879003644552725,
+              "max": 88.53477026657082
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.007933655277864,
+        "max_forward_tilt_deg": 99.32619226835985,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 4.886000000001632,
+        "final_upright_s": 1.9780000000006606,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.4789423755168,
+          "right_pad_N": 58.16010831361749,
+          "left_skin_N": 58.4789423755168,
+          "right_skin_N": 58.16010831361749,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.057034170080967006,
+          "forward_tilt_deg": 4.556026122212705,
+          "tilt_deg": 4.556849670643073,
+          "payload_local_z_m": -0.2015633283794102,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 7.558413008119537e-13
+        },
+        "status": "finished"
+      }
+    },
+    {
+      "id": "y_minus_2",
+      "label": "小幅纵移",
+      "height_m": 0.23,
+      "dx_m": 0.0,
+      "dy_m": -0.002,
+      "dz_m": 0.0,
+      "yaw_deg": 0.0,
+      "payload_x_m": 0.065,
+      "payload_mass_kg": 0.04,
+      "initial_bin_world_m": [
+        0.0,
+        -0.482,
+        0.58
+      ],
+      "result": {
+        "success": false,
+        "checks": {
+          "started_inside": true,
+          "bilateral_grasp": true,
+          "hands_clear_throughout": true,
+          "no_other_robot_load": true,
+          "no_forearm_cover_load": true,
+          "lifted": true,
+          "forward_tip": true,
+          "stayed_airborne": true,
+          "retained_grip": true,
+          "exited_through_mouth": true,
+          "payload_off_floor": true,
+          "payload_only_receiver_after_exit": false,
+          "settled_in_receiver": true,
+          "returned_upright": true,
+          "numerical_stability": true
+        },
+        "events_s": {
+          "grasp": 1.348000000000001,
+          "lift": 4.769999999999697,
+          "tip": 6.961999999999455,
+          "mouth_crossing": 7.64576465322689,
+          "emptied": 7.697999999999374,
+          "caught": 8.80599999999961,
+          "upright": 11.776000000000602
+        },
+        "tip_geometry": {
+          "bin_center_xy_m": [
+            0.0012671445656628469,
+            -0.674844762396458
+          ],
+          "mouth_center_xy_m": [
+            0.001929656064663415,
+            -0.5602892748067186
+          ],
+          "tray_target_xy_m": [
+            0.0012671445656628469,
+            -0.35291999999999996
+          ],
+          "mouth_over_tray": false
+        },
+        "peak_skin_N": {
+          "left": 88.52440962827701,
+          "right": 88.50572722430482
+        },
+        "peak_pad_N": {
+          "left": 88.52440962827701,
+          "right": 88.50572722430482
+        },
+        "active_forearm_boards": [
+          "left_lower_outside_1_s1",
+          "left_lower_outside_1_s2",
+          "right_lower_outside_1_s1",
+          "right_lower_outside_1_s2"
+        ],
+        "peak_forearm_cover_by_geom_N": {},
+        "peak_forearm_cover_total_N": 0.0,
+        "first_cover_load": null,
+        "first_payload_obstacle": {
+          "phase": "hold",
+          "time_s": 7.777999999999365,
+          "geom": "r_link2/geom497",
+          "normal_N": 2.637123913064021
+        },
+        "post_exit_obstacle_peak_N": {
+          "r_link2/geom497": 2.637123913064021
+        },
+        "peak_other_robot_by_geom_N": {},
+        "peak_hand_by_pair_N": {},
+        "first_hand_contact": null,
+        "first_other_load": null,
+        "contact_by_phase": {
+          "settle": {
+            "samples": 250,
+            "bilateral_samples": 0,
+            "peak_left_skin_N": 0.0,
+            "peak_right_skin_N": 0.0,
+            "hand_contact_samples": 0
+          },
+          "grasp": {
+            "samples": 600,
+            "bilateral_samples": 201,
+            "peak_left_skin_N": 61.21894148968379,
+            "peak_right_skin_N": 61.222505974198505,
+            "hand_contact_samples": 0
+          },
+          "lift": {
+            "samples": 1000,
+            "bilateral_samples": 1000,
+            "peak_left_skin_N": 61.22512923267056,
+            "peak_right_skin_N": 61.23246015245659,
+            "hand_contact_samples": 0
+          },
+          "tip": {
+            "samples": 2000,
+            "bilateral_samples": 2000,
+            "peak_left_skin_N": 75.01608028604335,
+            "peak_right_skin_N": 74.92924887778427,
+            "hand_contact_samples": 0
+          },
+          "hold": {
+            "samples": 500,
+            "bilateral_samples": 500,
+            "peak_left_skin_N": 33.206623708712236,
+            "peak_right_skin_N": 33.6210055670178,
+            "hand_contact_samples": 0
+          },
+          "return": {
+            "samples": 2500,
+            "bilateral_samples": 2500,
+            "peak_left_skin_N": 88.52440962827701,
+            "peak_right_skin_N": 88.50572722430482,
+            "hand_contact_samples": 0
+          }
+        },
+        "airborne_loads_by_phase": {
+          "lift": {
+            "samples": 618,
+            "left_pad_N": {
+              "min": 57.49038254363618,
+              "mean": 58.51540083904146,
+              "max": 60.72693059652856
+            },
+            "right_pad_N": {
+              "min": 57.48959366728238,
+              "mean": 58.515053058545625,
+              "max": 60.729058013375635
+            },
+            "left_skin_N": {
+              "min": 57.49038254363618,
+              "mean": 58.51540083904146,
+              "max": 60.72693059652856
+            },
+            "right_skin_N": {
+              "min": 57.48959366728238,
+              "mean": 58.515053058545625,
+              "max": 60.729058013375635
+            }
+          },
+          "tip": {
+            "samples": 2000,
+            "left_pad_N": {
+              "min": 31.241978625080755,
+              "mean": 53.81826016555794,
+              "max": 75.01608028604335
+            },
+            "right_pad_N": {
+              "min": 31.681450696547543,
+              "mean": 53.87297242900387,
+              "max": 74.92924887778427
+            },
+            "left_skin_N": {
+              "min": 31.241978625080755,
+              "mean": 53.81826016555794,
+              "max": 75.01608028604335
+            },
+            "right_skin_N": {
+              "min": 31.681450696547543,
+              "mean": 53.87297242900387,
+              "max": 74.92924887778427
+            }
+          },
+          "hold": {
+            "samples": 500,
+            "left_pad_N": {
+              "min": 31.54560086644492,
+              "mean": 32.68878557966187,
+              "max": 33.206623708712236
+            },
+            "right_pad_N": {
+              "min": 31.98102548768057,
+              "mean": 33.093003736962835,
+              "max": 33.6210055670178
+            },
+            "left_skin_N": {
+              "min": 31.54560086644492,
+              "mean": 32.68878557966187,
+              "max": 33.206623708712236
+            },
+            "right_skin_N": {
+              "min": 31.98102548768057,
+              "mean": 33.093003736962835,
+              "max": 33.6210055670178
+            }
+          },
+          "return": {
+            "samples": 2500,
+            "left_pad_N": {
+              "min": 33.09842838516115,
+              "mean": 56.85618562605725,
+              "max": 88.52440962827701
+            },
+            "right_pad_N": {
+              "min": 33.47208960940867,
+              "mean": 56.83410171515347,
+              "max": 88.50572722430482
+            },
+            "left_skin_N": {
+              "min": 33.09842838516115,
+              "mean": 56.85618562605725,
+              "max": 88.52440962827701
+            },
+            "right_skin_N": {
+              "min": 33.47208960940867,
+              "mean": 56.83410171515347,
+              "max": 88.50572722430482
+            }
+          }
+        },
+        "max_clearance_gain_m": 1.0104277303225149,
+        "max_forward_tilt_deg": 97.88183102184276,
+        "longest_bilateral_contact_loss_s": 0.0,
+        "receiver_settled_s": 5.144000000001718,
+        "final_upright_s": 2.024000000000676,
+        "final": {
+          "time_s": 13.700000000001245,
+          "phase": "return",
+          "left_contact": true,
+          "right_contact": true,
+          "left_pad_N": 58.085479850759235,
+          "right_pad_N": 58.08417924948156,
+          "left_skin_N": 58.085479850759235,
+          "right_skin_N": 58.08417924948156,
+          "mouth_over_tray": false,
+          "directed_at_tray": false,
+          "forearm_cover_N": 0,
+          "other_robot_N": 0,
+          "hand_contact": false,
+          "hand_contact_N": 0,
+          "support_contact": false,
+          "clearance_gain_m": 0.05990975296501233,
+          "forward_tilt_deg": 2.8627586128056772,
+          "tilt_deg": 2.8628307645474336,
+          "payload_local_z_m": -0.21292929071201425,
+          "payload_in_tray": true,
+          "payload_speed_m_s": 1.765084521894584e-12
+        },
+        "status": "finished"
+      }
+    }
+  ],
+  "passed": 4,
+  "total": 18
+}

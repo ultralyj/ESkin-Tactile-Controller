@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>v1.2 举箱与放箱对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11202b;color:#edf3f6;font:16px/1.5 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1600px;margin:auto;padding:20px}header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}h1{font-size:clamp(22px,3vw,32px);margin:0}p{color:#adc0cd;margin:4px 0 12px}section{background:#192c38;border:1px solid #364e5d;border-radius:6px;max-width:1146px;margin:12px auto;overflow:hidden}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px}select,button{font:inherit;background:#243a48;color:#f5f7f8;border:1px solid #66808f;border-radius:4px;padding:4px 8px}button{cursor:pointer}a{color:#8ae0ce;text-decoration:underline}img{display:block;width:100%;height:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid section{width:100%}@media(max-width:1100px){.grid{display:block}}@media(max-width:700px){main{padding:8px}.bar{gap:4px}select{max-width:100%}}
+</style><main><header><h1>举箱与放箱对比</h1><span>MuJoCo · v1.2</span></header>
+<p>两栏可分别选择工况。Δx、Δy 相对标称箱心 (0, −2.00) m，播放速度均为 2 倍。</p><button id="restart">从头播放两组</button><div class="grid" id="grid"></div></main>
+<script>
+const cases=[{"src": "01_H70_X+0_Y+0.gif", "label": "01 · 开发 · 高 70 cm · Δx +0 cm · Δy +0 cm"}, {"src": "02_H70_X+30_Y+25.gif", "label": "02 · 开发 · 高 70 cm · Δx +30 cm · Δy +25 cm"}, {"src": "03_H70_X-30_Y-30.gif", "label": "03 · 开发 · 高 70 cm · Δx -30 cm · Δy -30 cm"}, {"src": "04_H60_X+0_Y+0.gif", "label": "04 · 开发 · 高 60 cm · Δx +0 cm · Δy +0 cm"}, {"src": "05_H80_X+0_Y+0.gif", "label": "05 · 开发 · 高 80 cm · Δx +0 cm · Δy +0 cm"}, {"src": "06_H60_X+30_Y-30.gif", "label": "06 · 开发 · 高 60 cm · Δx +30 cm · Δy -30 cm"}, {"src": "07_H80_X-30_Y+25.gif", "label": "07 · 开发 · 高 80 cm · Δx -30 cm · Δy +25 cm"}, {"src": "08_H70_X-24_Y+18.gif", "label": "08 · 预留测试 · 高 70 cm · Δx -24 cm · Δy +18 cm"}, {"src": "09_H70_X+22_Y-20.gif", "label": "09 · 预留测试 · 高 70 cm · Δx +22 cm · Δy -20 cm"}, {"src": "10_H63_X+0_Y+0.gif", "label": "10 · 预留测试 · 高 63 cm · Δx +0 cm · Δy +0 cm"}, {"src": "11_H77_X+0_Y+0.gif", "label": "11 · 预留测试 · 高 77 cm · Δx +0 cm · Δy +0 cm"}, {"src": "12_H63_X+24_Y+20.gif", "label": "12 · 预留测试 · 高 63 cm · Δx +24 cm · Δy +20 cm"}, {"src": "13_H77_X-27_Y-18.gif", "label": "13 · 预留测试 · 高 77 cm · Δx -27 cm · Δy -18 cm"}, {"src": "14_H60_X-18_Y+22.gif", "label": "14 · 预留测试 · 高 60 cm · Δx -18 cm · Δy +22 cm"}, {"src": "15_H80_X+26_Y-24.gif", "label": "15 · 预留测试 · 高 80 cm · Δx +26 cm · Δy -24 cm"}];
+const panels=[];
+function update(p,stamp){const c=cases[p.select.selectedIndex];p.img.alt=c.label+"，正视、侧视和俯视";p.img.src=c.src+(stamp?"?replay="+stamp:"");p.link.href=c.src;}
+for(const [label,initial] of [["工况 A",3],["工况 B",4]]){
+  const section=document.createElement("section");const bar=document.createElement("div");bar.className="bar";
+  const caption=document.createElement("label");caption.textContent=label+" ";const select=document.createElement("select");
+  for(const c of cases){select.add(new Option(c.label,c.src));}select.selectedIndex=initial;caption.append(select);
+  const link=document.createElement("a");link.textContent="打开 GIF";link.target="_blank";link.rel="noopener";
+  const img=document.createElement("img");img.width=1144;img.height=499;
+  bar.append(caption,link);section.append(bar,img);document.getElementById("grid").append(section);
+  const p={select,img,link};panels.push(p);select.onchange=()=>update(p,Date.now());update(p,0);
+}
+document.getElementById("restart").onclick=()=>{const t=Date.now();for(const p of panels)update(p,t)};
+</script></html>

@@ -1,0 +1,74 @@
+{
+  "method": "cross_entropy_episodic_policy_search",
+  "seed": 42,
+  "parameters": {
+    "closure_overtravel_m": 0.01690205738210846,
+    "lift_forward_offset_m": -0.1831759380776512,
+    "lift_extra_closure_m": 0.009455246608180676
+  },
+  "generation": 3,
+  "train_cases": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.035,
+      0.025,
+      0.025
+    ],
+    [
+      -0.035,
+      -0.025,
+      -0.025
+    ]
+  ],
+  "train_results": [
+    {
+      "success": true,
+      "reward": 6.979353321116392,
+      "final_bottom_m": 0.11562558240588966,
+      "max_bottom_m": 0.14159841262427425,
+      "final_bilateral": true,
+      "final_hold_s": 2.12,
+      "max_hold_s": 2.12,
+      "peak_side_force_N": 35.48751799212988,
+      "hold_mean_side_force_N": 35.36461864410855,
+      "bilateral_skin_fraction": 1.0,
+      "proximity_confirmed": true,
+      "lift_start_s": 1.2
+    },
+    {
+      "success": true,
+      "reward": 6.982792455768981,
+      "final_bottom_m": 0.11548930424246484,
+      "max_bottom_m": 0.1414335180296401,
+      "final_bilateral": true,
+      "final_hold_s": 2.16,
+      "max_hold_s": 2.16,
+      "peak_side_force_N": 35.532064757929106,
+      "hold_mean_side_force_N": 35.48561130417318,
+      "bilateral_skin_fraction": 1.0,
+      "proximity_confirmed": true,
+      "lift_start_s": 1.2
+    },
+    {
+      "success": true,
+      "reward": 6.99337643704671,
+      "final_bottom_m": 0.11719051467464237,
+      "max_bottom_m": 0.14144248290028544,
+      "final_bilateral": true,
+      "final_hold_s": 2.12,
+      "max_hold_s": 2.12,
+      "peak_side_force_N": 35.63305845672375,
+      "hold_mean_side_force_N": 35.531798760356466,
+      "bilateral_skin_fraction": 1.0,
+      "proximity_confirmed": true,
+      "lift_start_s": 1.2
+    }
+  ],
+  "fitness": 7.982845771232974,
+  "training_selection": "lowest worst sampled single-side normal load among all successful cases with final clearance >= .10 m",
+  "training_peak_N": 35.63305845672375
+}

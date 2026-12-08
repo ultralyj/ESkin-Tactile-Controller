@@ -1,0 +1,191 @@
+{
+  "version": "1.0",
+  "mujoco": "3.14.0",
+  "box_size_m": [
+    0.4,
+    0.5,
+    0.7
+  ],
+  "parameters": {
+    "descend_m_s": 0.04,
+    "open_s": 1.2
+  },
+  "passed": 3,
+  "total": 4,
+  "cases": [
+    {
+      "offset_x_y_yaw": [
+        0.009,
+        -0.005,
+        0.006
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.112,
+          "open_s": 5.28,
+          "confirmed_duration_s": 0.346,
+          "duration_s": 8.68,
+          "peak_floor_weight_ratio": 2.006473378035706,
+          "max_drift_m": 0.1577818222677333,
+          "max_down_speed_m_s": 0.07906127792402735,
+          "final_offset_from_pickup_m": 0.021220119798888257,
+          "min_release_floor_ratio": 0.9787321534793619,
+          "final": {
+            "bottom_m": -0.00010775542243079972,
+            "floor_N": 1.9620000000000015,
+            "floor_ratio": 1.0000000000000007,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.091309789151873e-06,
+            "vz_m_s": 3.80188432891118e-16,
+            "speed_m_s": 1.2496221589604711e-10
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09726988555226967,
+        "max_bottom_m": 0.10154484503621242,
+        "final_bottom_m": 0.0996544271046979,
+        "max_tilt_deg": 0.8431265306808017,
+        "final_tilt_deg": 0.5765468279174029,
+        "both_loaded_all": true,
+        "peak_side_N": 52.11431559571957,
+        "max_approach_shift_mm": 6.22373987927306e-07,
+        "max_shift_before_lift_mm": 1.1593092136676082,
+        "min_chassis_gap_before_lift_mm": 20.468108330784357,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    },
+    {
+      "offset_x_y_yaw": [
+        -0.009,
+        0.005,
+        -0.006
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 3.908,
+          "open_s": 5.28,
+          "confirmed_duration_s": 0.358,
+          "duration_s": 8.68,
+          "peak_floor_weight_ratio": 2.2215873358050033,
+          "max_drift_m": 0.1593466212429306,
+          "max_down_speed_m_s": 0.0861360612009977,
+          "final_offset_from_pickup_m": 0.02011462658176298,
+          "min_release_floor_ratio": 0.9983184922387954,
+          "final": {
+            "bottom_m": -0.00010775542257784876,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 1.7075472925031877e-06,
+            "vz_m_s": 1.7234183227096838e-15,
+            "speed_m_s": 7.697594393628294e-11
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09658536994715572,
+        "max_bottom_m": 0.10283058452451965,
+        "final_bottom_m": 0.09963972628479378,
+        "max_tilt_deg": 0.8648583257502755,
+        "final_tilt_deg": 0.3391818305094834,
+        "both_loaded_all": true,
+        "peak_side_N": 52.833671639007065,
+        "max_approach_shift_mm": 6.185994367489427e-07,
+        "max_shift_before_lift_mm": 1.1719371496950732,
+        "min_chassis_gap_before_lift_mm": 20.60954181230537,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    },
+    {
+      "offset_x_y_yaw": [
+        0.003,
+        0.008,
+        -0.005
+      ],
+      "trials": [],
+      "prerequisite_error": "Lift/hold prerequisite failed: {'passed': False, 'samples': 2501, 'duration_s': 5.0, 'min_bottom_m': np.float64(0.011470086895288722), 'max_bottom_m': np.float64(0.06973587827337346), 'final_bottom_m': np.float64(0.011470086895288722), 'max_tilt_deg': np.float64(34.883165095620576), 'final_tilt_deg': np.float64(32.24068325679286), 'both_loaded_all': False, 'peak_side_N': np.float64(154.83075913202833), 'max_approach_shift_mm': 6.103767110497475e-07, 'max_shift_before_lift_mm': 3.043015111996922, 'min_chassis_gap_before_lift_mm': 21.086963934181302, 'first_approach_contact': None, 'approach_contacts': [], 'chassis_hit_before_lift': False}"
+    },
+    {
+      "offset_x_y_yaw": [
+        -0.003,
+        -0.008,
+        0.005
+      ],
+      "trials": [
+        {
+          "parameters": {
+            "descend_m_s": 0.04,
+            "open_s": 1.2
+          },
+          "passed": true,
+          "reason": "Completed",
+          "touchdown_s": 4.028,
+          "open_s": 7.64,
+          "confirmed_duration_s": 0.358,
+          "duration_s": 11.04,
+          "peak_floor_weight_ratio": 2.594251112785537,
+          "max_drift_m": 0.1607574269009497,
+          "max_down_speed_m_s": 0.09246376981841628,
+          "final_offset_from_pickup_m": 0.02155011036536413,
+          "min_release_floor_ratio": 0.9986173591633146,
+          "final": {
+            "bottom_m": -0.00010775542245367031,
+            "floor_N": 1.9620000000000002,
+            "floor_ratio": 1.0,
+            "left_N": 0.0,
+            "right_N": 0.0,
+            "bilateral": false,
+            "tilt_deg": 2.2588727439225506e-06,
+            "vz_m_s": 3.7306074530793704e-16,
+            "speed_m_s": 8.708643882578294e-11
+          }
+        }
+      ],
+      "hold": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09629628374421279,
+        "max_bottom_m": 0.10260463847471818,
+        "final_bottom_m": 0.0995793811161253,
+        "max_tilt_deg": 1.8296321197782444,
+        "final_tilt_deg": 0.40437393366966806,
+        "both_loaded_all": true,
+        "peak_side_N": 52.51453126314869,
+        "max_approach_shift_mm": 6.212463953226646e-07,
+        "max_shift_before_lift_mm": 2.839360334202355,
+        "min_chassis_gap_before_lift_mm": 20.775759438037102,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    }
+  ]
+}

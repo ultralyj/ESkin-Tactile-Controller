@@ -1,0 +1,114 @@
+{
+  "seed": 1204,
+  "parameters": [
+    -0.011423894306440564,
+    -0.2737735930733971,
+    -0.01003981629322162
+  ],
+  "successes": 6,
+  "episodes": 6,
+  "results": [
+    {
+      "initial_offset_x_y_yaw": [
+        0.022189424327190885,
+        -0.034277420566155126,
+        0.02765505021510261
+      ],
+      "success": true,
+      "reward": 6.805412635027507,
+      "final_bottom_m": 0.1452256103901597,
+      "max_bottom_m": 0.145482144045393,
+      "final_bilateral": true,
+      "final_hold_s": 2.12,
+      "max_hold_s": 2.12,
+      "peak_side_force_N": 50.84061247246217,
+      "hold_mean_side_force_N": 50.79030256336517,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "initial_offset_x_y_yaw": [
+        -0.008073371174988353,
+        0.04200920662466748,
+        -0.018646487057197635
+      ],
+      "success": true,
+      "reward": 6.797467538443669,
+      "final_bottom_m": 0.14534051220595334,
+      "max_bottom_m": 0.14534051220595334,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 50.96689542141145,
+      "hold_mean_side_force_N": 50.92514746353218,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "initial_offset_x_y_yaw": [
+        -0.04857628571332203,
+        0.04630106782546871,
+        -0.0007959560342633079
+      ],
+      "success": true,
+      "reward": 6.804124655065906,
+      "final_bottom_m": 0.14512627500007524,
+      "max_bottom_m": 0.1454055828328915,
+      "final_bilateral": true,
+      "final_hold_s": 2.12,
+      "max_hold_s": 2.12,
+      "peak_side_force_N": 50.835325111797644,
+      "hold_mean_side_force_N": 50.78265839015906,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "initial_offset_x_y_yaw": [
+        0.0367916918017758,
+        0.04065005870968254,
+        0.005297395002411463
+      ],
+      "success": true,
+      "reward": 6.79865327128202,
+      "final_bottom_m": 0.14544928144802427,
+      "max_bottom_m": 0.14544928144802427,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 51.02736432924134,
+      "hold_mean_side_force_N": 50.98567365541641,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "initial_offset_x_y_yaw": [
+        0.057985507947524106,
+        -0.028406783315622866,
+        0.013943600435357174
+      ],
+      "success": true,
+      "reward": 6.798324866662575,
+      "final_bottom_m": 0.14542457897806194,
+      "max_bottom_m": 0.14542457897806194,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 51.01978957634373,
+      "hold_mean_side_force_N": 50.97848709411679,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "initial_offset_x_y_yaw": [
+        -0.0306116401696467,
+        0.033366006672243,
+        -0.02116310011213373
+      ],
+      "success": true,
+      "reward": 6.80570535586863,
+      "final_bottom_m": 0.14528133905443752,
+      "max_bottom_m": 0.1453559286168981,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 50.921148526200746,
+      "hold_mean_side_force_N": 50.87681311095699,
+      "bilateral_skin_fraction": 0.0
+    }
+  ]
+}

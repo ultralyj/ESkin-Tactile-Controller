@@ -1,0 +1,25 @@
+{
+  "description": "Approximate mounting on the visual STL at the zero pose. All distances in metres. Board sequence increases along the axial direction. Angles and board centres are adjustable estimates.",
+  "pitch_m": 0.016,
+  "board_spacing_m": 0.068,
+  "chest_start_z_m": 0.749,
+  "upper_start_m": 0.073,
+  "lower_start_m": 0.042,
+  "chains": [
+    {"name":"body_left","link":"body_base_link","count":4,"chest_x_m":0.068,"common":true},
+    {"name":"body_mid","link":"body_base_link","count":4,"chest_x_m":0.0,"common":true},
+    {"name":"body_right","link":"body_base_link","count":4,"chest_x_m":-0.068,"common":false},
+    {"name":"left_upper_inside_1","link":"l_link2","count":4,"angle_deg":180,"common":true},
+    {"name":"left_upper_outside_1","link":"l_link2","count":4,"angle_deg":0,"common":true},
+    {"name":"left_upper_outside_2","link":"l_link2","count":4,"angle_deg":85,"common":false},
+    {"name":"left_upper_outside_3","link":"l_link2","count":2,"angle_deg":-85,"common":true},
+    {"name":"right_upper_inside_1","link":"r_link2","count":4,"angle_deg":180,"common":true},
+    {"name":"right_upper_outside_1","link":"r_link2","count":4,"angle_deg":0,"common":true},
+    {"name":"right_upper_outside_2","link":"r_link2","count":4,"angle_deg":85,"common":true},
+    {"name":"right_upper_outside_3","link":"r_link2","count":2,"angle_deg":-85,"common":true},
+    {"name":"left_lower_inside_1","link":"l_link4","count":3,"angle_deg":180,"common":false},
+    {"name":"left_lower_outside_1","link":"l_link4","count":4,"angle_deg":0,"common":false},
+    {"name":"right_lower_inside_1","link":"r_link4","count":3,"angle_deg":180,"common":false},
+    {"name":"right_lower_outside_1","link":"r_link4","count":4,"angle_deg":0,"common":false}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "method": "cross_entropy_episodic_policy_search",
+  "seed": 42,
+  "parameters": {
+    "closure_overtravel_m": -0.011423894306440564,
+    "lift_forward_offset_m": -0.2737735930733971,
+    "lift_extra_closure_m": -0.01003981629322162
+  },
+  "generation": 2,
+  "train_cases": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.035,
+      0.025,
+      0.025
+    ],
+    [
+      -0.035,
+      -0.025,
+      -0.025
+    ]
+  ],
+  "train_results": [
+    {
+      "success": true,
+      "reward": 6.80861024176758,
+      "final_bottom_m": 0.1455394797657053,
+      "max_bottom_m": 0.1456481430440726,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 51.05167334142886,
+      "hold_mean_side_force_N": 51.00616613317317,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "success": true,
+      "reward": 6.8059464169418655,
+      "final_bottom_m": 0.14527937064062485,
+      "max_bottom_m": 0.145466931362857,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 50.865678097551196,
+      "hold_mean_side_force_N": 50.818062966729485,
+      "bilateral_skin_fraction": 0.0
+    },
+    {
+      "success": true,
+      "reward": 6.804406545419837,
+      "final_bottom_m": 0.14516588180914847,
+      "max_bottom_m": 0.14522658094033064,
+      "final_bilateral": true,
+      "final_hold_s": 2.08,
+      "max_hold_s": 2.08,
+      "peak_side_force_N": 50.862036653303065,
+      "hold_mean_side_force_N": 50.81820619506639,
+      "bilateral_skin_fraction": 0.0
+    }
+  ],
+  "fitness": 7.805555258993791
+}

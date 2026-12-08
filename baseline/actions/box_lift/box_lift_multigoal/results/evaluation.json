@@ -1,0 +1,778 @@
+{
+  "policy": {
+    "closure_m": 0.021,
+    "forward_per_m": -1.15,
+    "extra_closure_per_m": 0.05,
+    "height_gain": 3.5
+  },
+  "held_out_sizes": [
+    [
+      0.37,
+      0.52,
+      0.68
+    ],
+    [
+      0.42,
+      0.47,
+      0.72
+    ]
+  ],
+  "held_out_goals": [
+    0.075,
+    0.125
+  ],
+  "tolerance_m": 0.01,
+  "hold_s": 1,
+  "rows": [
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "goal",
+      "goal_m": 0.05,
+      "final_height_m": 0.04892847155236091,
+      "final_error_m": 0.0010715284476390946,
+      "last_second_max_error_m": 0.0019999930477834355,
+      "peak_side_force_N": 50.0726596438571,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "goal",
+      "goal_m": 0.1,
+      "final_height_m": 0.09902564878343584,
+      "final_error_m": 0.0009743512165641677,
+      "last_second_max_error_m": 0.001893190866690625,
+      "peak_side_force_N": 50.0726596438571,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "goal",
+      "goal_m": 0.15,
+      "final_height_m": 0.1487306713461145,
+      "final_error_m": 0.0012693286538854875,
+      "last_second_max_error_m": 0.0025614068026242054,
+      "peak_side_force_N": 50.0726596438571,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "goal",
+      "goal_m": 0.075,
+      "final_height_m": 0.07410073246618104,
+      "final_error_m": 0.0008992675338189565,
+      "last_second_max_error_m": 0.001718416627365646,
+      "peak_side_force_N": 50.0726596438571,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "goal",
+      "goal_m": 0.125,
+      "final_height_m": 0.12391033102392279,
+      "final_error_m": 0.0010896689760772071,
+      "last_second_max_error_m": 0.002199482585438284,
+      "peak_side_force_N": 50.0726596438571,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "fixed",
+      "goal_m": 0.05,
+      "final_height_m": 0.04936609584650692,
+      "final_error_m": 0.0006339041534930839,
+      "last_second_max_error_m": 0.0012734720700337404,
+      "peak_side_force_N": 7.925119354103843,
+      "success": true
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "fixed",
+      "goal_m": 0.1,
+      "final_height_m": 0.04936609584650692,
+      "final_error_m": 0.05063390415349309,
+      "last_second_max_error_m": 0.05063390415349309,
+      "peak_side_force_N": 7.925119354103843,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "fixed",
+      "goal_m": 0.15,
+      "final_height_m": 0.04936609584650692,
+      "final_error_m": 0.10063390415349308,
+      "last_second_max_error_m": 0.10063390415349308,
+      "peak_side_force_N": 7.925119354103843,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "fixed",
+      "goal_m": 0.075,
+      "final_height_m": 0.04936609584650692,
+      "final_error_m": 0.02563390415349308,
+      "last_second_max_error_m": 0.02563390415349308,
+      "peak_side_force_N": 7.925119354103843,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.36,
+        0.46,
+        0.66
+      ],
+      "controller": "fixed",
+      "goal_m": 0.125,
+      "final_height_m": 0.04936609584650692,
+      "final_error_m": 0.07563390415349308,
+      "last_second_max_error_m": 0.07563390415349308,
+      "peak_side_force_N": 7.925119354103843,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "goal",
+      "goal_m": 0.05,
+      "final_height_m": 0.04768964522694752,
+      "final_error_m": 0.0023103547730524837,
+      "last_second_max_error_m": 0.002726911400260504,
+      "peak_side_force_N": 39.880504762609604,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "goal",
+      "goal_m": 0.1,
+      "final_height_m": 0.0975151978098614,
+      "final_error_m": 0.0024848021901386075,
+      "last_second_max_error_m": 0.0036976609387094073,
+      "peak_side_force_N": 40.06416972411159,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "goal",
+      "goal_m": 0.15,
+      "final_height_m": 0.14313350249979495,
+      "final_error_m": 0.006866497500205043,
+      "last_second_max_error_m": 0.006866497500205043,
+      "peak_side_force_N": 55.840742014182936,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "goal",
+      "goal_m": 0.075,
+      "final_height_m": 0.07243959663823252,
+      "final_error_m": 0.00256040336176748,
+      "last_second_max_error_m": 0.0030623484385347427,
+      "peak_side_force_N": 40.10919771647319,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "goal",
+      "goal_m": 0.125,
+      "final_height_m": 0.11837730173890842,
+      "final_error_m": 0.006622698261091575,
+      "last_second_max_error_m": 0.006753584744927321,
+      "peak_side_force_N": 39.811105151277815,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "fixed",
+      "goal_m": 0.05,
+      "final_height_m": 0.09256021293072769,
+      "final_error_m": 0.04256021293072769,
+      "last_second_max_error_m": 0.05519668870784193,
+      "peak_side_force_N": 35.48752063329515,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "fixed",
+      "goal_m": 0.1,
+      "final_height_m": 0.09256021293072769,
+      "final_error_m": 0.007439787069272313,
+      "last_second_max_error_m": 0.007439787069272313,
+      "peak_side_force_N": 35.48752063329515,
+      "success": true
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "fixed",
+      "goal_m": 0.15,
+      "final_height_m": 0.09256021293072769,
+      "final_error_m": 0.0574397870692723,
+      "last_second_max_error_m": 0.0574397870692723,
+      "peak_side_force_N": 35.48752063329515,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "fixed",
+      "goal_m": 0.075,
+      "final_height_m": 0.09256021293072769,
+      "final_error_m": 0.017560212930727695,
+      "last_second_max_error_m": 0.030196688707841937,
+      "peak_side_force_N": 35.48752063329515,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.4,
+        0.5,
+        0.7
+      ],
+      "controller": "fixed",
+      "goal_m": 0.125,
+      "final_height_m": 0.09256021293072769,
+      "final_error_m": 0.03243978706927231,
+      "last_second_max_error_m": 0.03243978706927231,
+      "peak_side_force_N": 35.48752063329515,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "goal",
+      "goal_m": 0.05,
+      "final_height_m": 0.0494104675294319,
+      "final_error_m": 0.0005895324705681021,
+      "last_second_max_error_m": 0.0005962529334489625,
+      "peak_side_force_N": 48.422016144562214,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "goal",
+      "goal_m": 0.1,
+      "final_height_m": 0.09966648533504252,
+      "final_error_m": 0.00033351466495748494,
+      "last_second_max_error_m": 0.0004089183997213752,
+      "peak_side_force_N": 54.40488487747797,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "goal",
+      "goal_m": 0.15,
+      "final_height_m": 0.14604651373542243,
+      "final_error_m": 0.00395348626457756,
+      "last_second_max_error_m": 0.006568897090311082,
+      "peak_side_force_N": 54.40488487747797,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "goal",
+      "goal_m": 0.075,
+      "final_height_m": 0.07457209378089419,
+      "final_error_m": 0.0004279062191058086,
+      "last_second_max_error_m": 0.0005722610458577665,
+      "peak_side_force_N": 53.53705402980539,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "goal",
+      "goal_m": 0.125,
+      "final_height_m": 0.12491378210561721,
+      "final_error_m": 8.62178943827896e-05,
+      "last_second_max_error_m": 8.62178943827896e-05,
+      "peak_side_force_N": 54.40488487747797,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "fixed",
+      "goal_m": 0.05,
+      "final_height_m": 0.08892214133036275,
+      "final_error_m": 0.038922141330362744,
+      "last_second_max_error_m": 0.05682186850328173,
+      "peak_side_force_N": 68.71208981948857,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "fixed",
+      "goal_m": 0.1,
+      "final_height_m": 0.08892214133036275,
+      "final_error_m": 0.011077858669637258,
+      "last_second_max_error_m": 0.011077858669637258,
+      "peak_side_force_N": 68.71208981948857,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "fixed",
+      "goal_m": 0.15,
+      "final_height_m": 0.08892214133036275,
+      "final_error_m": 0.06107785866963725,
+      "last_second_max_error_m": 0.06107785866963725,
+      "peak_side_force_N": 68.71208981948857,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "fixed",
+      "goal_m": 0.075,
+      "final_height_m": 0.08892214133036275,
+      "final_error_m": 0.01392214133036275,
+      "last_second_max_error_m": 0.03182186850328174,
+      "peak_side_force_N": 68.71208981948857,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.44,
+        0.54,
+        0.74
+      ],
+      "controller": "fixed",
+      "goal_m": 0.125,
+      "final_height_m": 0.08892214133036275,
+      "final_error_m": 0.03607785866963725,
+      "last_second_max_error_m": 0.03607785866963725,
+      "peak_side_force_N": 68.71208981948857,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "goal",
+      "goal_m": 0.05,
+      "final_height_m": 0.04813904503809985,
+      "final_error_m": 0.0018609549619001547,
+      "last_second_max_error_m": 0.0027618222755405736,
+      "peak_side_force_N": 89.08657752320343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "goal",
+      "goal_m": 0.1,
+      "final_height_m": 0.09458151118981312,
+      "final_error_m": 0.005418488810186889,
+      "last_second_max_error_m": 0.008659699756986022,
+      "peak_side_force_N": 89.08657752320343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "goal",
+      "goal_m": 0.15,
+      "final_height_m": 0.14586930631279588,
+      "final_error_m": 0.004130693687204118,
+      "last_second_max_error_m": 0.004130693687204118,
+      "peak_side_force_N": 89.08657752320343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "goal",
+      "goal_m": 0.075,
+      "final_height_m": 0.07319421066624204,
+      "final_error_m": 0.001805789333757954,
+      "last_second_max_error_m": 0.0025680534462726307,
+      "peak_side_force_N": 89.08657752320343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "goal",
+      "goal_m": 0.125,
+      "final_height_m": 0.12352145460229796,
+      "final_error_m": 0.0014785453977020357,
+      "last_second_max_error_m": 0.0070678290251616205,
+      "peak_side_force_N": 89.08657752320343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "fixed",
+      "goal_m": 0.05,
+      "final_height_m": 0.053890633211935324,
+      "final_error_m": 0.003890633211935321,
+      "last_second_max_error_m": 0.005608325618540952,
+      "peak_side_force_N": 15.094091287419362,
+      "success": true
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "fixed",
+      "goal_m": 0.1,
+      "final_height_m": 0.053890633211935324,
+      "final_error_m": 0.04610936678806468,
+      "last_second_max_error_m": 0.04610936678806468,
+      "peak_side_force_N": 15.094091287419362,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "fixed",
+      "goal_m": 0.15,
+      "final_height_m": 0.053890633211935324,
+      "final_error_m": 0.09610936678806467,
+      "last_second_max_error_m": 0.09610936678806467,
+      "peak_side_force_N": 15.094091287419362,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "fixed",
+      "goal_m": 0.075,
+      "final_height_m": 0.053890633211935324,
+      "final_error_m": 0.021109366788064673,
+      "last_second_max_error_m": 0.021109366788064673,
+      "peak_side_force_N": 15.094091287419362,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.37,
+        0.52,
+        0.68
+      ],
+      "controller": "fixed",
+      "goal_m": 0.125,
+      "final_height_m": 0.053890633211935324,
+      "final_error_m": 0.07110936678806468,
+      "last_second_max_error_m": 0.07110936678806468,
+      "peak_side_force_N": 15.094091287419362,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "goal",
+      "goal_m": 0.05,
+      "final_height_m": 0.049491855288423314,
+      "final_error_m": 0.0005081447115766885,
+      "last_second_max_error_m": 0.0005088117738456105,
+      "peak_side_force_N": 45.61424124586957,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "goal",
+      "goal_m": 0.1,
+      "final_height_m": 0.09896663190694244,
+      "final_error_m": 0.0010333680930575684,
+      "last_second_max_error_m": 0.0011425835338591817,
+      "peak_side_force_N": 46.32261065297343,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "goal",
+      "goal_m": 0.15,
+      "final_height_m": 0.14762219528006004,
+      "final_error_m": 0.002377804719939952,
+      "last_second_max_error_m": 0.002412609119118031,
+      "peak_side_force_N": 45.790549592735424,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "goal",
+      "goal_m": 0.075,
+      "final_height_m": 0.07427431881694552,
+      "final_error_m": 0.0007256811830544802,
+      "last_second_max_error_m": 0.0007532158376972603,
+      "peak_side_force_N": 46.18279296402897,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "goal",
+      "goal_m": 0.125,
+      "final_height_m": 0.12354924295446279,
+      "final_error_m": 0.0014507570455372099,
+      "last_second_max_error_m": 0.003851386461490025,
+      "peak_side_force_N": 45.790549592735424,
+      "success": true,
+      "proximity_confirmed": true,
+      "lift_triggered": true
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "fixed",
+      "goal_m": 0.05,
+      "final_height_m": 0.1092536823355102,
+      "final_error_m": 0.05925368233551019,
+      "last_second_max_error_m": 0.07535606455332126,
+      "peak_side_force_N": 52.165936275480824,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "fixed",
+      "goal_m": 0.1,
+      "final_height_m": 0.1092536823355102,
+      "final_error_m": 0.009253682335510188,
+      "last_second_max_error_m": 0.02535606455332126,
+      "peak_side_force_N": 52.165936275480824,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "fixed",
+      "goal_m": 0.15,
+      "final_height_m": 0.1092536823355102,
+      "final_error_m": 0.0407463176644898,
+      "last_second_max_error_m": 0.0407463176644898,
+      "peak_side_force_N": 52.165936275480824,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "fixed",
+      "goal_m": 0.075,
+      "final_height_m": 0.1092536823355102,
+      "final_error_m": 0.0342536823355102,
+      "last_second_max_error_m": 0.05035606455332127,
+      "peak_side_force_N": 52.165936275480824,
+      "success": false
+    },
+    {
+      "size_m": [
+        0.42,
+        0.47,
+        0.72
+      ],
+      "controller": "fixed",
+      "goal_m": 0.125,
+      "final_height_m": 0.1092536823355102,
+      "final_error_m": 0.015746317664489806,
+      "last_second_max_error_m": 0.015746317664489806,
+      "peak_side_force_N": 52.165936275480824,
+      "success": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "size_m": [
+    0.42,
+    0.47,
+    0.72
+  ],
+  "fingerprint": "fce0a7b283ac789c66d55b6e5beb1d72e313001264a41ed811209dcc9c242b8c",
+  "passed": true,
+  "attempts": [
+    {
+      "plan": {
+        "front": 0.27,
+        "bias": 0.06,
+        "gain": 1.5
+      },
+      "result": {
+        "passed": true,
+        "samples": 2501,
+        "duration_s": 5.0,
+        "min_bottom_m": 0.09940164784447231,
+        "max_bottom_m": 0.10035905404929157,
+        "final_bottom_m": 0.09940830821793417,
+        "max_tilt_deg": 0.2896740969227227,
+        "final_tilt_deg": 0.1825351532436976,
+        "both_loaded_all": true,
+        "peak_side_N": 48.46089567122304,
+        "max_approach_shift_mm": 0.0,
+        "max_shift_before_lift_mm": 0.5615921823405925,
+        "min_chassis_gap_before_lift_mm": 19.496303454810146,
+        "first_approach_contact": null,
+        "approach_contacts": [],
+        "chassis_hit_before_lift": false
+      }
+    }
+  ],
+  "selected": {
+    "front": 0.27,
+    "bias": 0.06,
+    "gain": 1.5
+  }
+}

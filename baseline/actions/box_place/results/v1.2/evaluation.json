@@ -1,0 +1,1655 @@
+{
+  "policy": "v1.2",
+  "cases": [
+    {
+      "split": "development",
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "height_m": 0.7,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.41982333785985837,
+      "stages": {
+        "Approach": {
+          "steps": 3580,
+          "contact_steps": 0,
+          "min_gap_m": 0.03883047845020793,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.037801829802865006,
+          "peak_tilt_deg": 0.04860532558553023,
+          "peak_yaw_deg": 0.005809397439561082,
+          "tilt_sq_sum": 0.2980669319264146,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.037576344324265876,
+          "peak_tilt_deg": 0.42085934183116674,
+          "peak_yaw_deg": 0.06329133738863706,
+          "tilt_sq_sum": 21.668331101822062,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1551734114915831,
+          "peak_tilt_deg": 0.7787085465950777,
+          "peak_yaw_deg": 0.31013319500723846,
+          "tilt_sq_sum": 1292.9515059380503,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03419304617301172,
+          "peak_tilt_deg": 2.7374874463198036,
+          "peak_yaw_deg": 0.3220962828902,
+          "tilt_sq_sum": 4629.897555242874,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03927989950702354,
+          "peak_tilt_deg": 0.44630636984885563,
+          "peak_yaw_deg": 0.24645127460240895,
+          "tilt_sq_sum": 3.0604645986650953,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03823174452907219,
+          "peak_tilt_deg": 0.019272773579348854,
+          "peak_yaw_deg": 0.17284675527803595,
+          "tilt_sq_sum": 0.18112698513531328,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03825382379378173,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.13613926624476133,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0011518864424967204,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542260277327,
+        "floor_N": 1.9620000000000015,
+        "floor_ratio": 1.0000000000000007,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 1.7349500229782563e-15,
+        "speed_m_s": 1.2804728908079227e-10,
+        "t_s": 28.336,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03825382379378173,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.13613926624476133
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09197902389716883,
+        0.09797433485305007
+      ],
+      "peak_arm_normal_N": 50.18199612196487
+    },
+    {
+      "split": "development",
+      "dx_m": 0.3,
+      "dy_m": 0.25,
+      "height_m": 0.7,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.3790340309132042,
+      "stages": {
+        "Approach": {
+          "steps": 4960,
+          "contact_steps": 0,
+          "min_gap_m": 0.03958513227736754,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03787324272488174,
+          "peak_tilt_deg": 0.04874724112058787,
+          "peak_yaw_deg": 0.0071977877002481145,
+          "tilt_sq_sum": 0.31902641190766173,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.037644180595909404,
+          "peak_tilt_deg": 0.42423458235296996,
+          "peak_yaw_deg": 0.06195170710931514,
+          "tilt_sq_sum": 21.85860557924011,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1552244858752213,
+          "peak_tilt_deg": 0.772213508462868,
+          "peak_yaw_deg": 0.30714338049396656,
+          "tilt_sq_sum": 1282.3331692378806,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.034419300993754454,
+          "peak_tilt_deg": 2.7198934085137543,
+          "peak_yaw_deg": 0.3194537204952833,
+          "tilt_sq_sum": 4585.735491976186,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03944595101104792,
+          "peak_tilt_deg": 0.4339408275194948,
+          "peak_yaw_deg": 0.23349150702224913,
+          "tilt_sq_sum": 2.7973769594324818,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03835690513573181,
+          "peak_tilt_deg": 0.017514916071934835,
+          "peak_yaw_deg": 0.16231686761879507,
+          "tilt_sq_sum": 0.1774424734879667,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03838211171607664,
+          "peak_tilt_deg": 8.537736462515939e-07,
+          "peak_yaw_deg": 0.1278147462522797,
+          "tilt_sq_sum": 3.6446471951687414e-10,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.001161051542118426,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542276580952,
+        "floor_N": 1.962,
+        "floor_ratio": 0.9999999999999999,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 8.537736462515939e-07,
+        "vz_m_s": 1.7224374409748527e-15,
+        "speed_m_s": 7.857254462754364e-11,
+        "t_s": 31.096,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03838211171607664,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.1278147462522797
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09201251214527173,
+        0.09797100300948575
+      ],
+      "peak_arm_normal_N": 50.157322976562966
+    },
+    {
+      "split": "development",
+      "dx_m": -0.3,
+      "dy_m": -0.3,
+      "height_m": 0.7,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.34853437457437203,
+      "stages": {
+        "Approach": {
+          "steps": 6380,
+          "contact_steps": 0,
+          "min_gap_m": 0.03958556137827651,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03787486363586101,
+          "peak_tilt_deg": 0.04869084789737484,
+          "peak_yaw_deg": 0.006676926722560033,
+          "tilt_sq_sum": 0.30573519596561805,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03764392775131126,
+          "peak_tilt_deg": 0.4201833745021874,
+          "peak_yaw_deg": 0.06258438796642343,
+          "tilt_sq_sum": 21.560063555850082,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1552142664425603,
+          "peak_tilt_deg": 0.7754422119016164,
+          "peak_yaw_deg": 0.3103700941580286,
+          "tilt_sq_sum": 1286.981768989185,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03442119189837012,
+          "peak_tilt_deg": 2.719970411691776,
+          "peak_yaw_deg": 0.32263575666053795,
+          "tilt_sq_sum": 4602.0937726340735,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03944566959777268,
+          "peak_tilt_deg": 0.4331082290021417,
+          "peak_yaw_deg": 0.24150234053058428,
+          "tilt_sq_sum": 2.8067338281766365,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03835684623375479,
+          "peak_tilt_deg": 0.018790613840137402,
+          "peak_yaw_deg": 0.17068409061222628,
+          "tilt_sq_sum": 0.1831935703203482,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.0383798103289989,
+          "peak_tilt_deg": 2.9575586669421963e-06,
+          "peak_yaw_deg": 0.1366673300845747,
+          "tilt_sq_sum": 4.373576634202413e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0011557100698305262,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542275281991,
+        "floor_N": 1.9620000000000004,
+        "floor_ratio": 1.0000000000000002,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 2.9575586669421963e-06,
+        "vz_m_s": 1.7245956827803624e-15,
+        "speed_m_s": 7.737137641661405e-11,
+        "t_s": 33.936,
+        "phase": "Settle",
+        "chassis_gap_m": 0.0383798103289989,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.1366673300845747
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.0920028279388776,
+        0.09799217266060711
+      ],
+      "peak_arm_normal_N": 50.15669028184539
+    },
+    {
+      "split": "development",
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "height_m": 0.6,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.17814898909105933,
+      "stages": {
+        "Approach": {
+          "steps": 3580,
+          "contact_steps": 0,
+          "min_gap_m": 0.038885438987204535,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1820,
+          "contact_steps": 0,
+          "min_gap_m": 0.03872291179604587,
+          "peak_tilt_deg": 0.07624251086530297,
+          "peak_yaw_deg": 0.025774665022965954,
+          "tilt_sq_sum": 0.39205590302524385,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03871733651740206,
+          "peak_tilt_deg": 0.5038762698479904,
+          "peak_yaw_deg": 0.2175898624492301,
+          "tilt_sq_sum": 43.82153542734656,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15028563765982195,
+          "peak_tilt_deg": 0.4453960820245487,
+          "peak_yaw_deg": 0.20887269397872413,
+          "tilt_sq_sum": 134.43638014573833,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.054251730303889245,
+          "peak_tilt_deg": 1.765932413019119,
+          "peak_yaw_deg": 0.28124504418593843,
+          "tilt_sq_sum": 1562.1656312709335,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 1740,
+          "contact_steps": 0,
+          "min_gap_m": 0.04779214947574245,
+          "peak_tilt_deg": 1.372751086086023,
+          "peak_yaw_deg": 0.16637500044270798,
+          "tilt_sq_sum": 983.66837075272,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.046551336280097166,
+          "peak_tilt_deg": 0.45712384454908805,
+          "peak_yaw_deg": 0.2314485688070952,
+          "tilt_sq_sum": 102.38418539716571,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.04792331889892998,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.22896242071378853,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0007646979605192578,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542248608883,
+        "floor_N": 1.962,
+        "floor_ratio": 0.9999999999999999,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 3.0817505942466287e-15,
+        "speed_m_s": 7.470759930274974e-11,
+        "t_s": 31.736,
+        "phase": "Settle",
+        "chassis_gap_m": 0.04792331889892998,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": -0.22896242071378853
+      },
+      "profile_height_m": 0.6,
+      "hold_bottom_range_m": [
+        0.09498577036566674,
+        0.10230211060186156
+      ],
+      "peak_arm_normal_N": 56.41533516591447
+    },
+    {
+      "split": "development",
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "height_m": 0.8,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.475417793205764,
+      "stages": {
+        "Approach": {
+          "steps": 3580,
+          "contact_steps": 0,
+          "min_gap_m": 0.038767491112689956,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03768703026989023,
+          "peak_tilt_deg": 0.04851027657183272,
+          "peak_yaw_deg": 0.006550969108663614,
+          "tilt_sq_sum": 0.2986186198240445,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03744748898385558,
+          "peak_tilt_deg": 0.4036174713417736,
+          "peak_yaw_deg": 0.06348096273426972,
+          "tilt_sq_sum": 22.518702896782557,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15363807972119148,
+          "peak_tilt_deg": 0.8766849727120409,
+          "peak_yaw_deg": 0.3084573109505022,
+          "tilt_sq_sum": 1595.8255605886573,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.034489094983694846,
+          "peak_tilt_deg": 2.7226342148690357,
+          "peak_yaw_deg": 0.3205804177595321,
+          "tilt_sq_sum": 5114.180109128871,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.039195327214795905,
+          "peak_tilt_deg": 0.4271490293349844,
+          "peak_yaw_deg": 0.24622015944521863,
+          "tilt_sq_sum": 2.7066560644845428,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03811754405735962,
+          "peak_tilt_deg": 0.019501562761730065,
+          "peak_yaw_deg": 0.17771715293270202,
+          "tilt_sq_sum": 0.18964684064486623,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03815082723841756,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.14628958381498944,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0011919479659222387,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.0001077554224063193,
+        "floor_N": 1.9619999999999997,
+        "floor_ratio": 0.9999999999999998,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 1.7354897027745867e-15,
+        "speed_m_s": 1.1340456165462247e-10,
+        "t_s": 28.336,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03815082723841756,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.14628958381498944
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09146861249976485,
+        0.09805520151929031
+      ],
+      "peak_arm_normal_N": 50.11218023393461
+    },
+    {
+      "split": "development",
+      "dx_m": 0.3,
+      "dy_m": -0.3,
+      "height_m": 0.6,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.1471517020372089,
+      "stages": {
+        "Approach": {
+          "steps": 6380,
+          "contact_steps": 0,
+          "min_gap_m": 0.039873102539066896,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1800,
+          "contact_steps": 0,
+          "min_gap_m": 0.03910266957343417,
+          "peak_tilt_deg": 0.07661028876978379,
+          "peak_yaw_deg": 0.02520367170632522,
+          "tilt_sq_sum": 0.3839798095624482,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03909759828261766,
+          "peak_tilt_deg": 0.6192358471299206,
+          "peak_yaw_deg": 0.22639821274590027,
+          "tilt_sq_sum": 125.49357119683886,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.14920053778757753,
+          "peak_tilt_deg": 0.5952998265806363,
+          "peak_yaw_deg": 0.21019220121607987,
+          "tilt_sq_sum": 292.32612928817287,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.054240111872963126,
+          "peak_tilt_deg": 1.62658763958968,
+          "peak_yaw_deg": 0.268731915152754,
+          "tilt_sq_sum": 1508.9862353588965,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 1320,
+          "contact_steps": 0,
+          "min_gap_m": 0.0486718877834631,
+          "peak_tilt_deg": 1.2463434531584061,
+          "peak_yaw_deg": 0.13930128936599748,
+          "tilt_sq_sum": 652.1770590536869,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.04741315778174465,
+          "peak_tilt_deg": 0.45764234672035414,
+          "peak_yaw_deg": 0.17450862433621284,
+          "tilt_sq_sum": 102.91425002708598,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.048783114637857394,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.17216215995702946,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0007484729604168343,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542246665992,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 3.080620764028593e-15,
+        "speed_m_s": 7.49456110171144e-11,
+        "t_s": 36.456,
+        "phase": "Settle",
+        "chassis_gap_m": 0.048783114637857394,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": -0.17216215995702946
+      },
+      "profile_height_m": 0.6,
+      "hold_bottom_range_m": [
+        0.09455928169616967,
+        0.10153483021127274
+      ],
+      "peak_arm_normal_N": 55.57149955229555
+    },
+    {
+      "split": "development",
+      "dx_m": -0.3,
+      "dy_m": 0.25,
+      "height_m": 0.8,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.4375748010352362,
+      "stages": {
+        "Approach": {
+          "steps": 4960,
+          "contact_steps": 0,
+          "min_gap_m": 0.03929181805684606,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03747405666393766,
+          "peak_tilt_deg": 0.048106999654666215,
+          "peak_yaw_deg": 0.006234793791060472,
+          "tilt_sq_sum": 0.2965356916242315,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03723654773075585,
+          "peak_tilt_deg": 0.41356688408521686,
+          "peak_yaw_deg": 0.0627932603263653,
+          "tilt_sq_sum": 22.789161321833085,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15340736879102845,
+          "peak_tilt_deg": 0.886104749062286,
+          "peak_yaw_deg": 0.3088596734519498,
+          "tilt_sq_sum": 1633.0050121475606,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03426032834949755,
+          "peak_tilt_deg": 2.7171089871623284,
+          "peak_yaw_deg": 0.32063917806503506,
+          "tilt_sq_sum": 5144.402374325537,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.038980288441541,
+          "peak_tilt_deg": 0.42849783425932464,
+          "peak_yaw_deg": 0.24723101390331606,
+          "tilt_sq_sum": 2.730149216104083,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.037900756550356574,
+          "peak_tilt_deg": 0.01947151418051942,
+          "peak_yaw_deg": 0.17817379002400685,
+          "tilt_sq_sum": 0.18977379173643458,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.037932329036038714,
+          "peak_tilt_deg": 1.7075472925031877e-06,
+          "peak_yaw_deg": 0.14872170615285787,
+          "tilt_sq_sum": 1.4578588780674965e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.001198607833774857,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542222452028,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 1.7075472925031877e-06,
+        "vz_m_s": 3.080889519366854e-15,
+        "speed_m_s": 1.2213541698067886e-10,
+        "t_s": 31.096,
+        "phase": "Settle",
+        "chassis_gap_m": 0.037932329036038714,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.14872170615285787
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.091391134009349,
+        0.09797519173323521
+      ],
+      "peak_arm_normal_N": 50.1965910345834
+    },
+    {
+      "split": "held_out",
+      "dx_m": -0.24,
+      "dy_m": 0.18,
+      "height_m": 0.7,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.3795818422954148,
+      "stages": {
+        "Approach": {
+          "steps": 5060,
+          "contact_steps": 0,
+          "min_gap_m": 0.039583507169812626,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 1.1924675440571488e-21,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.037873082135734815,
+          "peak_tilt_deg": 0.04858028849020792,
+          "peak_yaw_deg": 0.006606429954931192,
+          "tilt_sq_sum": 0.30244869558150655,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03764518963404606,
+          "peak_tilt_deg": 0.41906509543481557,
+          "peak_yaw_deg": 0.06118813750444814,
+          "tilt_sq_sum": 21.31208786370933,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15521347167490923,
+          "peak_tilt_deg": 0.776829590225181,
+          "peak_yaw_deg": 0.3099301155138527,
+          "tilt_sq_sum": 1289.3041044970291,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03429413464551884,
+          "peak_tilt_deg": 2.7321408762586716,
+          "peak_yaw_deg": 0.32252239412645095,
+          "tilt_sq_sum": 4625.631522423365,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03937811813601072,
+          "peak_tilt_deg": 0.44221019019558644,
+          "peak_yaw_deg": 0.24191555322609357,
+          "tilt_sq_sum": 2.9656767678168623,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03829563127715857,
+          "peak_tilt_deg": 0.019075893688395407,
+          "peak_yaw_deg": 0.17054219605550297,
+          "tilt_sq_sum": 0.18082798568227093,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03831764289450201,
+          "peak_tilt_deg": 3.306651113363206e-06,
+          "peak_yaw_deg": 0.13395600653430867,
+          "tilt_sq_sum": 5.466970792753008e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0011535958388139513,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542272745131,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 3.306651113363206e-06,
+        "vz_m_s": 1.7286819305915427e-15,
+        "speed_m_s": 7.665278328290531e-11,
+        "t_s": 31.296,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03831764289450201,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.13395600653430867
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09199001749869401,
+        0.09798997453431907
+      ],
+      "peak_arm_normal_N": 50.15736008783717
+    },
+    {
+      "split": "held_out",
+      "dx_m": 0.22,
+      "dy_m": -0.2,
+      "height_m": 0.7,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.35494710676281677,
+      "stages": {
+        "Approach": {
+          "steps": 6060,
+          "contact_steps": 0,
+          "min_gap_m": 0.039582649855974816,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 3.87916653231358e-18,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.037871438887939535,
+          "peak_tilt_deg": 0.048568013747744304,
+          "peak_yaw_deg": 0.006581502906177289,
+          "tilt_sq_sum": 0.30887045866144064,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.037646775213626194,
+          "peak_tilt_deg": 0.4219862359799346,
+          "peak_yaw_deg": 0.06193611923707406,
+          "tilt_sq_sum": 21.759345782261228,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15522009246344004,
+          "peak_tilt_deg": 0.7742587967330539,
+          "peak_yaw_deg": 0.3085096906552098,
+          "tilt_sq_sum": 1284.865258150372,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03434996512660393,
+          "peak_tilt_deg": 2.726881475824746,
+          "peak_yaw_deg": 0.3208306893751593,
+          "tilt_sq_sum": 4599.144222859659,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03941099443784157,
+          "peak_tilt_deg": 0.43871063868371113,
+          "peak_yaw_deg": 0.23773244840482977,
+          "tilt_sq_sum": 2.8991158924011615,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.038325269243687676,
+          "peak_tilt_deg": 0.018518287664748733,
+          "peak_yaw_deg": 0.16602973245740757,
+          "tilt_sq_sum": 0.18262024146808176,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03834906262915161,
+          "peak_tilt_deg": 2.2588727439225506e-06,
+          "peak_yaw_deg": 0.13147171785727974,
+          "tilt_sq_sum": 2.5512530366180896e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0011575636912334291,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542267499327,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 2.2588727439225506e-06,
+        "vz_m_s": 3.6745644289338325e-16,
+        "speed_m_s": 7.584397559424331e-11,
+        "t_s": 33.296,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03834906262915161,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.13147171785727974
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09200442453377689,
+        0.09798003645485698
+      ],
+      "peak_arm_normal_N": 50.15798185510193
+    },
+    {
+      "split": "held_out",
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "height_m": 0.63,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.13262345009055654,
+      "stages": {
+        "Approach": {
+          "steps": 3580,
+          "contact_steps": 0,
+          "min_gap_m": 0.03886963013287886,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1820,
+          "contact_steps": 0,
+          "min_gap_m": 0.0386717474948754,
+          "peak_tilt_deg": 0.0737242897555399,
+          "peak_yaw_deg": 0.02603691853512997,
+          "tilt_sq_sum": 0.3923179615593265,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03866608917682296,
+          "peak_tilt_deg": 0.5918448353093464,
+          "peak_yaw_deg": 0.22346165291260817,
+          "tilt_sq_sum": 136.89991932473654,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.14957863733681742,
+          "peak_tilt_deg": 0.513912941533097,
+          "peak_yaw_deg": 0.21495258320255817,
+          "tilt_sq_sum": 205.57883775540046,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.05286477248396998,
+          "peak_tilt_deg": 1.5892858702115042,
+          "peak_yaw_deg": 0.2782325854760894,
+          "tilt_sq_sum": 1276.7487233598456,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 560,
+          "contact_steps": 0,
+          "min_gap_m": 0.04929550093179952,
+          "peak_tilt_deg": 1.049016028666049,
+          "peak_yaw_deg": 0.15921198995284874,
+          "tilt_sq_sum": 236.3491349247381,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.048017842352971185,
+          "peak_tilt_deg": 0.4342090627691155,
+          "peak_yaw_deg": 0.07255067557847694,
+          "tilt_sq_sum": 92.00430159907653,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.04933805510699796,
+          "peak_tilt_deg": 3.078324659199975e-06,
+          "peak_yaw_deg": 0.01962592638755087,
+          "tilt_sq_sum": 4.73804135371933e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0007920183712249161,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542252483561,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 3.078324659199975e-06,
+        "vz_m_s": 4.426295431291806e-15,
+        "speed_m_s": 8.40750932696183e-11,
+        "t_s": 29.376,
+        "phase": "Settle",
+        "chassis_gap_m": 0.04933805510699796,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": -0.01962592638755087
+      },
+      "profile_height_m": 0.6,
+      "hold_bottom_range_m": [
+        0.09510857754043534,
+        0.10208708461414484
+      ],
+      "peak_arm_normal_N": 56.68965287681333
+    },
+    {
+      "split": "held_out",
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "height_m": 0.77,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.4555900749748259,
+      "stages": {
+        "Approach": {
+          "steps": 3580,
+          "contact_steps": 0,
+          "min_gap_m": 0.038787169731658466,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03772493571630353,
+          "peak_tilt_deg": 0.04835160254430063,
+          "peak_yaw_deg": 0.006744249659040917,
+          "tilt_sq_sum": 0.2978211433465896,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.037488402991550096,
+          "peak_tilt_deg": 0.40744451736983095,
+          "peak_yaw_deg": 0.06390871909983803,
+          "tilt_sq_sum": 21.76240598375683,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1541602073312056,
+          "peak_tilt_deg": 0.8407760812465107,
+          "peak_yaw_deg": 0.31010687041506313,
+          "tilt_sq_sum": 1488.1766444971636,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.034429953648137945,
+          "peak_tilt_deg": 2.726070898761903,
+          "peak_yaw_deg": 0.3221030350071058,
+          "tilt_sq_sum": 4941.640630557057,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.039242313553726205,
+          "peak_tilt_deg": 0.4300515079981664,
+          "peak_yaw_deg": 0.2464635952688717,
+          "tilt_sq_sum": 2.750490376630426,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03816203111439692,
+          "peak_tilt_deg": 0.018365936783117057,
+          "peak_yaw_deg": 0.17771784281854078,
+          "tilt_sq_sum": 0.17218968537877638,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.038192587138702494,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.1429422115539033,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.001179667382529238,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542225011092,
+        "floor_N": 1.9620000000000026,
+        "floor_ratio": 1.0000000000000013,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 3.94322364796249e-16,
+        "speed_m_s": 1.2163041840172018e-10,
+        "t_s": 28.336,
+        "phase": "Settle",
+        "chassis_gap_m": 0.038192587138702494,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.1429422115539033
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09164341806272208,
+        0.09803492772106664
+      ],
+      "peak_arm_normal_N": 50.13290775823961
+    },
+    {
+      "split": "held_out",
+      "dx_m": 0.24,
+      "dy_m": 0.2,
+      "height_m": 0.63,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.1242185389216542,
+      "stages": {
+        "Approach": {
+          "steps": 5020,
+          "contact_steps": 0,
+          "min_gap_m": 0.0397818896580423,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 8.417431126953154e-21,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1800,
+          "contact_steps": 0,
+          "min_gap_m": 0.038977337570277215,
+          "peak_tilt_deg": 0.07376037663119085,
+          "peak_yaw_deg": 0.024214574306814982,
+          "tilt_sq_sum": 0.3768568808112125,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03897211094900138,
+          "peak_tilt_deg": 0.6519039812672789,
+          "peak_yaw_deg": 0.22815963079477852,
+          "tilt_sq_sum": 172.8216471428303,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1486276183980198,
+          "peak_tilt_deg": 0.6517969452088133,
+          "peak_yaw_deg": 0.21501025900263582,
+          "tilt_sq_sum": 377.0639471009758,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.05294241435800945,
+          "peak_tilt_deg": 1.4717904470517997,
+          "peak_yaw_deg": 0.27734093022790424,
+          "tilt_sq_sum": 1233.588490534666,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 560,
+          "contact_steps": 0,
+          "min_gap_m": 0.049552061825619165,
+          "peak_tilt_deg": 0.9331857146884308,
+          "peak_yaw_deg": 0.16468389827909208,
+          "tilt_sq_sum": 170.07115865569475,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.04829297188920789,
+          "peak_tilt_deg": 0.3404959108999437,
+          "peak_yaw_deg": 0.07634872497444484,
+          "tilt_sq_sum": 46.990124631747406,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.048667193019883315,
+          "peak_tilt_deg": 2.561320938754782e-06,
+          "peak_yaw_deg": 0.014702619730027481,
+          "tilt_sq_sum": 3.2801824756518718e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0007677811083444811,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542275009986,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 2.561320938754782e-06,
+        "vz_m_s": -3.6816147859888184e-15,
+        "speed_m_s": 8.328283912347452e-11,
+        "t_s": 32.216,
+        "phase": "Settle",
+        "chassis_gap_m": 0.048667193019883315,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": -0.014702619730027481
+      },
+      "profile_height_m": 0.6,
+      "hold_bottom_range_m": [
+        0.09463453757810442,
+        0.10161810781916053
+      ],
+      "peak_arm_normal_N": 55.300140547644276
+    },
+    {
+      "split": "held_out",
+      "dx_m": -0.27,
+      "dy_m": -0.18,
+      "height_m": 0.77,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.3898523731797302,
+      "stages": {
+        "Approach": {
+          "steps": 6040,
+          "contact_steps": 0,
+          "min_gap_m": 0.039381009564466496,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.03759046078531264,
+          "peak_tilt_deg": 0.04841395668299456,
+          "peak_yaw_deg": 0.006595394067292133,
+          "tilt_sq_sum": 0.307330852315997,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.037354314542913936,
+          "peak_tilt_deg": 0.4219004771726435,
+          "peak_yaw_deg": 0.06107290753604789,
+          "tilt_sq_sum": 22.599056820863474,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.15401939738548598,
+          "peak_tilt_deg": 0.845122225968446,
+          "peak_yaw_deg": 0.3080155857065749,
+          "tilt_sq_sum": 1511.9383829861251,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.03424702693257331,
+          "peak_tilt_deg": 2.723589492409005,
+          "peak_yaw_deg": 0.32004719788492914,
+          "tilt_sq_sum": 4944.631875886301,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03908522328199704,
+          "peak_tilt_deg": 0.4343892133880408,
+          "peak_yaw_deg": 0.2410307724136583,
+          "tilt_sq_sum": 2.820527136589582,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03800360508975703,
+          "peak_tilt_deg": 0.017400540425775622,
+          "peak_yaw_deg": 0.16683260756892146,
+          "tilt_sq_sum": 0.16808755035891143,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.038034184835811724,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.13254547551984355,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.001192036357175578,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542225915924,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 1.7287960050267382e-15,
+        "speed_m_s": 1.2214471507021462e-10,
+        "t_s": 33.256,
+        "phase": "Settle",
+        "chassis_gap_m": 0.038034184835811724,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.13254547551984355
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09160567661052332,
+        0.09795024971671396
+      ],
+      "peak_arm_normal_N": 50.18425080525334
+    },
+    {
+      "split": "held_out",
+      "dx_m": -0.18,
+      "dy_m": 0.22,
+      "height_m": 0.6,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.1597271915087185,
+      "stages": {
+        "Approach": {
+          "steps": 4900,
+          "contact_steps": 0,
+          "min_gap_m": 0.039869690611798625,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 1.0760085708359421e-20,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1800,
+          "contact_steps": 0,
+          "min_gap_m": 0.03909552412952477,
+          "peak_tilt_deg": 0.0763074155814391,
+          "peak_yaw_deg": 0.024998537533250355,
+          "tilt_sq_sum": 0.3819299077218343,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03909045238256881,
+          "peak_tilt_deg": 0.6132441105616891,
+          "peak_yaw_deg": 0.22743596230647534,
+          "tilt_sq_sum": 124.37704245475545,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.14918937951176148,
+          "peak_tilt_deg": 0.5969504232572638,
+          "peak_yaw_deg": 0.21091265909972445,
+          "tilt_sq_sum": 290.75658862714596,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.054235143651888584,
+          "peak_tilt_deg": 1.6260605408946425,
+          "peak_yaw_deg": 0.2716629163448842,
+          "tilt_sq_sum": 1504.3054599502168,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 1320,
+          "contact_steps": 0,
+          "min_gap_m": 0.04867381879333493,
+          "peak_tilt_deg": 1.2463326878348546,
+          "peak_yaw_deg": 0.1426989198800343,
+          "tilt_sq_sum": 652.3351683477291,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.04741568885043895,
+          "peak_tilt_deg": 0.45771980625769493,
+          "peak_yaw_deg": 0.1703118781730522,
+          "tilt_sq_sum": 102.95481409899044,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.04878524735182893,
+          "peak_tilt_deg": 1.7075472925031877e-06,
+          "peak_yaw_deg": 0.16796526038236134,
+          "tilt_sq_sum": 1.4578588780674965e-09,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.0007490946953698054,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542247720704,
+        "floor_N": 1.9620000000000002,
+        "floor_ratio": 1.0,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 1.7075472925031877e-06,
+        "vz_m_s": 3.0805670967123843e-15,
+        "speed_m_s": 7.537604182851178e-11,
+        "t_s": 33.496,
+        "phase": "Settle",
+        "chassis_gap_m": 0.04878524735182893,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": -0.16796526038236134
+      },
+      "profile_height_m": 0.6,
+      "hold_bottom_range_m": [
+        0.09457172828755966,
+        0.10156014771894256
+      ],
+      "peak_arm_normal_N": 55.55125053010932
+    },
+    {
+      "split": "held_out",
+      "dx_m": 0.26,
+      "dy_m": -0.24,
+      "height_m": 0.8,
+      "passed": true,
+      "reason": "Completed",
+      "cost": 0.40165329962281926,
+      "stages": {
+        "Approach": {
+          "steps": 6200,
+          "contact_steps": 0,
+          "min_gap_m": 0.039292159223565104,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.0,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        },
+        "Grasp": {
+          "steps": 1420,
+          "contact_steps": 0,
+          "min_gap_m": 0.037471673036272024,
+          "peak_tilt_deg": 0.04850428991597068,
+          "peak_yaw_deg": 0.006500232071758589,
+          "tilt_sq_sum": 0.3111898120230394,
+          "gap_cost_sum": 0.0
+        },
+        "Lift": {
+          "steps": 2208,
+          "contact_steps": 0,
+          "min_gap_m": 0.03723275142492821,
+          "peak_tilt_deg": 0.4200860800730864,
+          "peak_yaw_deg": 0.06119561166148372,
+          "tilt_sq_sum": 23.09103405590316,
+          "gap_cost_sum": 0.0
+        },
+        "Hold": {
+          "steps": 2500,
+          "contact_steps": 0,
+          "min_gap_m": 0.1534068141197295,
+          "peak_tilt_deg": 0.8827315263802628,
+          "peak_yaw_deg": 0.3071812324557298,
+          "tilt_sq_sum": 1627.6884588439516,
+          "gap_cost_sum": 0.0
+        },
+        "Lower": {
+          "steps": 1920,
+          "contact_steps": 0,
+          "min_gap_m": 0.034233738135143854,
+          "peak_tilt_deg": 2.7129499622084365,
+          "peak_yaw_deg": 0.3189602886608565,
+          "tilt_sq_sum": 5088.914797271426,
+          "gap_cost_sum": 0.0
+        },
+        "Confirm support": {
+          "steps": 440,
+          "contact_steps": 0,
+          "min_gap_m": 0.03895502078551133,
+          "peak_tilt_deg": 0.43121740081509385,
+          "peak_yaw_deg": 0.23960812398714185,
+          "tilt_sq_sum": 2.767729804278219,
+          "gap_cost_sum": 0.0
+        },
+        "Open arms": {
+          "steps": 1600,
+          "contact_steps": 0,
+          "min_gap_m": 0.03787977872718584,
+          "peak_tilt_deg": 0.01844856322186404,
+          "peak_yaw_deg": 0.16804418942346977,
+          "tilt_sq_sum": 0.1823842803079936,
+          "gap_cost_sum": 0.0
+        },
+        "Settle": {
+          "steps": 500,
+          "contact_steps": 0,
+          "min_gap_m": 0.03791432640816589,
+          "peak_tilt_deg": 0.0,
+          "peak_yaw_deg": 0.13858224830952914,
+          "tilt_sq_sum": 0.0,
+          "gap_cost_sum": 0.0
+        }
+      },
+      "max_prelift_shift_m": 0.001203957283098851,
+      "hold_steps": 2500,
+      "settle_steps": 500,
+      "final": {
+        "bottom_m": -0.00010775542239876978,
+        "floor_N": 1.9620000000000004,
+        "floor_ratio": 1.0000000000000002,
+        "left_N": 0.0,
+        "right_N": 0.0,
+        "bilateral": false,
+        "tilt_deg": 0.0,
+        "vz_m_s": 3.0641620459023994e-15,
+        "speed_m_s": 1.1367194102155945e-10,
+        "t_s": 33.576,
+        "phase": "Settle",
+        "chassis_gap_m": 0.03791432640816589,
+        "chassis_contact": false,
+        "left_skin_N": 0.0,
+        "right_skin_N": 0.0,
+        "yaw_change_deg": 0.13858224830952914
+      },
+      "profile_height_m": 0.7,
+      "hold_bottom_range_m": [
+        0.09141933157093629,
+        0.09795626974953592
+      ],
+      "peak_arm_normal_N": 50.19695307410293
+    }
+  ]
+}

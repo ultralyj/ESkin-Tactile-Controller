@@ -1,0 +1,236 @@
+{
+  "success": true,
+  "checks": {
+    "started_inside": true,
+    "bilateral_grasp": true,
+    "hands_clear_throughout": true,
+    "no_other_robot_load": true,
+    "no_forearm_cover_load": true,
+    "lifted": true,
+    "forward_tip": true,
+    "stayed_airborne": true,
+    "retained_grip": true,
+    "exited_through_mouth": true,
+    "payload_off_floor": true,
+    "payload_only_receiver_after_exit": true,
+    "settled_in_receiver": true,
+    "returned_upright": true,
+    "numerical_stability": true
+  },
+  "events_s": {
+    "grasp": 1.348000000000001,
+    "lift": 4.777999999999696,
+    "tip": 6.903999999999462,
+    "mouth_crossing": 7.57322820148917,
+    "emptied": 7.621999999999383,
+    "caught": 9.19399999999974,
+    "upright": 11.840000000000623
+  },
+  "tip_geometry": {
+    "bin_center_xy_m": [
+      0.0005420433712347826,
+      -0.6851993264399427
+    ],
+    "mouth_center_xy_m": [
+      0.000877497782068921,
+      -0.570637646754894
+    ],
+    "tray_target_xy_m": [
+      0.0005420433712347826,
+      -0.35291999999999996
+    ],
+    "mouth_over_tray": false
+  },
+  "peak_skin_N": {
+    "left": 88.53960115274643,
+    "right": 88.52013525963584
+  },
+  "peak_pad_N": {
+    "left": 88.53960115274643,
+    "right": 88.52013525963584
+  },
+  "active_forearm_boards": [
+    "left_lower_outside_1_s1",
+    "left_lower_outside_1_s2",
+    "right_lower_outside_1_s1",
+    "right_lower_outside_1_s2"
+  ],
+  "peak_forearm_cover_by_geom_N": {},
+  "peak_forearm_cover_total_N": 0.0,
+  "first_cover_load": null,
+  "first_payload_obstacle": null,
+  "post_exit_obstacle_peak_N": {},
+  "peak_other_robot_by_geom_N": {},
+  "peak_hand_by_pair_N": {},
+  "first_hand_contact": null,
+  "first_other_load": null,
+  "contact_by_phase": {
+    "settle": {
+      "samples": 250,
+      "bilateral_samples": 0,
+      "peak_left_skin_N": 0.0,
+      "peak_right_skin_N": 0.0,
+      "hand_contact_samples": 0
+    },
+    "grasp": {
+      "samples": 600,
+      "bilateral_samples": 201,
+      "peak_left_skin_N": 61.220891122882776,
+      "peak_right_skin_N": 61.22368220447217,
+      "hand_contact_samples": 0
+    },
+    "lift": {
+      "samples": 1000,
+      "bilateral_samples": 1000,
+      "peak_left_skin_N": 61.22707463328649,
+      "peak_right_skin_N": 61.2336382928417,
+      "hand_contact_samples": 0
+    },
+    "tip": {
+      "samples": 2000,
+      "bilateral_samples": 2000,
+      "peak_left_skin_N": 75.01009608880337,
+      "peak_right_skin_N": 74.92433224401529,
+      "hand_contact_samples": 0
+    },
+    "hold": {
+      "samples": 500,
+      "bilateral_samples": 500,
+      "peak_left_skin_N": 33.22775208802334,
+      "peak_right_skin_N": 33.644354865972076,
+      "hand_contact_samples": 0
+    },
+    "return": {
+      "samples": 2500,
+      "bilateral_samples": 2500,
+      "peak_left_skin_N": 88.53960115274643,
+      "peak_right_skin_N": 88.52013525963584,
+      "hand_contact_samples": 0
+    }
+  },
+  "airborne_loads_by_phase": {
+    "lift": {
+      "samples": 605,
+      "left_pad_N": {
+        "min": 57.490672545883704,
+        "mean": 58.51710832063607,
+        "max": 60.695951620298494
+      },
+      "right_pad_N": {
+        "min": 57.489928711363206,
+        "mean": 58.516856359077444,
+        "max": 60.69919088637536
+      },
+      "left_skin_N": {
+        "min": 57.490672545883704,
+        "mean": 58.51710832063607,
+        "max": 60.695951620298494
+      },
+      "right_skin_N": {
+        "min": 57.489928711363206,
+        "mean": 58.516856359077444,
+        "max": 60.69919088637536
+      }
+    },
+    "tip": {
+      "samples": 2000,
+      "left_pad_N": {
+        "min": 31.248369666339876,
+        "mean": 53.817627080183115,
+        "max": 75.01009608880337
+      },
+      "right_pad_N": {
+        "min": 31.664141595933035,
+        "mean": 53.87183848865107,
+        "max": 74.92433224401529
+      },
+      "left_skin_N": {
+        "min": 31.248369666339876,
+        "mean": 53.817627080183115,
+        "max": 75.01009608880337
+      },
+      "right_skin_N": {
+        "min": 31.664141595933035,
+        "mean": 53.87183848865107,
+        "max": 74.92433224401529
+      }
+    },
+    "hold": {
+      "samples": 500,
+      "left_pad_N": {
+        "min": 31.54634178774127,
+        "mean": 32.69378294907252,
+        "max": 33.22775208802334
+      },
+      "right_pad_N": {
+        "min": 31.98170969604772,
+        "mean": 33.09818522519206,
+        "max": 33.644354865972076
+      },
+      "left_skin_N": {
+        "min": 31.54634178774127,
+        "mean": 32.69378294907252,
+        "max": 33.22775208802334
+      },
+      "right_skin_N": {
+        "min": 31.98170969604772,
+        "mean": 33.09818522519206,
+        "max": 33.644354865972076
+      }
+    },
+    "return": {
+      "samples": 2500,
+      "left_pad_N": {
+        "min": 33.15316880680992,
+        "mean": 56.85845727770863,
+        "max": 88.53960115274643
+      },
+      "right_pad_N": {
+        "min": 33.543044360094854,
+        "mean": 56.836231797992475,
+        "max": 88.52013525963584
+      },
+      "left_skin_N": {
+        "min": 33.15316880680992,
+        "mean": 56.85845727770863,
+        "max": 88.53960115274643
+      },
+      "right_skin_N": {
+        "min": 33.543044360094854,
+        "mean": 56.836231797992475,
+        "max": 88.52013525963584
+      }
+    }
+  },
+  "max_clearance_gain_m": 1.0082592297104056,
+  "max_forward_tilt_deg": 99.01273353335519,
+  "longest_bilateral_contact_loss_s": 0.0,
+  "receiver_settled_s": 4.756000000001588,
+  "final_upright_s": 1.9600000000006546,
+  "final": {
+    "time_s": 13.700000000001245,
+    "phase": "return",
+    "left_contact": true,
+    "right_contact": true,
+    "left_pad_N": 58.085154677261045,
+    "right_pad_N": 58.08379646899717,
+    "left_skin_N": 58.085154677261045,
+    "right_skin_N": 58.08379646899717,
+    "mouth_over_tray": false,
+    "directed_at_tray": false,
+    "forearm_cover_N": 0,
+    "other_robot_N": 0,
+    "hand_contact": false,
+    "hand_contact_N": 0,
+    "support_contact": false,
+    "clearance_gain_m": 0.05672122257524048,
+    "forward_tilt_deg": 4.785459770483758,
+    "tilt_deg": 4.7854956089210265,
+    "payload_local_z_m": -0.19778642870428798,
+    "payload_in_tray": true,
+    "payload_speed_m_s": 9.617801584597644e-13
+  },
+  "version": "2.1",
+  "status": "finished",
+  "mujoco": "3.14.0"
+}

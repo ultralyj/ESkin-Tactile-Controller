@@ -1,0 +1,34 @@
+{
+  "description": "67 boards. Torso rows run top to bottom. Arm centres are defined on the four CAD covers. Board names denote simulation positions.",
+  "cad_to_arm_base_z_m": -0.0227,
+  "pitch_m": 0.016,
+  "board_spacing_m": 0.068,
+  "torso_column_spacing_m": 0.061,
+  "upper_start_m": 0.073,
+  "lower_start_m": 0.042,
+  "arm_shells": {
+    "upper_outside_1": {"part":"RML63-B-D435_top0","face":"front","offset_m":-0.0315,"centres_z_m":[0.220,0.288,0.356,0.424,0.492]},
+    "upper_outside_2": {"part":"RML63-B-D435_top0","face":"front","offset_m":0.0315,"centres_z_m":[0.220,0.288,0.356,0.424,0.492]},
+    "upper_inside_1": {"part":"RML63-B-D435_top1","face":"back","offset_m":0.0,"centres_z_m":[0.238,0.309,0.380,0.451]},
+    "lower_outside_1": {"part":"RML63-B-D435_bottom_v0","face":"front","offset_m":0.0,"centres_z_m":[0.914,0.846,0.778,0.710]},
+    "lower_inside_1": {"part":"RML63-B-D435_bottom2_v0","face":"back","offset_m":0.0,"centres_z_m":[0.875,0.807,0.739]}
+  },
+  "chains": [
+    {"name":"front_r1","link":"body_base_link","face":"front","height":0.937,"columns":[-1,0,1]},
+    {"name":"front_r2","link":"body_base_link","face":"front","height":0.874,"columns":[-2,-1,0,1,2]},
+    {"name":"front_r3","link":"body_base_link","face":"front","height":0.811,"columns":[-2,-1,1,2]},
+    {"name":"back_r1","link":"body_base_link","face":"back","height":0.937,"columns":[-1,0,1]},
+    {"name":"back_r2","link":"body_base_link","face":"back","height":0.874,"columns":[-2,-1,0,1,2]},
+    {"name":"back_r3","link":"body_base_link","face":"back","height":0.811,"columns":[-2,-1,0,1,2]},
+    {"name":"left_upper_inside_1","link":"l_link2","count":4,"angle_deg":180},
+    {"name":"left_upper_outside_1","link":"l_link2","count":5},
+    {"name":"left_upper_outside_2","link":"l_link2","count":5},
+    {"name":"right_upper_inside_1","link":"r_link2","count":4,"angle_deg":180},
+    {"name":"right_upper_outside_1","link":"r_link2","count":5},
+    {"name":"right_upper_outside_2","link":"r_link2","count":5},
+    {"name":"left_lower_inside_1","link":"l_link4","count":3,"angle_deg":180},
+    {"name":"left_lower_outside_1","link":"l_link4","count":4,"angle_deg":0},
+    {"name":"right_lower_inside_1","link":"r_link4","count":3,"angle_deg":180},
+    {"name":"right_lower_outside_1","link":"r_link4","count":4,"angle_deg":0}
+  ]
+}

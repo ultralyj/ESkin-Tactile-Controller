@@ -1,0 +1,498 @@
+{
+  "version": "1.0",
+  "scores": {
+    "pair1/original/fixed": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 3,
+        "chassis_touched": 0,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.3088405728340149,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.56,
+          "supported_progress_m": 0.5112742791972097,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.015759417787194252,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0481074924353682,
+          "terminal_near_frames": 34
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.09622357785701752,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.42,
+          "supported_progress_m": 1.0800659044764753,
+          "terminal_near_frames": 140
+        }
+      },
+      "strict_ids": [
+        14
+      ]
+    },
+    "pair1/original/unseen": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 9,
+        "chassis_touched": 3,
+        "endpoint_loaded": 4,
+        "airborne": 20,
+        "dropped": 19
+      },
+      "focus": {
+        "47": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.11856389045715332,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.54,
+          "supported_progress_m": 0.946532367236987,
+          "terminal_near_frames": 199
+        }
+      },
+      "strict_ids": []
+    },
+    "pair1/slow/fixed": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 2,
+        "chassis_touched": 0,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.34995487332344055,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.56,
+          "supported_progress_m": 0.46566515592070085,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": false,
+          "longest_below_2cm_frames": 9,
+          "longest_valid_frames": 9,
+          "end_error_m": 0.04219081252813339,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0807181862525939,
+          "terminal_near_frames": 145
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.09141725301742554,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.16,
+          "supported_progress_m": 1.0685854680837146,
+          "terminal_near_frames": 283
+        }
+      },
+      "strict_ids": []
+    },
+    "pair1/slow/unseen": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 8,
+        "chassis_touched": 4,
+        "endpoint_loaded": 5,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {
+        "47": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.015189345926046371,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 0.8867661271239342,
+          "terminal_near_frames": 178
+        }
+      },
+      "strict_ids": [
+        47
+      ]
+    },
+    "pair2/slow/fixed": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 2,
+        "chassis_touched": 0,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.3496425151824951,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.54,
+          "supported_progress_m": 0.4605931189540498,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": false,
+          "longest_below_2cm_frames": 9,
+          "longest_valid_frames": 9,
+          "end_error_m": 0.040097616612911224,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0793563855431698,
+          "terminal_near_frames": 142
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.1899895966053009,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 13.2,
+          "supported_progress_m": 1.0072051891498024,
+          "terminal_near_frames": 0
+        }
+      },
+      "strict_ids": []
+    },
+    "pair2/slow/unseen": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 7,
+        "chassis_touched": 2,
+        "endpoint_loaded": 5,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {
+        "47": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.019301263615489006,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 0.8915649893960236,
+          "terminal_near_frames": 177
+        }
+      },
+      "strict_ids": [
+        47
+      ]
+    },
+    "pair2/original/fixed": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 3,
+        "chassis_touched": 1,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.3160625100135803,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.6,
+          "supported_progress_m": 0.5241535921621111,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.01657719910144806,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0493145721414672,
+          "terminal_near_frames": 33
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 3,
+          "longest_valid_frames": 3,
+          "end_error_m": 0.09474900364875793,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.58,
+          "supported_progress_m": 1.0808347907322666,
+          "terminal_near_frames": 356
+        }
+      },
+      "strict_ids": [
+        14
+      ]
+    },
+    "pair2/original/unseen": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 7,
+        "chassis_touched": 4,
+        "endpoint_loaded": 4,
+        "airborne": 20,
+        "dropped": 19
+      },
+      "focus": {
+        "47": {
+          "strict": false,
+          "longest_below_2cm_frames": 2,
+          "longest_valid_frames": 2,
+          "end_error_m": 0.12539002299308777,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.62,
+          "supported_progress_m": 0.9642290128888114,
+          "terminal_near_frames": 155
+        }
+      },
+      "strict_ids": []
+    },
+    "pair1/terminal/fixed": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 2,
+        "chassis_touched": 0,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.3563472330570221,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.52,
+          "supported_progress_m": 0.45498032573310504,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": false,
+          "longest_below_2cm_frames": 10,
+          "longest_valid_frames": 10,
+          "end_error_m": 0.04036563262343407,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0793922218220418,
+          "terminal_near_frames": 144
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.09282978624105453,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.04,
+          "supported_progress_m": 1.0634053758822546,
+          "terminal_near_frames": 282
+        }
+      },
+      "strict_ids": []
+    },
+    "pair1/terminal/unseen": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 8,
+        "chassis_touched": 3,
+        "endpoint_loaded": 5,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {
+        "47": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.01469384878873825,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 0.8877097895828499,
+          "terminal_near_frames": 180
+        }
+      },
+      "strict_ids": [
+        47
+      ]
+    },
+    "pair2/terminal/fixed": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 2,
+        "chassis_touched": 0,
+        "endpoint_loaded": 1,
+        "airborne": 4,
+        "dropped": 3
+      },
+      "focus": {
+        "8": {
+          "strict": false,
+          "longest_below_2cm_frames": 0,
+          "longest_valid_frames": 0,
+          "end_error_m": 0.35803624987602234,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 7.54,
+          "supported_progress_m": 0.4614999473658794,
+          "terminal_near_frames": 0
+        },
+        "14": {
+          "strict": false,
+          "longest_below_2cm_frames": 10,
+          "longest_valid_frames": 10,
+          "end_error_m": 0.03861492872238159,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 1.0789030453412778,
+          "terminal_near_frames": 142
+        },
+        "15": {
+          "strict": false,
+          "longest_below_2cm_frames": 4,
+          "longest_valid_frames": 4,
+          "end_error_m": 0.10263204574584961,
+          "dropped": true,
+          "airborne": true,
+          "first_drop_s": 15.34,
+          "supported_progress_m": 1.0775453244591215,
+          "terminal_near_frames": 98
+        }
+      },
+      "strict_ids": []
+    },
+    "pair2/terminal/unseen": {
+      "counts": {
+        "armor_carry": 1,
+        "armor_transport": 8,
+        "chassis_touched": 3,
+        "endpoint_loaded": 5,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {
+        "47": {
+          "strict": true,
+          "longest_below_2cm_frames": 25,
+          "longest_valid_frames": 25,
+          "end_error_m": 0.01439601369202137,
+          "dropped": false,
+          "airborne": true,
+          "first_drop_s": null,
+          "supported_progress_m": 0.8871917710813371,
+          "terminal_near_frames": 180
+        }
+      },
+      "strict_ids": [
+        47
+      ]
+    },
+    "holdout/original/verification": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 7,
+        "chassis_touched": 5,
+        "endpoint_loaded": 7,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {},
+      "strict_ids": []
+    },
+    "holdout/slow/verification": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 10,
+        "chassis_touched": 5,
+        "endpoint_loaded": 4,
+        "airborne": 20,
+        "dropped": 18
+      },
+      "focus": {},
+      "strict_ids": []
+    },
+    "holdout/terminal/verification": {
+      "counts": {
+        "armor_carry": 0,
+        "armor_transport": 10,
+        "chassis_touched": 5,
+        "endpoint_loaded": 3,
+        "airborne": 20,
+        "dropped": 17
+      },
+      "focus": {},
+      "strict_ids": []
+    }
+  },
+  "stage": "finished",
+  "job": "27770",
+  "ppo_updates": 0,
+  "pair_reproduced": {
+    "pair1": true,
+    "pair2": true
+  },
+  "candidate_evaluated": true,
+  "verification_evaluated": true,
+  "recommendation_checks": {
+    "pair1_both_targets_pass": false,
+    "pair1_fixed_retain_successes": false,
+    "pair1_fixed_counts_vs_slow": true,
+    "pair1_unseen_retain_successes": true,
+    "pair1_unseen_counts_vs_slow": true,
+    "pair2_both_targets_pass": false,
+    "pair2_fixed_retain_successes": false,
+    "pair2_fixed_counts_vs_slow": true,
+    "pair2_unseen_retain_successes": true,
+    "pair2_unseen_counts_vs_slow": false,
+    "verification_gain_vs_original": false,
+    "verification_retain_slow_cases": true,
+    "verification_counts_vs_slow": true
+  },
+  "consider_100_updates": false
+}

@@ -1,0 +1,8 @@
+{
+  "start": "2026-12-12T19:28:05+08:00",
+  "calibration": "2026-12-12T19:19:37+08:00",
+  "deadline": 1797103177.6632152,
+  "cutoff": "2026-12-13T03:19:37+08:00",
+  "code": "6dcc6741fc04e67ca2bf2b805dc81bec1d704618ae5026d3dd06a30ed7ce4f70",
+  "budget_sha256": "cb38cd25dcd8d59a78dced3a054c375eb2691702caf604f6c236a5b5389d4d13"
+}

@@ -1,0 +1,117 @@
+{
+  "version": "1.1",
+  "start": "/public<local>/iter_0000010.pt",
+  "start_sha256": "44316227676bae2b133e7e5606d0b1611a6bd14a7d1ce812e4e4f7e27d59fe1d",
+  "seed": 42,
+  "num_envs": 512,
+  "horizon": 24,
+  "first_iteration": 10,
+  "final_iteration": 110,
+  "new_steps_per_trained_branch": 1228800,
+  "algorithm": "PPO",
+  "milestone_iterations": [
+    35,
+    60,
+    110
+  ],
+  "added_updates": [
+    25,
+    50,
+    100
+  ],
+  "recipes": {
+    "original": {
+      "version": "1.1",
+      "branch": "original",
+      "damping": false,
+      "speed_cap_multiplier": 1.0,
+      "damping_config": null,
+      "damping_sha256": "91a223ee6dbb9a02acbaf797338f10fd9461d9c0498f84b6bb7387d03eeb6eae",
+      "driver_sha256": "817c40b8da6b158847b853c74ea4d314fe743154a5b6664bf7de6c504085f94a",
+      "reference_driver_sha256": "b3f093805b17f05b10915ae43248ee2e5d3f20e594afadbf8dad299abb382409",
+      "support_sha256": {
+        "training.py": "c96cf3edec96f99ce4e0231097fe151370ce5ded0acada2b36737083a0bbf522",
+        "scoring.py": "4bc8e88869306583916b90d7aa418cb0ce25ae2c596f693891c8323e8b24157f",
+        "exposure.py": "4de0c14ec37fdc3113ae7eb822f8a32ac77fb2867ea23164e4b16803d83abb31"
+      }
+    },
+    "slow": {
+      "version": "1.1",
+      "branch": "slow",
+      "damping": false,
+      "speed_cap_multiplier": 0.8,
+      "damping_config": null,
+      "damping_sha256": "91a223ee6dbb9a02acbaf797338f10fd9461d9c0498f84b6bb7387d03eeb6eae",
+      "driver_sha256": "817c40b8da6b158847b853c74ea4d314fe743154a5b6664bf7de6c504085f94a",
+      "reference_driver_sha256": "b3f093805b17f05b10915ae43248ee2e5d3f20e594afadbf8dad299abb382409",
+      "support_sha256": {
+        "training.py": "c96cf3edec96f99ce4e0231097fe151370ce5ded0acada2b36737083a0bbf522",
+        "scoring.py": "4bc8e88869306583916b90d7aa418cb0ce25ae2c596f693891c8323e8b24157f",
+        "exposure.py": "4de0c14ec37fdc3113ae7eb822f8a32ac77fb2867ea23164e4b16803d83abb31"
+      }
+    },
+    "damped": {
+      "version": "1.1",
+      "branch": "damped",
+      "damping": true,
+      "speed_cap_multiplier": 0.8,
+      "damping_config": {
+        "version": "1.0",
+        "velocity_gain": 0.5,
+        "sample_period_s": 0.02,
+        "forward_m_s_per_action": 0.35,
+        "full_damping_radius_m": 0.02,
+        "zero_damping_radius_m": 0.06,
+        "terminal_command_limit": 0.35,
+        "transport_cap_multiplier": 0.8
+      },
+      "damping_sha256": "91a223ee6dbb9a02acbaf797338f10fd9461d9c0498f84b6bb7387d03eeb6eae",
+      "driver_sha256": "817c40b8da6b158847b853c74ea4d314fe743154a5b6664bf7de6c504085f94a",
+      "reference_driver_sha256": "b3f093805b17f05b10915ae43248ee2e5d3f20e594afadbf8dad299abb382409",
+      "support_sha256": {
+        "training.py": "c96cf3edec96f99ce4e0231097fe151370ce5ded0acada2b36737083a0bbf522",
+        "scoring.py": "4bc8e88869306583916b90d7aa418cb0ce25ae2c596f693891c8323e8b24157f",
+        "exposure.py": "4de0c14ec37fdc3113ae7eb822f8a32ac77fb2867ea23164e4b16803d83abb31"
+      }
+    }
+  },
+  "torch_version": "2.9.1+cu128",
+  "python": "3.12.6 (main, Dec 25 2024, 15:49:08) [GCC 4.8.5 20150623 (Red Hat 4.8.5-44)]",
+  "gpu": "NVIDIA L40",
+  "tacdex_sources": {
+    "__init__.py": "dbe9abf56003430adf7aa8543822ac111ba2bbfde6d4468e671261b253094095",
+    "armor.py": "efcdb55a42206b9f4a28c5f5b8bed625bfe3955ca248079e549f5190495279f4",
+    "armor_metrics.py": "d618f7ff23ab8f86bec015f76bfce4a4d240cd18055cf184f6ca28830d640893",
+    "box_vision.py": "ec63a9024a1ed380efd4a0c3ab295561dda6f653bdc2e3dbcd2ae24db10491be",
+    "carry_cases.py": "ca5605fcd312c619a2448720166b83c0105629a90b9f4c1a0767797532737618",
+    "carry_residual.py": "cebf0b0677e58f514c99be73b72764ebba651ce6580f305498ea1350da548d71",
+    "cartesian.py": "d13f486c0fd1b2706bcb6c91a3420c4b661ae721113a42893ff6e5ee96982a84",
+    "cloud.py": "250e3228a441387c009dbb5f1bbb1f06ee4869c18b91132e6b7cc60255b52986",
+    "demonstrator.py": "d17131c64ea94184acc6f34b2e352c7adb15cbb9e9a7ff9615dff8b7673d367e",
+    "deployment.py": "fd0e8375636f618ca82aa5035ea81ddf265fc137df814799601f92d5fd107bd7",
+    "distill.py": "2975c1cca17a945f5451dda622fad083c2b93d15b6b89932bd591c2addbcf017",
+    "env.py": "bea242c83e7190ecfd222df7f4bcbdde8b706554dd6339ff461547ef83191e61",
+    "evaluate.py": "fae2bf5be525cdabb0d7f91cb833d4fac9d8cc7b64c9be693bd3294113fe2761",
+    "evaluate_domains.py": "a0c51561ca32f3a24f50b0f4ef652e6610602b9d771e76882922f7a7de7f79d2",
+    "feedback.py": "3607bf13b2df57ddcff948d0bc1592762fe9841d96e8938fea6011269a2d0fa4",
+    "fit_armor.py": "74f3658c26af57928b4e0477945bc9833decc76e6e1f11be6ce87e493de3397e",
+    "fit_grasp.py": "eff9325494e365b43f444745a8a96b4fb542fe532db91a58556350a79b23c4ce",
+    "geometry.py": "5d62419baa08d34490f6446eb6c2de34656db256154737f77b788209de6d18b6",
+    "grasp_contact.py": "5b045fb9b475acfd9f911eedce74b3b275787a14944b90f1c7262a5de80e042f",
+    "inference.py": "5d96045a23c59368bc0793ce35b2608cd8fbe66509c53c063e01c9a84c3882ff",
+    "mixed.py": "0d028ab68b13a2daaf35a81eeffa3950bb50386cba22b6d1307f0b31170e493a",
+    "model.py": "a60e50131cae4c852e54cca4ec8bc57545a5857504405cb517fcf67f4776bdd2",
+    "objects.py": "bc01f805a6fefa393d38198b274e717f83968ebe70bfe0f5477d158cde41f8e0",
+    "physics.py": "3e7018b1c122cb5b9b12c0d4d8f45cdbe9bb9973ef7f1a427a42eba2eb35126a",
+    "policy.py": "441af50ba1e9d9aaad759895679297dc99a7354aa3f6c373eea7feaae08fee47",
+    "schedule.py": "8e17d5adc2abd51d38f19cf4aef3c25decf4bcc33be347ea73da0697660f2cc7",
+    "skin_sensors.py": "5f353f6995f857ee0ed8c0db30e574305d5f4fc3c6a2da898e9843aa7b30cd69",
+    "train.py": "863bfd7a9eb961f9ea66d4087185564946c4b7b665e5df761d6379116351662e",
+    "video.py": "be66d5762bfd10201c175dc68d3c41ea06564de520fb38606d4d1266b883115a",
+    "warmstart.py": "9a52ebed6c58d7a565fe39714c3778c76df5da2cc38963ea52e90ddc57e46c4b",
+    "warp_skin.py": "c0d570467b0d626146b150a7c35a44ec76268783a2300360bacf2bb820154d5a"
+  },
+  "audit_sha256": "8a7984870ed9ff9c6bd9de998577c92aa00aefca1297c67a80bae05e89e099d3",
+  "freeze_gate": "Both control tradeoffs reproduced twice; damped succeeds on 14 and 47 twice; retains original and slow successes, no airborne loss or extra drops/chassis/wrist events versus slow.",
+  "verification": "Previously examined verification split, used for regression."
+}

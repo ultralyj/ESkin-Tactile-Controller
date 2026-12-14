@@ -1,0 +1,26 @@
+{
+  "version": "3.2.1",
+  "pid": 45876,
+  "start": 1797170083.004267,
+  "deadline": 1797205800.0,
+  "stage": "finished",
+  "updates": 0,
+  "test": "sealed",
+  "teacher": "303-F",
+  "heartbeat": 1797173485.3677514,
+  "local": "2026-12-13T22:51:25",
+  "batch": 1,
+  "seed": 421403,
+  "positive_sources": 12,
+  "blocked": [
+    3,
+    4
+  ],
+  "batch_seconds": [
+    1358.5959868431091,
+    1349.7416253089905
+  ],
+  "learning": "holdout_failed",
+  "result": "P2_gate_failed",
+  "finished": 1797173485.3677514
+}

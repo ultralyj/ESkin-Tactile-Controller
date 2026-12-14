@@ -1,0 +1,1053 @@
+{
+  "version": "1.1",
+  "scores": {
+    "pair1/original/fixed": {
+      "armor_carry": 1,
+      "armor_transport": 3,
+      "chassis_touched": 0,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair1/original/unseen": {
+      "armor_carry": 0,
+      "armor_transport": 9,
+      "chassis_touched": 3,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 19
+    },
+    "pair1/slow/fixed": {
+      "armor_carry": 0,
+      "armor_transport": 2,
+      "chassis_touched": 0,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair1/slow/unseen": {
+      "armor_carry": 1,
+      "armor_transport": 8,
+      "chassis_touched": 3,
+      "endpoint_loaded": 5,
+      "airborne": 20,
+      "dropped": 18
+    },
+    "pair1/damped/fixed": {
+      "armor_carry": 0,
+      "armor_transport": 2,
+      "chassis_touched": 0,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair1/damped/unseen": {
+      "armor_carry": 1,
+      "armor_transport": 8,
+      "chassis_touched": 2,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 18
+    },
+    "pair2/slow/fixed": {
+      "armor_carry": 0,
+      "armor_transport": 2,
+      "chassis_touched": 0,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair2/slow/unseen": {
+      "armor_carry": 1,
+      "armor_transport": 8,
+      "chassis_touched": 2,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 18
+    },
+    "pair2/original/fixed": {
+      "armor_carry": 1,
+      "armor_transport": 3,
+      "chassis_touched": 0,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair2/original/unseen": {
+      "armor_carry": 0,
+      "armor_transport": 10,
+      "chassis_touched": 3,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 19
+    },
+    "pair2/damped/fixed": {
+      "armor_carry": 0,
+      "armor_transport": 1,
+      "chassis_touched": 1,
+      "endpoint_loaded": 1,
+      "airborne": 4,
+      "dropped": 3
+    },
+    "pair2/damped/unseen": {
+      "armor_carry": 1,
+      "armor_transport": 8,
+      "chassis_touched": 3,
+      "endpoint_loaded": 5,
+      "airborne": 20,
+      "dropped": 18
+    },
+    "pretrain/slow/verification": {
+      "armor_carry": 0,
+      "armor_transport": 9,
+      "chassis_touched": 5,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 18
+    },
+    "pretrain/damped/verification": {
+      "armor_carry": 0,
+      "armor_transport": 9,
+      "chassis_touched": 4,
+      "endpoint_loaded": 4,
+      "airborne": 20,
+      "dropped": 18
+    }
+  },
+  "stage": "finished",
+  "job": "27821",
+  "updates_per_branch": {
+    "slow": 0,
+    "damped": 0
+  },
+  "ppo_updates": 0,
+  "frozen": {
+    "pair1": {
+      "original": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 3,
+            "chassis_touched": 0,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [
+            14
+          ],
+          "event_ids": {
+            "armor_carry": [
+              14
+            ],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair1/original/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 849,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 34,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 9,
+            "chassis_touched": 3,
+            "endpoint_loaded": 4,
+            "airborne": 20,
+            "dropped": 19
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              47,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              35,
+              42,
+              56
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              61
+            ]
+          },
+          "exposure_file": "pair1/original/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 0,
+            "near_and_blended_frames": 217,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        }
+      },
+      "slow": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 2,
+            "chassis_touched": 0,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair1/slow/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 10,
+            "near_and_blended_frames": 143,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 8,
+            "chassis_touched": 3,
+            "endpoint_loaded": 5,
+            "airborne": 20,
+            "dropped": 18
+          },
+          "strict_ids": [
+            47
+          ],
+          "event_ids": {
+            "armor_carry": [
+              47
+            ],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              35,
+              49,
+              56
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              56,
+              61
+            ]
+          },
+          "exposure_file": "pair1/slow/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 757,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 178,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        }
+      },
+      "damped": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 2,
+            "chassis_touched": 0,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair1/damped/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 21,
+            "near_and_blended_frames": 140,
+            "aligned_drive_changed_frames": 140,
+            "protected_drive_changed_frames": 140,
+            "max_abs_protected_drive_delta": 0.08616447448730469,
+            "peak_abs_raw_drive_correction": 0.4258973300457001
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 8,
+            "chassis_touched": 2,
+            "endpoint_loaded": 4,
+            "airborne": 20,
+            "dropped": 18
+          },
+          "strict_ids": [
+            47
+          ],
+          "event_ids": {
+            "armor_carry": [
+              47
+            ],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              35,
+              56
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              61
+            ]
+          },
+          "exposure_file": "pair1/damped/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 673,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 96,
+            "aligned_drive_changed_frames": 96,
+            "protected_drive_changed_frames": 79,
+            "max_abs_protected_drive_delta": 0.08616447448730469,
+            "peak_abs_raw_drive_correction": 0.4581255614757538
+          }
+        }
+      }
+    },
+    "pair2": {
+      "slow": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 2,
+            "chassis_touched": 0,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair2/slow/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 9,
+            "near_and_blended_frames": 142,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 8,
+            "chassis_touched": 2,
+            "endpoint_loaded": 4,
+            "airborne": 20,
+            "dropped": 18
+          },
+          "strict_ids": [
+            47
+          ],
+          "event_ids": {
+            "armor_carry": [
+              47
+            ],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              35,
+              56
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              61
+            ]
+          },
+          "exposure_file": "pair2/slow/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 709,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 129,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        }
+      },
+      "original": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 3,
+            "chassis_touched": 0,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [
+            14
+          ],
+          "event_ids": {
+            "armor_carry": [
+              14
+            ],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair2/original/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 847,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 33,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 10,
+            "chassis_touched": 3,
+            "endpoint_loaded": 4,
+            "airborne": 20,
+            "dropped": 19
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              47,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              33,
+              35,
+              42
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              61
+            ]
+          },
+          "exposure_file": "pair2/original/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 2,
+            "near_and_blended_frames": 430,
+            "aligned_drive_changed_frames": 0,
+            "protected_drive_changed_frames": 0,
+            "max_abs_protected_drive_delta": 0.0,
+            "peak_abs_raw_drive_correction": 0.0
+          }
+        }
+      },
+      "damped": {
+        "fixed": {
+          "counts": {
+            "armor_carry": 0,
+            "armor_transport": 1,
+            "chassis_touched": 1,
+            "endpoint_loaded": 1,
+            "airborne": 4,
+            "dropped": 3
+          },
+          "strict_ids": [],
+          "event_ids": {
+            "armor_carry": [],
+            "dropped": [
+              8,
+              9,
+              15
+            ],
+            "chassis_touched": [
+              15
+            ],
+            "endpoint_loaded": [
+              9
+            ]
+          },
+          "exposure_file": "pair2/damped/fixed/exposure.json",
+          "focus": {
+            "case": 14,
+            "frames": 1000,
+            "strict": false,
+            "longest_valid_frames": 23,
+            "near_and_blended_frames": 144,
+            "aligned_drive_changed_frames": 144,
+            "protected_drive_changed_frames": 144,
+            "max_abs_protected_drive_delta": 0.08616447448730469,
+            "peak_abs_raw_drive_correction": 0.4235638976097107
+          }
+        },
+        "unseen": {
+          "counts": {
+            "armor_carry": 1,
+            "armor_transport": 8,
+            "chassis_touched": 3,
+            "endpoint_loaded": 5,
+            "airborne": 20,
+            "dropped": 18
+          },
+          "strict_ids": [
+            47
+          ],
+          "event_ids": {
+            "armor_carry": [
+              47
+            ],
+            "dropped": [
+              33,
+              35,
+              36,
+              38,
+              39,
+              41,
+              42,
+              44,
+              45,
+              48,
+              49,
+              51,
+              52,
+              53,
+              54,
+              56,
+              60,
+              61
+            ],
+            "chassis_touched": [
+              33,
+              35,
+              56
+            ],
+            "endpoint_loaded": [
+              33,
+              34,
+              51,
+              56,
+              61
+            ]
+          },
+          "exposure_file": "pair2/damped/unseen/exposure.json",
+          "focus": {
+            "case": 47,
+            "frames": 676,
+            "strict": true,
+            "longest_valid_frames": 25,
+            "near_and_blended_frames": 98,
+            "aligned_drive_changed_frames": 98,
+            "protected_drive_changed_frames": 80,
+            "max_abs_protected_drive_delta": 0.08616447448730469,
+            "peak_abs_raw_drive_correction": 0.4657753109931946
+          }
+        }
+      }
+    }
+  },
+  "freeze_checks": {
+    "pair1": {
+      "fixed_retains_original_successes": false,
+      "fixed_retains_slow_successes": true,
+      "fixed_airborne": true,
+      "fixed_dropped": true,
+      "fixed_chassis_touched": true,
+      "fixed_endpoint_loaded": true,
+      "unseen_retains_original_successes": true,
+      "unseen_retains_slow_successes": true,
+      "unseen_airborne": true,
+      "unseen_dropped": true,
+      "unseen_chassis_touched": true,
+      "unseen_endpoint_loaded": true,
+      "original_tradeoff": true,
+      "slow_tradeoff": true,
+      "damped_both": false
+    },
+    "pair2": {
+      "fixed_retains_original_successes": false,
+      "fixed_retains_slow_successes": true,
+      "fixed_airborne": true,
+      "fixed_dropped": true,
+      "fixed_chassis_touched": false,
+      "fixed_endpoint_loaded": true,
+      "unseen_retains_original_successes": true,
+      "unseen_retains_slow_successes": true,
+      "unseen_airborne": true,
+      "unseen_dropped": true,
+      "unseen_chassis_touched": false,
+      "unseen_endpoint_loaded": false,
+      "original_tradeoff": true,
+      "slow_tradeoff": true,
+      "damped_both": false
+    }
+  },
+  "pretrain": {
+    "slow": {
+      "fixed": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 2,
+          "chassis_touched": 0,
+          "endpoint_loaded": 1,
+          "airborne": 4,
+          "dropped": 3
+        },
+        "strict_ids": [],
+        "event_ids": {
+          "armor_carry": [],
+          "dropped": [
+            8,
+            9,
+            15
+          ],
+          "chassis_touched": [],
+          "endpoint_loaded": [
+            9
+          ]
+        },
+        "exposure_file": "pair1/slow/fixed/exposure.json",
+        "focus": {
+          "case": 14,
+          "frames": 1000,
+          "strict": false,
+          "longest_valid_frames": 10,
+          "near_and_blended_frames": 143,
+          "aligned_drive_changed_frames": 0,
+          "protected_drive_changed_frames": 0,
+          "max_abs_protected_drive_delta": 0.0,
+          "peak_abs_raw_drive_correction": 0.0
+        }
+      },
+      "unseen": {
+        "counts": {
+          "armor_carry": 1,
+          "armor_transport": 8,
+          "chassis_touched": 3,
+          "endpoint_loaded": 5,
+          "airborne": 20,
+          "dropped": 18
+        },
+        "strict_ids": [
+          47
+        ],
+        "event_ids": {
+          "armor_carry": [
+            47
+          ],
+          "dropped": [
+            33,
+            35,
+            36,
+            38,
+            39,
+            41,
+            42,
+            44,
+            45,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            56,
+            60,
+            61
+          ],
+          "chassis_touched": [
+            35,
+            49,
+            56
+          ],
+          "endpoint_loaded": [
+            33,
+            34,
+            51,
+            56,
+            61
+          ]
+        },
+        "exposure_file": "pair1/slow/unseen/exposure.json",
+        "focus": {
+          "case": 47,
+          "frames": 757,
+          "strict": true,
+          "longest_valid_frames": 25,
+          "near_and_blended_frames": 178,
+          "aligned_drive_changed_frames": 0,
+          "protected_drive_changed_frames": 0,
+          "max_abs_protected_drive_delta": 0.0,
+          "peak_abs_raw_drive_correction": 0.0
+        }
+      },
+      "verification": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 9,
+          "chassis_touched": 5,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 18
+        },
+        "strict_ids": [],
+        "event_ids": {
+          "armor_carry": [],
+          "dropped": [
+            32,
+            34,
+            42,
+            43,
+            44,
+            46,
+            47,
+            48,
+            50,
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            59,
+            60,
+            62
+          ],
+          "chassis_touched": [
+            34,
+            44,
+            48,
+            60,
+            62
+          ],
+          "endpoint_loaded": [
+            41,
+            44,
+            57,
+            60
+          ]
+        },
+        "exposure_file": "pretrain/slow/verification/exposure.json"
+      }
+    },
+    "damped": {
+      "fixed": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 2,
+          "chassis_touched": 0,
+          "endpoint_loaded": 1,
+          "airborne": 4,
+          "dropped": 3
+        },
+        "strict_ids": [],
+        "event_ids": {
+          "armor_carry": [],
+          "dropped": [
+            8,
+            9,
+            15
+          ],
+          "chassis_touched": [],
+          "endpoint_loaded": [
+            9
+          ]
+        },
+        "exposure_file": "pair1/damped/fixed/exposure.json",
+        "focus": {
+          "case": 14,
+          "frames": 1000,
+          "strict": false,
+          "longest_valid_frames": 21,
+          "near_and_blended_frames": 140,
+          "aligned_drive_changed_frames": 140,
+          "protected_drive_changed_frames": 140,
+          "max_abs_protected_drive_delta": 0.08616447448730469,
+          "peak_abs_raw_drive_correction": 0.4258973300457001
+        }
+      },
+      "unseen": {
+        "counts": {
+          "armor_carry": 1,
+          "armor_transport": 8,
+          "chassis_touched": 2,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 18
+        },
+        "strict_ids": [
+          47
+        ],
+        "event_ids": {
+          "armor_carry": [
+            47
+          ],
+          "dropped": [
+            33,
+            35,
+            36,
+            38,
+            39,
+            41,
+            42,
+            44,
+            45,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            56,
+            60,
+            61
+          ],
+          "chassis_touched": [
+            35,
+            56
+          ],
+          "endpoint_loaded": [
+            33,
+            34,
+            51,
+            61
+          ]
+        },
+        "exposure_file": "pair1/damped/unseen/exposure.json",
+        "focus": {
+          "case": 47,
+          "frames": 673,
+          "strict": true,
+          "longest_valid_frames": 25,
+          "near_and_blended_frames": 96,
+          "aligned_drive_changed_frames": 96,
+          "protected_drive_changed_frames": 79,
+          "max_abs_protected_drive_delta": 0.08616447448730469,
+          "peak_abs_raw_drive_correction": 0.4581255614757538
+        }
+      },
+      "verification": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 9,
+          "chassis_touched": 4,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 18
+        },
+        "strict_ids": [],
+        "event_ids": {
+          "armor_carry": [],
+          "dropped": [
+            32,
+            34,
+            42,
+            43,
+            44,
+            46,
+            47,
+            48,
+            50,
+            52,
+            53,
+            54,
+            56,
+            57,
+            58,
+            59,
+            60,
+            62
+          ],
+          "chassis_touched": [
+            34,
+            48,
+            54,
+            62
+          ],
+          "endpoint_loaded": [
+            41,
+            44,
+            57,
+            62
+          ]
+        },
+        "exposure_file": "pretrain/damped/verification/exposure.json"
+      }
+    }
+  },
+  "outcome": "frozen_gate_failed",
+  "trained": false
+}

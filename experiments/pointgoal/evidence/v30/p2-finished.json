@@ -1,0 +1,258 @@
+{
+  "outcomes": [
+    {
+      "arm": "G",
+      "totals": {
+        "open": 59950,
+        "early": 59950,
+        "loaded_air": 0,
+        "changed": 59903,
+        "free_air": 0,
+        "prefix": 0,
+        "done": 520,
+        "hits": 26,
+        "drops_recorded": 276,
+        "fresh_frames": 589824,
+        "pre_frames": 0,
+        "load_frames": 0,
+        "risk_frames": 0
+      },
+      "steps": 589824,
+      "actor_steps": 1480,
+      "critic_steps": 1728,
+      "train_including_init_s": 381.77689369997825,
+      "rounds": 192,
+      "seed": 326303,
+      "seconds": 463.9338408999902,
+      "score": {
+        "tag": "G192",
+        "seed": 31361213,
+        "seconds": 76.81005739999819,
+        "hit": 7,
+        "clean": [
+          64,
+          79
+        ],
+        "grasp": 17,
+        "drop": 15,
+        "wrist": 17,
+        "chassis": 13,
+        "tipped": 0,
+        "opened": 9114,
+        "early": 9114,
+        "changed": 9114,
+        "guard": 0.0,
+        "replay_sha": "aa4e423c712f2f6aeb926c6baa3339e5d1db94b3acbcdb6421d77dad6b39385b"
+      },
+      "decision": {
+        "net": 0,
+        "gained": [],
+        "lost": [],
+        "hits_ok": true,
+        "events_ok": false,
+        "passed": false
+      },
+      "vs_repeat": {
+        "net": -1,
+        "gained": [],
+        "lost": [
+          43
+        ],
+        "hits_ok": false,
+        "events_ok": true,
+        "passed": false
+      }
+    },
+    {
+      "arm": "C",
+      "totals": {
+        "open": 64972,
+        "early": 64972,
+        "loaded_air": 0,
+        "changed": 64933,
+        "free_air": 0,
+        "prefix": 0,
+        "done": 617,
+        "hits": 24,
+        "drops_recorded": 329,
+        "fresh_frames": 472325,
+        "pre_frames": 117499,
+        "load_frames": 0,
+        "risk_frames": 0
+      },
+      "steps": 589824,
+      "actor_steps": 1719,
+      "critic_steps": 1728,
+      "train_including_init_s": 456.3401527000242,
+      "rounds": 192,
+      "seed": 326303,
+      "seconds": 538.6184166000166,
+      "score": {
+        "tag": "C192",
+        "seed": 31361213,
+        "seconds": 76.41510460001882,
+        "hit": 7,
+        "clean": [
+          64,
+          79
+        ],
+        "grasp": 17,
+        "drop": 15,
+        "wrist": 16,
+        "chassis": 12,
+        "tipped": 0,
+        "opened": 9112,
+        "early": 9112,
+        "changed": 9112,
+        "guard": 0.0,
+        "replay_sha": "3c98f5869be9df559cf75908415c994b72cd5cdbf12d3bfde78449faae61ef23"
+      },
+      "decision": {
+        "net": 0,
+        "gained": [],
+        "lost": [],
+        "hits_ok": true,
+        "events_ok": false,
+        "passed": false
+      },
+      "vs_repeat": {
+        "net": -1,
+        "gained": [],
+        "lost": [
+          43
+        ],
+        "hits_ok": false,
+        "events_ok": true,
+        "passed": false
+      }
+    },
+    {
+      "arm": "D",
+      "totals": {
+        "open": 64947,
+        "early": 64947,
+        "loaded_air": 0,
+        "changed": 64919,
+        "free_air": 0,
+        "prefix": 0,
+        "done": 618,
+        "hits": 26,
+        "drops_recorded": 326,
+        "fresh_frames": 472642,
+        "pre_frames": 117182,
+        "load_frames": 0,
+        "risk_frames": 0
+      },
+      "steps": 589824,
+      "actor_steps": 1719,
+      "critic_steps": 1728,
+      "train_including_init_s": 418.97603350001737,
+      "rounds": 192,
+      "seed": 326303,
+      "seconds": 500.1147397000168,
+      "score": {
+        "tag": "D192",
+        "seed": 31361213,
+        "seconds": 75.81340159999672,
+        "hit": 7,
+        "clean": [
+          64,
+          79
+        ],
+        "grasp": 17,
+        "drop": 15,
+        "wrist": 18,
+        "chassis": 10,
+        "tipped": 0,
+        "opened": 9115,
+        "early": 9115,
+        "changed": 9115,
+        "guard": 0.0,
+        "replay_sha": "e0df7763eb30aefa80fb84f4a5f58e509eee69244da6184fd1185501ec123803"
+      },
+      "decision": {
+        "net": 0,
+        "gained": [],
+        "lost": [],
+        "hits_ok": true,
+        "events_ok": false,
+        "passed": false
+      },
+      "vs_repeat": {
+        "net": -1,
+        "gained": [],
+        "lost": [
+          43
+        ],
+        "hits_ok": false,
+        "events_ok": true,
+        "passed": false
+      }
+    },
+    {
+      "arm": "S",
+      "totals": {
+        "open": 65180,
+        "early": 65180,
+        "loaded_air": 0,
+        "changed": 65156,
+        "free_air": 0,
+        "prefix": 0,
+        "done": 618,
+        "hits": 22,
+        "drops_recorded": 311,
+        "fresh_frames": 472017,
+        "pre_frames": 117807,
+        "load_frames": 0,
+        "risk_frames": 0
+      },
+      "steps": 589824,
+      "actor_steps": 1719,
+      "critic_steps": 1728,
+      "train_including_init_s": 411.264362100017,
+      "rounds": 192,
+      "seed": 326303,
+      "seconds": 495.6788567000185,
+      "score": {
+        "tag": "S192",
+        "seed": 31361213,
+        "seconds": 78.25294159998884,
+        "hit": 7,
+        "clean": [
+          64,
+          79
+        ],
+        "grasp": 15,
+        "drop": 13,
+        "wrist": 16,
+        "chassis": 8,
+        "tipped": 0,
+        "opened": 9146,
+        "early": 9146,
+        "changed": 9146,
+        "guard": 0.0,
+        "replay_sha": "adaf15c789095d52d7194edf9854e0c6e114e344ffd11c2dc8fa9fa9b9d9f6a2"
+      },
+      "decision": {
+        "net": 0,
+        "gained": [],
+        "lost": [],
+        "hits_ok": true,
+        "events_ok": true,
+        "passed": false
+      },
+      "vs_repeat": {
+        "net": -1,
+        "gained": [],
+        "lost": [
+          43
+        ],
+        "hits_ok": false,
+        "events_ok": true,
+        "passed": false
+      }
+    }
+  ],
+  "eligible": [],
+  "next_stage": "stop"
+}

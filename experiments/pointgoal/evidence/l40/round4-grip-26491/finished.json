@@ -1,0 +1,3841 @@
+{
+  "frozen": {
+    "original": {
+      "fixed": {
+        "counts": {
+          "armor_carry": 1,
+          "armor_transport": 3,
+          "chassis_touched": 0,
+          "endpoint_loaded": 1,
+          "airborne": 4,
+          "dropped": 3
+        },
+        "cases": {
+          "8": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.5016735032192123,
+            "first_drop_s": 7.52,
+            "pre400_200": {
+              "left_N": [
+                45.49732971191406,
+                2.9690847396850586
+              ],
+              "right_N": [
+                37.596588134765625,
+                3.843402862548828
+              ],
+              "armor_over_weight": 0.8673427700996399,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.5021546483039856
+            },
+            "pre200_100": {
+              "left_N": [
+                0.11779558658599854,
+                0.08472725749015808
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.01078718714416027,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.4766079783439636
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.4614602029323578
+            }
+          },
+          "9": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0027622928206772,
+            "first_drop_s": 14.96,
+            "pre400_200": {
+              "left_N": [
+                20.41635513305664,
+                -4.13303804397583
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": -0.40504205226898193,
+              "planned_gap_m": 0.47126564383506775,
+              "actual_gap_m": 0.479805052280426
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.47126561403274536,
+              "actual_gap_m": 0.4535338282585144
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.47126561403274536,
+              "actual_gap_m": 0.4357079863548279
+            }
+          },
+          "10": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "11": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "12": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "13": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "14": {
+            "armor_carry": true,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 1.048696947718978
+          },
+          "15": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0795862711848443,
+            "first_drop_s": 15.28,
+            "pre400_200": {
+              "left_N": [
+                40.05510711669922,
+                6.541763782501221
+              ],
+              "right_N": [
+                41.981544494628906,
+                3.082705497741699
+              ],
+              "armor_over_weight": 1.0030943155288696,
+              "planned_gap_m": 0.44550901651382446,
+              "actual_gap_m": 0.4745303690433502
+            },
+            "pre200_100": {
+              "left_N": [
+                24.873525619506836,
+                3.352128744125366
+              ],
+              "right_N": [
+                25.937408447265625,
+                2.803039073944092
+              ],
+              "armor_over_weight": 0.6415120959281921,
+              "planned_gap_m": 0.44550901651382446,
+              "actual_gap_m": 0.46911507844924927
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.44550901651382446,
+              "actual_gap_m": 0.43384766578674316
+            }
+          }
+        }
+      },
+      "unseen": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 7,
+          "chassis_touched": 5,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 19
+        },
+        "cases": {
+          "32": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "33": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.24322083480036127,
+            "first_drop_s": 17.72,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4245299696922302,
+              "actual_gap_m": 0.45717892050743103
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4245299696922302,
+              "actual_gap_m": 0.4543675482273102
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4245299696922302,
+              "actual_gap_m": 0.36725959181785583
+            }
+          },
+          "34": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "35": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9421530232096771,
+            "first_drop_s": 17.1,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4943607747554779,
+              "actual_gap_m": 0.43002909421920776
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4943607747554779,
+              "actual_gap_m": 0.42015987634658813
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4943607747554779,
+              "actual_gap_m": 0.4632510244846344
+            }
+          },
+          "36": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.3128559792348371,
+            "first_drop_s": 10.44,
+            "pre400_200": {
+              "left_N": [
+                31.97701644897461,
+                4.034201145172119
+              ],
+              "right_N": [
+                25.884517669677734,
+                4.553048133850098
+              ],
+              "armor_over_weight": 0.8335694074630737,
+              "planned_gap_m": 0.37248876690864563,
+              "actual_gap_m": 0.4159669876098633
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.37248876690864563,
+              "actual_gap_m": 0.39246439933776855
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.37248876690864563,
+              "actual_gap_m": 0.3813748359680176
+            }
+          },
+          "37": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "38": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.4849334518805861,
+            "first_drop_s": 14.94,
+            "pre400_200": {
+              "left_N": [
+                47.60111999511719,
+                8.064383506774902
+              ],
+              "right_N": [
+                52.21226119995117,
+                -1.7864353656768799
+              ],
+              "armor_over_weight": 0.6512212157249451,
+              "planned_gap_m": 0.4898948073387146,
+              "actual_gap_m": 0.5204260349273682
+            },
+            "pre200_100": {
+              "left_N": [
+                8.888022422790527,
+                3.373997926712036
+              ],
+              "right_N": [
+                6.815322399139404,
+                4.702326774597168
+              ],
+              "armor_over_weight": 0.8377695083618164,
+              "planned_gap_m": 0.4898948073387146,
+              "actual_gap_m": 0.5272774696350098
+            },
+            "pre100_0": {
+              "left_N": [
+                0.1971936970949173,
+                0.10227237641811371
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.010608870536088943,
+              "planned_gap_m": 0.4898948073387146,
+              "actual_gap_m": 0.4990946650505066
+            }
+          },
+          "39": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.31743471640516674,
+            "first_drop_s": 10.58,
+            "pre400_200": {
+              "left_N": [
+                26.386577606201172,
+                5.03993558883667
+              ],
+              "right_N": [
+                30.202123641967773,
+                4.971302509307861
+              ],
+              "armor_over_weight": 0.9202802777290344,
+              "planned_gap_m": 0.5149755477905273,
+              "actual_gap_m": 0.5482400059700012
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.07131726294755936,
+                0.03161802142858505
+              ],
+              "armor_over_weight": 0.002906477777287364,
+              "planned_gap_m": 0.5149755477905273,
+              "actual_gap_m": 0.5305315852165222
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5149755477905273,
+              "actual_gap_m": 0.5172113180160522
+            }
+          },
+          "40": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "41": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.5078243993112785,
+            "first_drop_s": 18.28,
+            "pre400_200": {
+              "left_N": [
+                39.45945358276367,
+                5.815980434417725
+              ],
+              "right_N": [
+                39.15110397338867,
+                6.671672344207764
+              ],
+              "armor_over_weight": 1.2429053783416748,
+              "planned_gap_m": 0.48016032576560974,
+              "actual_gap_m": 0.5186083316802979
+            },
+            "pre200_100": {
+              "left_N": [
+                0.399396151304245,
+                0.13195642828941345
+              ],
+              "right_N": [
+                0.30364546179771423,
+                0.26920413970947266
+              ],
+              "armor_over_weight": 0.03992781043052673,
+              "planned_gap_m": 0.48016032576560974,
+              "actual_gap_m": 0.5069774985313416
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.48016032576560974,
+              "actual_gap_m": 0.48275524377822876
+            }
+          },
+          "42": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.6154906016835184,
+            "first_drop_s": 10.0,
+            "pre400_200": {
+              "left_N": [
+                53.719390869140625,
+                4.810408592224121
+              ],
+              "right_N": [
+                53.20862579345703,
+                5.788008213043213
+              ],
+              "armor_over_weight": 1.1283661127090454,
+              "planned_gap_m": 0.45555296540260315,
+              "actual_gap_m": 0.4953797459602356
+            },
+            "pre200_100": {
+              "left_N": [
+                2.942624568939209,
+                2.3916537761688232
+              ],
+              "right_N": [
+                1.551039695739746,
+                1.5174649953842163
+              ],
+              "armor_over_weight": 0.4161863923072815,
+              "planned_gap_m": 0.45555296540260315,
+              "actual_gap_m": 0.49770107865333557
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.45555296540260315,
+              "actual_gap_m": 0.4699071943759918
+            }
+          },
+          "43": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "44": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.6074088708629779,
+            "first_drop_s": 13.72,
+            "pre400_200": {
+              "left_N": [
+                41.41814041137695,
+                4.005918502807617
+              ],
+              "right_N": [
+                33.77800750732422,
+                5.3736677169799805
+              ],
+              "armor_over_weight": 0.9724794626235962,
+              "planned_gap_m": 0.4981313645839691,
+              "actual_gap_m": 0.5369275808334351
+            },
+            "pre200_100": {
+              "left_N": [
+                3.297468662261963,
+                0.9934364557266235
+              ],
+              "right_N": [
+                2.3197808265686035,
+                -0.0006946921348571777
+              ],
+              "armor_over_weight": 0.10292788594961166,
+              "planned_gap_m": 0.4981313645839691,
+              "actual_gap_m": 0.5215350389480591
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4981313645839691,
+              "actual_gap_m": 0.5024439096450806
+            }
+          },
+          "45": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9543757648218596,
+            "first_drop_s": 14.26,
+            "pre400_200": {
+              "left_N": [
+                47.70032501220703,
+                4.657107353210449
+              ],
+              "right_N": [
+                41.64369201660156,
+                5.419247150421143
+              ],
+              "armor_over_weight": 0.999403715133667,
+              "planned_gap_m": 0.4090611934661865,
+              "actual_gap_m": 0.44202256202697754
+            },
+            "pre200_100": {
+              "left_N": [
+                34.75733184814453,
+                5.123408794403076
+              ],
+              "right_N": [
+                26.70421600341797,
+                2.1877694129943848
+              ],
+              "armor_over_weight": 0.7251450419425964,
+              "planned_gap_m": 0.4090611934661865,
+              "actual_gap_m": 0.43762150406837463
+            },
+            "pre100_0": {
+              "left_N": [
+                0.12028246372938156,
+                0.0790494978427887
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.007840370759367943,
+              "planned_gap_m": 0.4090611934661865,
+              "actual_gap_m": 0.4016555845737457
+            }
+          },
+          "46": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "47": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9640284490893158,
+            "first_drop_s": 15.0,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.07566577196121216,
+                0.07157967239618301
+              ],
+              "armor_over_weight": 0.0059987581335008144,
+              "planned_gap_m": 0.5288345217704773,
+              "actual_gap_m": 0.5042995810508728
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5288345813751221,
+              "actual_gap_m": 0.5068382024765015
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5288345813751221,
+              "actual_gap_m": 0.5449405312538147
+            }
+          },
+          "48": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.3255885872948632,
+            "first_drop_s": 16.1,
+            "pre400_200": {
+              "left_N": [
+                28.764720916748047,
+                4.247506618499756
+              ],
+              "right_N": [
+                33.399070739746094,
+                4.2861647605896
+              ],
+              "armor_over_weight": 0.8669024109840393,
+              "planned_gap_m": 0.5273562073707581,
+              "actual_gap_m": 0.5634567141532898
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.05286504328250885,
+                0.02285040356218815
+              ],
+              "armor_over_weight": 0.002321283333003521,
+              "planned_gap_m": 0.5273562073707581,
+              "actual_gap_m": 0.5427534580230713
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5273562073707581,
+              "actual_gap_m": 0.5310369729995728
+            }
+          },
+          "49": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.2178639812596348,
+            "first_drop_s": 11.46,
+            "pre400_200": {
+              "left_N": [
+                28.274396896362305,
+                3.9142794609069824
+              ],
+              "right_N": [
+                28.565031051635742,
+                4.790107250213623
+              ],
+              "armor_over_weight": 0.8814414143562317,
+              "planned_gap_m": 0.3953979015350342,
+              "actual_gap_m": 0.43641725182533264
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.3953979015350342,
+              "actual_gap_m": 0.4168632924556732
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.3953979015350342,
+              "actual_gap_m": 0.4029647707939148
+            }
+          },
+          "50": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "51": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.2734882448985765,
+            "first_drop_s": 16.6,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                25.143617630004883,
+                3.3103458881378174
+              ],
+              "armor_over_weight": 0.290698766708374,
+              "planned_gap_m": 0.49961939454078674,
+              "actual_gap_m": 0.5232969522476196
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.49961939454078674,
+              "actual_gap_m": 0.5095250010490417
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.49961939454078674,
+              "actual_gap_m": 0.5031265616416931
+            }
+          },
+          "52": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8016721959012871,
+            "first_drop_s": 16.84,
+            "pre400_200": {
+              "left_N": [
+                79.80178833007812,
+                6.041033744812012
+              ],
+              "right_N": [
+                69.12836456298828,
+                3.2551064491271973
+              ],
+              "armor_over_weight": 0.9187520146369934,
+              "planned_gap_m": 0.505437970161438,
+              "actual_gap_m": 0.5344575047492981
+            },
+            "pre200_100": {
+              "left_N": [
+                1.8046451807022095,
+                0.9120436310768127
+              ],
+              "right_N": [
+                0.6839846968650818,
+                -0.16124224662780762
+              ],
+              "armor_over_weight": 0.07420286536216736,
+              "planned_gap_m": 0.505437970161438,
+              "actual_gap_m": 0.4916808009147644
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.505437970161438,
+              "actual_gap_m": 0.4340686798095703
+            }
+          },
+          "53": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.2680716245707464,
+            "first_drop_s": 14.12,
+            "pre400_200": {
+              "left_N": [
+                25.821819305419922,
+                3.390043258666992
+              ],
+              "right_N": [
+                28.559707641601562,
+                4.436163902282715
+              ],
+              "armor_over_weight": 0.8264167904853821,
+              "planned_gap_m": 0.45144081115722656,
+              "actual_gap_m": 0.4905146658420563
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.45144081115722656,
+              "actual_gap_m": 0.4678378999233246
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.45144081115722656,
+              "actual_gap_m": 0.4573763310909271
+            }
+          },
+          "54": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8539630843163781,
+            "first_drop_s": 14.9,
+            "pre400_200": {
+              "left_N": [
+                52.49689865112305,
+                6.179468631744385
+              ],
+              "right_N": [
+                53.30027389526367,
+                4.692879676818848
+              ],
+              "armor_over_weight": 1.128158688545227,
+              "planned_gap_m": 0.4842882752418518,
+              "actual_gap_m": 0.5258585214614868
+            },
+            "pre200_100": {
+              "left_N": [
+                2.0985679626464844,
+                2.125701427459717
+              ],
+              "right_N": [
+                3.227714776992798,
+                0.9805283546447754
+              ],
+              "armor_over_weight": 0.32231491804122925,
+              "planned_gap_m": 0.4842882752418518,
+              "actual_gap_m": 0.5292788147926331
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4842882752418518,
+              "actual_gap_m": 0.5004318952560425
+            }
+          },
+          "55": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "56": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.6052812478930178,
+            "first_drop_s": 18.24,
+            "pre400_200": {
+              "left_N": [
+                59.33016586303711,
+                7.328616142272949
+              ],
+              "right_N": [
+                59.940467834472656,
+                6.135531425476074
+              ],
+              "armor_over_weight": 1.2123466730117798,
+              "planned_gap_m": 0.5162906050682068,
+              "actual_gap_m": 0.5562971234321594
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5162906050682068,
+              "actual_gap_m": 0.5403448939323425
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5162906050682068,
+              "actual_gap_m": 0.5112615823745728
+            }
+          },
+          "57": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "58": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 0.9270631478775808
+          },
+          "59": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "60": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.005374010654485062,
+            "first_drop_s": 11.62,
+            "pre400_200": {
+              "left_N": [
+                45.274574279785156,
+                3.059051513671875
+              ],
+              "right_N": [
+                36.50608825683594,
+                4.70496940612793
+              ],
+              "armor_over_weight": 0.9217945337295532,
+              "planned_gap_m": 0.4930502474308014,
+              "actual_gap_m": 0.5332772135734558
+            },
+            "pre200_100": {
+              "left_N": [
+                0.3924635648727417,
+                0.35522007942199707
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.04217401519417763,
+              "planned_gap_m": 0.4930502474308014,
+              "actual_gap_m": 0.5125604867935181
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4930502474308014,
+              "actual_gap_m": 0.49567538499832153
+            }
+          },
+          "61": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0990754070000284,
+            "first_drop_s": 18.42,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4680074155330658,
+              "actual_gap_m": 0.5235932469367981
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4680074155330658,
+              "actual_gap_m": 0.6137588620185852
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4680074155330658,
+              "actual_gap_m": 0.6896931529045105
+            }
+          },
+          "62": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "63": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          }
+        }
+      }
+    },
+    "narrow": {
+      "fixed": {
+        "counts": {
+          "armor_carry": 1,
+          "armor_transport": 3,
+          "chassis_touched": 0,
+          "endpoint_loaded": 1,
+          "airborne": 5,
+          "dropped": 4
+        },
+        "cases": {
+          "8": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.6500229309195537,
+            "first_drop_s": 8.0,
+            "pre400_200": {
+              "left_N": [
+                60.38162612915039,
+                2.3235347270965576
+              ],
+              "right_N": [
+                50.74852752685547,
+                5.038671016693115
+              ],
+              "armor_over_weight": 0.9373310208320618,
+              "planned_gap_m": 0.4483780264854431,
+              "actual_gap_m": 0.5002406239509583
+            },
+            "pre200_100": {
+              "left_N": [
+                7.041881084442139,
+                1.1171916723251343
+              ],
+              "right_N": [
+                5.822862148284912,
+                -0.8247791528701782
+              ],
+              "armor_over_weight": 0.03722896799445152,
+              "planned_gap_m": 0.4483780264854431,
+              "actual_gap_m": 0.48032325506210327
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4483780264854431,
+              "actual_gap_m": 0.45362338423728943
+            }
+          },
+          "9": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9963520405797717,
+            "first_drop_s": 15.06,
+            "pre400_200": {
+              "left_N": [
+                6.709930419921875,
+                -1.2468417882919312
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": -0.12219180166721344,
+              "planned_gap_m": 0.4612658619880676,
+              "actual_gap_m": 0.47352728247642517
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4612658619880676,
+              "actual_gap_m": 0.4226580262184143
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4612658619880676,
+              "actual_gap_m": 0.3773549199104309
+            }
+          },
+          "10": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "11": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "12": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 6.900831460115997e-05,
+            "first_drop_s": 10.88,
+            "pre400_200": {
+              "left_N": [
+                23.56435775756836,
+                5.954305648803711
+              ],
+              "right_N": [
+                29.430564880371094,
+                4.957131862640381
+              ],
+              "armor_over_weight": 0.9807051420211792,
+              "planned_gap_m": 0.39558643102645874,
+              "actual_gap_m": 0.4313162863254547
+            },
+            "pre200_100": {
+              "left_N": [
+                7.611523628234863,
+                0.9935791492462158
+              ],
+              "right_N": [
+                10.058932304382324,
+                2.7196848392486572
+              ],
+              "armor_over_weight": 0.3337430953979492,
+              "planned_gap_m": 0.39558640122413635,
+              "actual_gap_m": 0.4278217852115631
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.39558640122413635,
+              "actual_gap_m": 0.40460023283958435
+            }
+          },
+          "13": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "14": {
+            "armor_carry": true,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 1.049718522974087
+          },
+          "15": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0790065664347583,
+            "first_drop_s": 15.48,
+            "pre400_200": {
+              "left_N": [
+                48.21070098876953,
+                7.676299095153809
+              ],
+              "right_N": [
+                49.65011978149414,
+                1.9168455600738525
+              ],
+              "armor_over_weight": 0.9998295307159424,
+              "planned_gap_m": 0.4355098307132721,
+              "actual_gap_m": 0.4769592881202698
+            },
+            "pre200_100": {
+              "left_N": [
+                30.879783630371094,
+                3.994657039642334
+              ],
+              "right_N": [
+                31.69791030883789,
+                1.7646740674972534
+              ],
+              "armor_over_weight": 0.6002567410469055,
+              "planned_gap_m": 0.4355098307132721,
+              "actual_gap_m": 0.4695129990577698
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4355098307132721,
+              "actual_gap_m": 0.430105060338974
+            }
+          }
+        }
+      },
+      "unseen": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 12,
+          "chassis_touched": 3,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 19
+        },
+        "cases": {
+          "32": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "33": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.24698924034650993,
+            "first_drop_s": 17.78,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.414529412984848,
+              "actual_gap_m": 0.453269898891449
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.414529412984848,
+              "actual_gap_m": 0.45627889037132263
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.414529412984848,
+              "actual_gap_m": 0.39652737975120544
+            }
+          },
+          "34": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "35": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9431908886441267,
+            "first_drop_s": 16.92,
+            "pre400_200": {
+              "left_N": [
+                55.49770736694336,
+                6.087802886962891
+              ],
+              "right_N": [
+                47.23405075073242,
+                3.8032472133636475
+              ],
+              "armor_over_weight": 0.948796808719635,
+              "planned_gap_m": 0.48435983061790466,
+              "actual_gap_m": 0.5170866250991821
+            },
+            "pre200_100": {
+              "left_N": [
+                0.23816223442554474,
+                0.2402026653289795
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.023041388019919395,
+              "planned_gap_m": 0.48435983061790466,
+              "actual_gap_m": 0.46917980909347534
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.48435983061790466,
+              "actual_gap_m": 0.40326452255249023
+            }
+          },
+          "36": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.7545135830427752,
+            "first_drop_s": 11.72,
+            "pre400_200": {
+              "left_N": [
+                35.564002990722656,
+                4.439095973968506
+              ],
+              "right_N": [
+                40.498565673828125,
+                4.664928913116455
+              ],
+              "armor_over_weight": 0.8837330341339111,
+              "planned_gap_m": 0.3624994158744812,
+              "actual_gap_m": 0.41457605361938477
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.05599293112754822,
+                0.023562364280223846
+              ],
+              "armor_over_weight": 0.0022872125264257193,
+              "planned_gap_m": 0.3624993860721588,
+              "actual_gap_m": 0.38867494463920593
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.3624993860721588,
+              "actual_gap_m": 0.3719478249549866
+            }
+          },
+          "37": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "38": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.7305932462204296,
+            "first_drop_s": 15.68,
+            "pre400_200": {
+              "left_N": [
+                68.06431579589844,
+                7.685991287231445
+              ],
+              "right_N": [
+                70.99562072753906,
+                1.9355337619781494
+              ],
+              "armor_over_weight": 0.9980555176734924,
+              "planned_gap_m": 0.4798947274684906,
+              "actual_gap_m": 0.5238070487976074
+            },
+            "pre200_100": {
+              "left_N": [
+                30.219024658203125,
+                2.636969566345215
+              ],
+              "right_N": [
+                38.68910217285156,
+                1.9451204538345337
+              ],
+              "armor_over_weight": 0.4753071963787079,
+              "planned_gap_m": 0.4798947274684906,
+              "actual_gap_m": 0.5175434350967407
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4798947274684906,
+              "actual_gap_m": 0.4730345606803894
+            }
+          },
+          "39": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8550598463466432,
+            "first_drop_s": 12.22,
+            "pre400_200": {
+              "left_N": [
+                35.999725341796875,
+                4.107523441314697
+              ],
+              "right_N": [
+                42.52254104614258,
+                6.339334011077881
+              ],
+              "armor_over_weight": 0.9603244662284851,
+              "planned_gap_m": 0.5049741864204407,
+              "actual_gap_m": 0.5469566583633423
+            },
+            "pre200_100": {
+              "left_N": [
+                3.9348385334014893,
+                0.06302901357412338
+              ],
+              "right_N": [
+                5.992199897766113,
+                1.4119576215744019
+              ],
+              "armor_over_weight": 0.13558773696422577,
+              "planned_gap_m": 0.5049741268157959,
+              "actual_gap_m": 0.5312539339065552
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5049741268157959,
+              "actual_gap_m": 0.5024324655532837
+            }
+          },
+          "40": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "41": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.504985388126812,
+            "first_drop_s": 18.28,
+            "pre400_200": {
+              "left_N": [
+                49.245731353759766,
+                5.680699825286865
+              ],
+              "right_N": [
+                49.07323455810547,
+                6.902462959289551
+              ],
+              "armor_over_weight": 1.2524114847183228,
+              "planned_gap_m": 0.4701603353023529,
+              "actual_gap_m": 0.5185489058494568
+            },
+            "pre200_100": {
+              "left_N": [
+                0.41786274313926697,
+                0.3011748492717743
+              ],
+              "right_N": [
+                0.10094986110925674,
+                0.10539458692073822
+              ],
+              "armor_over_weight": 0.04046615585684776,
+              "planned_gap_m": 0.4701603055000305,
+              "actual_gap_m": 0.5274953842163086
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4701603055000305,
+              "actual_gap_m": 0.48689451813697815
+            }
+          },
+          "42": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.6212384686385235,
+            "first_drop_s": 10.02,
+            "pre400_200": {
+              "left_N": [
+                60.15472412109375,
+                5.285391330718994
+              ],
+              "right_N": [
+                60.190147399902344,
+                5.279769420623779
+              ],
+              "armor_over_weight": 1.124825358390808,
+              "planned_gap_m": 0.4455527365207672,
+              "actual_gap_m": 0.49453243613243103
+            },
+            "pre200_100": {
+              "left_N": [
+                3.2049498558044434,
+                2.002012252807617
+              ],
+              "right_N": [
+                1.999616026878357,
+                2.00169038772583
+              ],
+              "armor_over_weight": 0.42625629901885986,
+              "planned_gap_m": 0.4455527365207672,
+              "actual_gap_m": 0.4974282383918762
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4455527365207672,
+              "actual_gap_m": 0.4636051654815674
+            }
+          },
+          "43": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "44": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.7823103778886769,
+            "first_drop_s": 14.28,
+            "pre400_200": {
+              "left_N": [
+                49.65605926513672,
+                3.536886692047119
+              ],
+              "right_N": [
+                41.118247985839844,
+                5.92025899887085
+              ],
+              "armor_over_weight": 0.9805208444595337,
+              "planned_gap_m": 0.4882000982761383,
+              "actual_gap_m": 0.5345181226730347
+            },
+            "pre200_100": {
+              "left_N": [
+                7.472479343414307,
+                1.5400995016098022
+              ],
+              "right_N": [
+                5.348911762237549,
+                0.11435742676258087
+              ],
+              "armor_over_weight": 0.17153479158878326,
+              "planned_gap_m": 0.4882000982761383,
+              "actual_gap_m": 0.5183307528495789
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4882000982761383,
+              "actual_gap_m": 0.4925076961517334
+            }
+          },
+          "45": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9485211309866819,
+            "first_drop_s": 14.7,
+            "pre400_200": {
+              "left_N": [
+                54.99325942993164,
+                4.422467231750488
+              ],
+              "right_N": [
+                49.4349479675293,
+                5.620257377624512
+              ],
+              "armor_over_weight": 0.9960681796073914,
+              "planned_gap_m": 0.39906126260757446,
+              "actual_gap_m": 0.4386797547340393
+            },
+            "pre200_100": {
+              "left_N": [
+                40.8177604675293,
+                5.257578372955322
+              ],
+              "right_N": [
+                32.61404037475586,
+                2.458138942718506
+              ],
+              "armor_over_weight": 0.7652684450149536,
+              "planned_gap_m": 0.39906126260757446,
+              "actual_gap_m": 0.43222856521606445
+            },
+            "pre100_0": {
+              "left_N": [
+                0.18565557897090912,
+                0.09497667849063873
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.009420077316462994,
+              "planned_gap_m": 0.39906126260757446,
+              "actual_gap_m": 0.39337173104286194
+            }
+          },
+          "46": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "47": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9654127038497045,
+            "first_drop_s": 15.1,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.20728430151939392,
+                0.19850246608257294
+              ],
+              "armor_over_weight": 0.01663556508719921,
+              "planned_gap_m": 0.5188418626785278,
+              "actual_gap_m": 0.49972090125083923
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5188419222831726,
+              "actual_gap_m": 0.4954022467136383
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5188419222831726,
+              "actual_gap_m": 0.5311998724937439
+            }
+          },
+          "48": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.3475443617811074,
+            "first_drop_s": 16.16,
+            "pre400_200": {
+              "left_N": [
+                41.70167922973633,
+                4.842892646789551
+              ],
+              "right_N": [
+                48.93977737426758,
+                4.0801310539245605
+              ],
+              "armor_over_weight": 0.9064551591873169,
+              "planned_gap_m": 0.5173588991165161,
+              "actual_gap_m": 0.5629339814186096
+            },
+            "pre200_100": {
+              "left_N": [
+                1.0201678276062012,
+                -0.09318545460700989
+              ],
+              "right_N": [
+                1.6431691646575928,
+                0.505918562412262
+              ],
+              "armor_over_weight": 0.04192794859409332,
+              "planned_gap_m": 0.5173588991165161,
+              "actual_gap_m": 0.5424121022224426
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5173588991165161,
+              "actual_gap_m": 0.5223889946937561
+            }
+          },
+          "49": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.25912788543323906,
+            "first_drop_s": 11.56,
+            "pre400_200": {
+              "left_N": [
+                38.94039535522461,
+                4.04853630065918
+              ],
+              "right_N": [
+                34.29525375366211,
+                4.578737258911133
+              ],
+              "armor_over_weight": 0.8736326098442078,
+              "planned_gap_m": 0.3853982090950012,
+              "actual_gap_m": 0.43583622574806213
+            },
+            "pre200_100": {
+              "left_N": [
+                0.03771985322237015,
+                0.006526037584990263
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0006608529365621507,
+              "planned_gap_m": 0.3853982388973236,
+              "actual_gap_m": 0.4090767800807953
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.3853982388973236,
+              "actual_gap_m": 0.39286303520202637
+            }
+          },
+          "50": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "51": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.2566235948444842,
+            "first_drop_s": 16.0,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                29.398971557617188,
+                3.2284929752349854
+              ],
+              "armor_over_weight": 0.28351083397865295,
+              "planned_gap_m": 0.4896222651004791,
+              "actual_gap_m": 0.5306954383850098
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4896222651004791,
+              "actual_gap_m": 0.5241138935089111
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4896222651004791,
+              "actual_gap_m": 0.49653345346450806
+            }
+          },
+          "52": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8084859576944039,
+            "first_drop_s": 16.86,
+            "pre400_200": {
+              "left_N": [
+                94.54784393310547,
+                6.548589706420898
+              ],
+              "right_N": [
+                82.43910217285156,
+                3.0351388454437256
+              ],
+              "armor_over_weight": 0.9471747875213623,
+              "planned_gap_m": 0.49543896317481995,
+              "actual_gap_m": 0.5332387089729309
+            },
+            "pre200_100": {
+              "left_N": [
+                5.851771831512451,
+                1.8849009275436401
+              ],
+              "right_N": [
+                4.373769283294678,
+                -1.6123570203781128
+              ],
+              "armor_over_weight": 0.026935936883091927,
+              "planned_gap_m": 0.49543896317481995,
+              "actual_gap_m": 0.49028855562210083
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.49543896317481995,
+              "actual_gap_m": 0.429548978805542
+            }
+          },
+          "53": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.5356289320025465,
+            "first_drop_s": 15.68,
+            "pre400_200": {
+              "left_N": [
+                35.02619552612305,
+                3.5828442573547363
+              ],
+              "right_N": [
+                35.87872314453125,
+                3.844531536102295
+              ],
+              "armor_over_weight": 0.7843017578125,
+              "planned_gap_m": 0.44144171476364136,
+              "actual_gap_m": 0.48823243379592896
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.44144171476364136,
+              "actual_gap_m": 0.46019044518470764
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.44144171476364136,
+              "actual_gap_m": 0.4463922381401062
+            }
+          },
+          "54": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8564381531424559,
+            "first_drop_s": 15.04,
+            "pre400_200": {
+              "left_N": [
+                62.56985092163086,
+                6.186949253082275
+              ],
+              "right_N": [
+                63.42363357543945,
+                4.491487503051758
+              ],
+              "armor_over_weight": 1.1080375909805298,
+              "planned_gap_m": 0.47428783774375916,
+              "actual_gap_m": 0.525320827960968
+            },
+            "pre200_100": {
+              "left_N": [
+                2.7060742378234863,
+                2.6704061031341553
+              ],
+              "right_N": [
+                3.9020426273345947,
+                1.2799817323684692
+              ],
+              "armor_over_weight": 0.4099081754684448,
+              "planned_gap_m": 0.47428780794143677,
+              "actual_gap_m": 0.5272060036659241
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.47428780794143677,
+              "actual_gap_m": 0.49232548475265503
+            }
+          },
+          "55": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "56": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.6076073648172873,
+            "first_drop_s": 18.32,
+            "pre400_200": {
+              "left_N": [
+                61.91209030151367,
+                6.170502185821533
+              ],
+              "right_N": [
+                62.059383392333984,
+                6.396474838256836
+              ],
+              "armor_over_weight": 1.1315630674362183,
+              "planned_gap_m": 0.5062904953956604,
+              "actual_gap_m": 0.5569542050361633
+            },
+            "pre200_100": {
+              "left_N": [
+                0.43880990147590637,
+                0.36013373732566833
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.03242737427353859,
+              "planned_gap_m": 0.5062904953956604,
+              "actual_gap_m": 0.5430225133895874
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5062904953956604,
+              "actual_gap_m": 0.510022759437561
+            }
+          },
+          "57": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "58": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 0.9316790772185399
+          },
+          "59": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "60": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.10348756202433185,
+            "first_drop_s": 12.56,
+            "pre400_200": {
+              "left_N": [
+                50.75157928466797,
+                3.508018732070923
+              ],
+              "right_N": [
+                43.05311965942383,
+                4.1109418869018555
+              ],
+              "armor_over_weight": 0.9045720100402832,
+              "planned_gap_m": 0.4830504357814789,
+              "actual_gap_m": 0.5303750038146973
+            },
+            "pre200_100": {
+              "left_N": [
+                0.5150632262229919,
+                0.3129671514034271
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.03715747594833374,
+              "planned_gap_m": 0.4830504357814789,
+              "actual_gap_m": 0.5085833668708801
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4830504357814789,
+              "actual_gap_m": 0.4871175289154053
+            }
+          },
+          "61": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.1090820339862004,
+            "first_drop_s": 18.44,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4580060541629791,
+              "actual_gap_m": 0.5286098122596741
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4580060541629791,
+              "actual_gap_m": 0.6158548593521118
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4580060541629791,
+              "actual_gap_m": 0.7103905081748962
+            }
+          },
+          "62": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "63": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          }
+        }
+      }
+    },
+    "slow": {
+      "fixed": {
+        "counts": {
+          "armor_carry": 0,
+          "armor_transport": 2,
+          "chassis_touched": 0,
+          "endpoint_loaded": 1,
+          "airborne": 4,
+          "dropped": 3
+        },
+        "cases": {
+          "8": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.4648707052584046,
+            "first_drop_s": 7.56,
+            "pre400_200": {
+              "left_N": [
+                50.23060607910156,
+                2.917715072631836
+              ],
+              "right_N": [
+                41.69102478027344,
+                4.269874572753906
+              ],
+              "armor_over_weight": 0.9150995016098022,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.5031722784042358
+            },
+            "pre200_100": {
+              "left_N": [
+                0.3047234117984772,
+                0.22906243801116943
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.029163451865315437,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.4805533289909363
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4583779275417328,
+              "actual_gap_m": 0.4619801640510559
+            }
+          },
+          "9": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9467418907835629,
+            "first_drop_s": 15.24,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                9.559032440185547,
+                0.11274830996990204
+              ],
+              "armor_over_weight": 0.011049452237784863,
+              "planned_gap_m": 0.47126540541648865,
+              "actual_gap_m": 0.51546710729599
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.47126540541648865,
+              "actual_gap_m": 0.5733169317245483
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.47126540541648865,
+              "actual_gap_m": 0.653699517250061
+            }
+          },
+          "10": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "11": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "12": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "13": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "14": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 1.078780504201992
+          },
+          "15": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0695610223614391,
+            "first_drop_s": 14.46,
+            "pre400_200": {
+              "left_N": [
+                51.472103118896484,
+                3.3132200241088867
+              ],
+              "right_N": [
+                45.72023391723633,
+                6.303627014160156
+              ],
+              "armor_over_weight": 1.0022999048233032,
+              "planned_gap_m": 0.4455130994319916,
+              "actual_gap_m": 0.47206515073776245
+            },
+            "pre200_100": {
+              "left_N": [
+                49.95612335205078,
+                4.481372356414795
+              ],
+              "right_N": [
+                37.47536087036133,
+                4.262088775634766
+              ],
+              "armor_over_weight": 0.9112727642059326,
+              "planned_gap_m": 0.4455130696296692,
+              "actual_gap_m": 0.4724882245063782
+            },
+            "pre100_0": {
+              "left_N": [
+                1.4344373941421509,
+                0.7994421720504761
+              ],
+              "right_N": [
+                0.5604187846183777,
+                -0.06497655063867569
+              ],
+              "armor_over_weight": 0.07654845714569092,
+              "planned_gap_m": 0.4455130696296692,
+              "actual_gap_m": 0.44758859276771545
+            }
+          }
+        }
+      },
+      "unseen": {
+        "counts": {
+          "armor_carry": 1,
+          "armor_transport": 9,
+          "chassis_touched": 2,
+          "endpoint_loaded": 4,
+          "airborne": 20,
+          "dropped": 18
+        },
+        "cases": {
+          "32": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "33": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.256598716435688,
+            "first_drop_s": 17.9,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.42452946305274963,
+              "actual_gap_m": 0.45932507514953613
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.42452946305274963,
+              "actual_gap_m": 0.45296087861061096
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.42452946305274963,
+              "actual_gap_m": 0.3604341447353363
+            }
+          },
+          "34": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "35": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.9446995129504128,
+            "first_drop_s": 16.88,
+            "pre400_200": {
+              "left_N": [
+                43.55172348022461,
+                7.089130401611328
+              ],
+              "right_N": [
+                37.284976959228516,
+                3.497502326965332
+              ],
+              "armor_over_weight": 1.0155203342437744,
+              "planned_gap_m": 0.4943601191043854,
+              "actual_gap_m": 0.518319308757782
+            },
+            "pre200_100": {
+              "left_N": [
+                6.092780113220215,
+                2.3664329051971436
+              ],
+              "right_N": [
+                4.603643894195557,
+                -0.8198228478431702
+              ],
+              "armor_over_weight": 0.14835822582244873,
+              "planned_gap_m": 0.4943601191043854,
+              "actual_gap_m": 0.4793701767921448
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4943601191043854,
+              "actual_gap_m": 0.40422192215919495
+            }
+          },
+          "36": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.29914632881276315,
+            "first_drop_s": 10.36,
+            "pre400_200": {
+              "left_N": [
+                31.63422966003418,
+                4.233638286590576
+              ],
+              "right_N": [
+                26.331743240356445,
+                4.558897495269775
+              ],
+              "armor_over_weight": 0.8534966111183167,
+              "planned_gap_m": 0.37250301241874695,
+              "actual_gap_m": 0.4158939719200134
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.37250301241874695,
+              "actual_gap_m": 0.39329856634140015
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.37250301241874695,
+              "actual_gap_m": 0.38152772188186646
+            }
+          },
+          "37": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "38": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.4683430547866436,
+            "first_drop_s": 14.88,
+            "pre400_200": {
+              "left_N": [
+                45.322471618652344,
+                5.1770219802856445
+              ],
+              "right_N": [
+                45.05988693237305,
+                5.663516044616699
+              ],
+              "armor_over_weight": 1.124505639076233,
+              "planned_gap_m": 0.4898948669433594,
+              "actual_gap_m": 0.5320097208023071
+            },
+            "pre200_100": {
+              "left_N": [
+                0.5941056609153748,
+                0.26660481095314026
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.027655325829982758,
+              "planned_gap_m": 0.4898948669433594,
+              "actual_gap_m": 0.5149105787277222
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4898948669433594,
+              "actual_gap_m": 0.4866050183773041
+            }
+          },
+          "39": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.1889190323850478,
+            "first_drop_s": 10.18,
+            "pre400_200": {
+              "left_N": [
+                26.681625366210938,
+                5.85720157623291
+              ],
+              "right_N": [
+                29.890939712524414,
+                4.929543495178223
+              ],
+              "armor_over_weight": 0.9915685057640076,
+              "planned_gap_m": 0.5149741768836975,
+              "actual_gap_m": 0.551005482673645
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.2088571935892105,
+                0.12037673592567444
+              ],
+              "armor_over_weight": 0.011065597645938396,
+              "planned_gap_m": 0.5149741768836975,
+              "actual_gap_m": 0.534568190574646
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5149741768836975,
+              "actual_gap_m": 0.5097886919975281
+            }
+          },
+          "40": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "41": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.5007188799568283,
+            "first_drop_s": 18.42,
+            "pre400_200": {
+              "left_N": [
+                46.85796356201172,
+                4.731832981109619
+              ],
+              "right_N": [
+                46.212196350097656,
+                5.985019683837891
+              ],
+              "armor_over_weight": 1.066656231880188,
+              "planned_gap_m": 0.4801602363586426,
+              "actual_gap_m": 0.519771933555603
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4801602363586426,
+              "actual_gap_m": 0.5148375630378723
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4801602363586426,
+              "actual_gap_m": 0.47810354828834534
+            }
+          },
+          "42": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.6524760400438936,
+            "first_drop_s": 10.52,
+            "pre400_200": {
+              "left_N": [
+                53.47920608520508,
+                5.179525375366211
+              ],
+              "right_N": [
+                53.72165298461914,
+                4.713122844696045
+              ],
+              "armor_over_weight": 1.053226113319397,
+              "planned_gap_m": 0.45555272698402405,
+              "actual_gap_m": 0.49579834938049316
+            },
+            "pre200_100": {
+              "left_N": [
+                6.055002689361572,
+                2.773378849029541
+              ],
+              "right_N": [
+                5.378238201141357,
+                3.0094850063323975
+              ],
+              "armor_over_weight": 0.6156756281852722,
+              "planned_gap_m": 0.45555272698402405,
+              "actual_gap_m": 0.4997484087944031
+            },
+            "pre100_0": {
+              "left_N": [
+                0.7410778403282166,
+                0.5087330937385559
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.054162535816431046,
+              "planned_gap_m": 0.45555272698402405,
+              "actual_gap_m": 0.46915754675865173
+            }
+          },
+          "43": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "44": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.42957106072466833,
+            "first_drop_s": 13.66,
+            "pre400_200": {
+              "left_N": [
+                39.42852783203125,
+                3.795010566711426
+              ],
+              "right_N": [
+                31.50540542602539,
+                4.774494171142578
+              ],
+              "armor_over_weight": 0.8884899020195007,
+              "planned_gap_m": 0.49819129705429077,
+              "actual_gap_m": 0.5372343063354492
+            },
+            "pre200_100": {
+              "left_N": [
+                0.1813260316848755,
+                0.15611448884010315
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.01618601568043232,
+              "planned_gap_m": 0.49819129705429077,
+              "actual_gap_m": 0.5156494379043579
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.49819129705429077,
+              "actual_gap_m": 0.5017386674880981
+            }
+          },
+          "45": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.7713332550453269,
+            "first_drop_s": 12.24,
+            "pre400_200": {
+              "left_N": [
+                42.61223220825195,
+                5.067818641662598
+              ],
+              "right_N": [
+                42.634918212890625,
+                5.222194671630859
+              ],
+              "armor_over_weight": 1.0205949544906616,
+              "planned_gap_m": 0.40906113386154175,
+              "actual_gap_m": 0.4519829750061035
+            },
+            "pre200_100": {
+              "left_N": [
+                5.005941867828369,
+                1.7218788862228394
+              ],
+              "right_N": [
+                3.9489150047302246,
+                3.2975986003875732
+              ],
+              "armor_over_weight": 0.4978471100330353,
+              "planned_gap_m": 0.40906113386154175,
+              "actual_gap_m": 0.45505037903785706
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.40906113386154175,
+              "actual_gap_m": 0.4339262545108795
+            }
+          },
+          "46": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "47": {
+            "armor_carry": true,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 0.8878036290862141
+          },
+          "48": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.1690889644654536,
+            "first_drop_s": 16.02,
+            "pre400_200": {
+              "left_N": [
+                30.93977928161621,
+                4.636772155761719
+              ],
+              "right_N": [
+                36.049156188964844,
+                4.43855094909668
+              ],
+              "armor_over_weight": 0.9219266772270203,
+              "planned_gap_m": 0.5273584723472595,
+              "actual_gap_m": 0.5638819932937622
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.27443069219589233,
+                0.12584614753723145
+              ],
+              "armor_over_weight": 0.012784219346940517,
+              "planned_gap_m": 0.5273584723472595,
+              "actual_gap_m": 0.545406699180603
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5273584723472595,
+              "actual_gap_m": 0.5312291383743286
+            }
+          },
+          "49": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.0654254155052012,
+            "first_drop_s": 11.0,
+            "pre400_200": {
+              "left_N": [
+                38.50215530395508,
+                4.016779899597168
+              ],
+              "right_N": [
+                32.134666442871094,
+                4.468581676483154
+              ],
+              "armor_over_weight": 0.8592619895935059,
+              "planned_gap_m": 0.3953991234302521,
+              "actual_gap_m": 0.4385899603366852
+            },
+            "pre200_100": {
+              "left_N": [
+                0.28510135412216187,
+                0.16566328704357147
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.01677573472261429,
+              "planned_gap_m": 0.3953991234302521,
+              "actual_gap_m": 0.41966429352760315
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.3953991234302521,
+              "actual_gap_m": 0.4030832350254059
+            }
+          },
+          "50": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "51": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.2919158705761262,
+            "first_drop_s": 17.16,
+            "pre400_200": {
+              "left_N": [
+                21.592500686645508,
+                2.9503262042999268
+              ],
+              "right_N": [
+                20.168399810791016,
+                3.4952430725097656
+              ],
+              "armor_over_weight": 0.5660191178321838,
+              "planned_gap_m": 0.499624103307724,
+              "actual_gap_m": 0.5242222547531128
+            },
+            "pre200_100": {
+              "left_N": [
+                0.025414738804101944,
+                0.011374926194548607
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0009988917736336589,
+              "planned_gap_m": 0.499624103307724,
+              "actual_gap_m": 0.5084721446037292
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.499624103307724,
+              "actual_gap_m": 0.49471187591552734
+            }
+          },
+          "52": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.8050541147018713,
+            "first_drop_s": 17.1,
+            "pre400_200": {
+              "left_N": [
+                70.80162811279297,
+                5.99297571182251
+              ],
+              "right_N": [
+                61.8607177734375,
+                3.720097303390503
+              ],
+              "armor_over_weight": 0.9599580764770508,
+              "planned_gap_m": 0.5054373741149902,
+              "actual_gap_m": 0.5424706339836121
+            },
+            "pre200_100": {
+              "left_N": [
+                6.544894218444824,
+                1.8698159456253052
+              ],
+              "right_N": [
+                4.754568576812744,
+                -1.0371670722961426
+              ],
+              "armor_over_weight": 0.08229198306798935,
+              "planned_gap_m": 0.5054373741149902,
+              "actual_gap_m": 0.5081542134284973
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.5054373741149902,
+              "actual_gap_m": 0.4554481506347656
+            }
+          },
+          "53": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.2845966227369532,
+            "first_drop_s": 14.42,
+            "pre400_200": {
+              "left_N": [
+                30.800724029541016,
+                3.8746609687805176
+              ],
+              "right_N": [
+                33.7984733581543,
+                4.9239115715026855
+              ],
+              "armor_over_weight": 0.9290947318077087,
+              "planned_gap_m": 0.4514409005641937,
+              "actual_gap_m": 0.49195951223373413
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.17799711227416992,
+                0.05303351953625679
+              ],
+              "armor_over_weight": 0.005600131582468748,
+              "planned_gap_m": 0.4514409005641937,
+              "actual_gap_m": 0.4724276065826416
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4514409005641937,
+              "actual_gap_m": 0.4575421214103699
+            }
+          },
+          "54": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.835546014379771,
+            "first_drop_s": 15.76,
+            "pre400_200": {
+              "left_N": [
+                57.446651458740234,
+                5.4224958419799805
+              ],
+              "right_N": [
+                57.66381072998047,
+                4.838326930999756
+              ],
+              "armor_over_weight": 1.0647042989730835,
+              "planned_gap_m": 0.4842877984046936,
+              "actual_gap_m": 0.5262407064437866
+            },
+            "pre200_100": {
+              "left_N": [
+                5.886731147766113,
+                4.076902866363525
+              ],
+              "right_N": [
+                7.398409366607666,
+                1.4965263605117798
+              ],
+              "armor_over_weight": 0.5783214569091797,
+              "planned_gap_m": 0.4842877984046936,
+              "actual_gap_m": 0.529526948928833
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4842877984046936,
+              "actual_gap_m": 0.5092835426330566
+            }
+          },
+          "55": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "56": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": true,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.6149841145076493,
+            "first_drop_s": 19.2,
+            "pre400_200": {
+              "left_N": [
+                53.076107025146484,
+                7.3427557945251465
+              ],
+              "right_N": [
+                53.694786071777344,
+                5.36488676071167
+              ],
+              "armor_over_weight": 1.1442290544509888,
+              "planned_gap_m": 0.516290545463562,
+              "actual_gap_m": 0.5565373301506042
+            },
+            "pre200_100": {
+              "left_N": [
+                0.29197657108306885,
+                0.18564000725746155
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.016715506091713905,
+              "planned_gap_m": 0.516290545463562,
+              "actual_gap_m": 0.5288034677505493
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.516290545463562,
+              "actual_gap_m": 0.5073046088218689
+            }
+          },
+          "57": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "58": {
+            "armor_carry": false,
+            "armor_transport": true,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": false,
+            "progress_m": 0.7103048212438212
+          },
+          "59": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "60": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 0.005369375549886257,
+            "first_drop_s": 11.54,
+            "pre400_200": {
+              "left_N": [
+                47.12811279296875,
+                3.028442621231079
+              ],
+              "right_N": [
+                38.032012939453125,
+                4.996801853179932
+              ],
+              "armor_over_weight": 0.9528087377548218,
+              "planned_gap_m": 0.4930497109889984,
+              "actual_gap_m": 0.5335653424263
+            },
+            "pre200_100": {
+              "left_N": [
+                1.1079411506652832,
+                0.6219622492790222
+              ],
+              "right_N": [
+                0.4432956576347351,
+                -0.015617592260241508
+              ],
+              "armor_over_weight": 0.07198914140462875,
+              "planned_gap_m": 0.4930497109889984,
+              "actual_gap_m": 0.515049159526825
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4930497109889984,
+              "actual_gap_m": 0.4963003098964691
+            }
+          },
+          "61": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": true,
+            "airborne": true,
+            "dropped": true,
+            "progress_m": 1.0340634179101107,
+            "first_drop_s": 19.88,
+            "pre400_200": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                18.77375030517578,
+                1.9268652200698853
+              ],
+              "armor_over_weight": 0.18921811878681183,
+              "planned_gap_m": 0.4680076241493225,
+              "actual_gap_m": 0.4874797463417053
+            },
+            "pre200_100": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                2.9703993797302246,
+                0.9540749788284302
+              ],
+              "armor_over_weight": 0.09369014203548431,
+              "planned_gap_m": 0.4680076241493225,
+              "actual_gap_m": 0.49336951971054077
+            },
+            "pre100_0": {
+              "left_N": [
+                0.0,
+                0.0
+              ],
+              "right_N": [
+                0.0,
+                0.0
+              ],
+              "armor_over_weight": 0.0,
+              "planned_gap_m": 0.4680076241493225,
+              "actual_gap_m": 0.4974142909049988
+            }
+          },
+          "62": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          },
+          "63": {
+            "armor_carry": false,
+            "armor_transport": false,
+            "chassis_touched": false,
+            "endpoint_loaded": false,
+            "airborne": false,
+            "dropped": false,
+            "progress_m": 0.0
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "narrow": {
+      "pass_gate": false,
+      "conditions": {
+        "fixed_armor_carry_maintained": true,
+        "fixed_airborne_maintained": true,
+        "fixed_dropped_not_increased": false,
+        "fixed_chassis_touched_not_increased": true,
+        "fixed_endpoint_loaded_not_increased": true,
+        "unseen_armor_carry_maintained": true,
+        "unseen_airborne_maintained": true,
+        "unseen_dropped_not_increased": true,
+        "unseen_chassis_touched_not_increased": true,
+        "unseen_endpoint_loaded_not_increased": true,
+        "case14_success": true,
+        "strict_success_gained": false
+      }
+    },
+    "slow": {
+      "pass_gate": false,
+      "conditions": {
+        "fixed_armor_carry_maintained": false,
+        "fixed_airborne_maintained": true,
+        "fixed_dropped_not_increased": true,
+        "fixed_chassis_touched_not_increased": true,
+        "fixed_endpoint_loaded_not_increased": true,
+        "unseen_armor_carry_maintained": true,
+        "unseen_airborne_maintained": true,
+        "unseen_dropped_not_increased": true,
+        "unseen_chassis_touched_not_increased": true,
+        "unseen_endpoint_loaded_not_increased": true,
+        "case14_success": false,
+        "strict_success_gained": true
+      }
+    }
+  },
+  "selected": null,
+  "narrow_target_still_loses_support": true,
+  "speed_cap_supported": true
+}

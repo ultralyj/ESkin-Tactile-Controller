@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "start": "/public<local>/iter_0000010.pt",
+  "sha256": "44316227676bae2b133e7e5606d0b1611a6bd14a7d1ce812e4e4f7e27d59fe1d",
+  "original_armor": [
+    0.05818315968,
+    0.11475518346,
+    0.08176382631,
+    0.09973462671,
+    -1.72252643108,
+    2.604616642,
+    0.09000000358,
+    0.69579446316,
+    0.58814018965,
+    0.70661818981,
+    0.99893277884,
+    -0.9776328802,
+    2.06511235237,
+    0.00890526827,
+    -0.10046888888
+  ],
+  "original_grasp": [
+    0.08618542551994324,
+    0.09364044666290283,
+    0.02540292777121067,
+    0.010713860392570496,
+    0.4100038409233093,
+    1.2146625518798828,
+    0.36000001430511475,
+    0.803870677947998,
+    0.9774471521377563,
+    0.043082233518362045
+  ],
+  "narrow_half_gap_delta_m": -0.005,
+  "slow_linear_cap_multiplier": 0.8,
+  "gate": "Strict gain in at least one split, no strict/airborne regressions or extra drops/chassis/wrist events in either split and fixed #14 successful.",
+  "training": "If qualified, paired 25 updates each from the same iter10 checkpoint and optimizer; no extra drop reward."
+}

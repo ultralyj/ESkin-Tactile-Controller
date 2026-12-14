@@ -1,0 +1,193 @@
+{
+  "version": "3.0.1",
+  "training": {
+    "G": {
+      "actor": 1480,
+      "critic": 1728,
+      "seconds": 463.9338408999902,
+      "open": 59950,
+      "early": 59950,
+      "loaded_air": 0,
+      "changed": 59903,
+      "free_air": 0,
+      "prefix": 0,
+      "done": 520,
+      "hits": 26,
+      "drops_recorded": 276,
+      "fresh_frames": 589824,
+      "pre_frames": 0,
+      "load_frames": 0,
+      "risk_frames": 0
+    },
+    "C": {
+      "actor": 1719,
+      "critic": 1728,
+      "seconds": 538.6184166000166,
+      "open": 64972,
+      "early": 64972,
+      "loaded_air": 0,
+      "changed": 64933,
+      "free_air": 0,
+      "prefix": 0,
+      "done": 617,
+      "hits": 24,
+      "drops_recorded": 329,
+      "fresh_frames": 472325,
+      "pre_frames": 117499,
+      "load_frames": 0,
+      "risk_frames": 0,
+      "sources": 157
+    },
+    "D": {
+      "actor": 1719,
+      "critic": 1728,
+      "seconds": 500.1147397000168,
+      "open": 64947,
+      "early": 64947,
+      "loaded_air": 0,
+      "changed": 64919,
+      "free_air": 0,
+      "prefix": 0,
+      "done": 618,
+      "hits": 26,
+      "drops_recorded": 326,
+      "fresh_frames": 472642,
+      "pre_frames": 117182,
+      "load_frames": 0,
+      "risk_frames": 0,
+      "sources": 157
+    },
+    "S": {
+      "actor": 1719,
+      "critic": 1728,
+      "seconds": 495.6788567000185,
+      "open": 65180,
+      "early": 65180,
+      "loaded_air": 0,
+      "changed": 65156,
+      "free_air": 0,
+      "prefix": 0,
+      "done": 618,
+      "hits": 22,
+      "drops_recorded": 311,
+      "fresh_frames": 472017,
+      "pre_frames": 117807,
+      "load_frames": 0,
+      "risk_frames": 0,
+      "sources": 157
+    }
+  },
+  "scores": {
+    "F": {
+      "hit": 7,
+      "clean": [
+        64,
+        79
+      ],
+      "grasp": 17,
+      "drop": 15,
+      "wrist": 20,
+      "chassis": 9,
+      "tipped": 0,
+      "dual_changes": 0,
+      "abs_mm": 0.0,
+      "abs_mrad": 0.0
+    },
+    "Frepeat": {
+      "hit": 8,
+      "clean": [
+        43,
+        64,
+        79
+      ],
+      "grasp": 18,
+      "drop": 15,
+      "wrist": 21,
+      "chassis": 13,
+      "tipped": 0,
+      "dual_changes": 0,
+      "abs_mm": 0.0,
+      "abs_mrad": 0.0
+    },
+    "G192": {
+      "hit": 7,
+      "clean": [
+        64,
+        79
+      ],
+      "grasp": 17,
+      "drop": 15,
+      "wrist": 17,
+      "chassis": 13,
+      "tipped": 0,
+      "dual_changes": 9114,
+      "abs_mm": 0.20467139780521393,
+      "abs_mrad": 2.1077821254730225
+    },
+    "C192": {
+      "hit": 7,
+      "clean": [
+        64,
+        79
+      ],
+      "grasp": 17,
+      "drop": 15,
+      "wrist": 16,
+      "chassis": 12,
+      "tipped": 0,
+      "dual_changes": 9112,
+      "abs_mm": 1.026750087738037,
+      "abs_mrad": 3.238166093826294
+    },
+    "D192": {
+      "hit": 7,
+      "clean": [
+        64,
+        79
+      ],
+      "grasp": 17,
+      "drop": 15,
+      "wrist": 18,
+      "chassis": 10,
+      "tipped": 0,
+      "dual_changes": 9115,
+      "abs_mm": 1.5005022287368774,
+      "abs_mrad": 3.546095609664917
+    },
+    "S192": {
+      "hit": 7,
+      "clean": [
+        64,
+        79
+      ],
+      "grasp": 15,
+      "drop": 13,
+      "wrist": 16,
+      "chassis": 8,
+      "tipped": 0,
+      "dual_changes": 9146,
+      "abs_mm": 3.372286796569824,
+      "abs_mrad": 3.0132808685302734
+    }
+  },
+  "eligible": [],
+  "checkpoints": {
+    "G48.pt": "d35b7befc06ca67210ae6b79e63ae40fd515d00b91e2520d9dc6d53049a183a8",
+    "G96.pt": "16b1e717fb68c52fa02d65e5a48978d9ecfe62a598392aaa23b25cb0479bd32b",
+    "G144.pt": "c45799ca5d31ecd38effa245db06791af575b5d6b1cb76f9d5dc4df121d30776",
+    "G192.pt": "6dce9a6549eebe088b0a8de063118a1d65efcd01631083762a57ac287f9c4e5a",
+    "C48.pt": "2d7fe1d55773d18fd45e500c4076a35aa10a75b81169716e1b9a5dd1852d7987",
+    "C96.pt": "2734e96bbda2ee3431ae5e1171f5b807e90ece642b6e6ad1ad4e7385c37b6ac2",
+    "C144.pt": "16adeacfdd88adbc73149d885d45440b73a2e6880f2963ee93883856be290498",
+    "C192.pt": "e87795f024e7054032f0972921a2beda5eadf87f91915b0963110a2f3be4bdab",
+    "D48.pt": "cf7f4c4825bcf5ee24c6224762fcc8281bb4f963b711fe345b517f7faa97953a",
+    "D96.pt": "959cf9bf671316970b58d302ebfdca9b42c6728bfa2d99b5633d0d4739b2d968",
+    "D144.pt": "22711d7553517294b3f89c8bac101f8cabe8031bb366e62f0c356221bbc74260",
+    "D192.pt": "c91e8320deebbc4aa93987bfef537b085f5913707ac67cb622cf6137f02d8fd4",
+    "S48.pt": "b1f6594e0f6878edf777f5c92dcc2fc3df2d05bdd8f8a02543134206316e007d",
+    "S96.pt": "1dea990a26a256ecf94e1e4da3fc8e2a07ec79f015d3c744b69e704292c046d5",
+    "S144.pt": "c83cbf8e7b474928d8e0140f54f75c767d88590ad7a6c6f63a2f79b9a2061fbe",
+    "S192.pt": "07aca94edc6ba9ac7e708fe5beae0c6455825b64802fd5fea29aca53fc91f180"
+  },
+  "checks": "passed"
+}

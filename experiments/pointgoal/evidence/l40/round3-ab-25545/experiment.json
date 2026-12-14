@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "seed": 42,
+  "num_envs": 512,
+  "horizon": 24,
+  "updates": 25,
+  "new_environment_steps": 307200,
+  "resume": "/public<local>/iter_0000010.pt",
+  "resume_sha256": "44316227676bae2b133e7e5606d0b1611a6bd14a7d1ce812e4e4f7e27d59fe1d",
+  "first_iteration": 10,
+  "final_iteration": 35,
+  "arm_scale_factor": 0.5,
+  "base_scale_factor": 0.0,
+  "adaptive": false,
+  "first_drop_penalty": {
+    "A": 0.0,
+    "B": 2.0
+  }
+}

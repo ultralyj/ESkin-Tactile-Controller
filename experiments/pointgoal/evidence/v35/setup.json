@@ -1,0 +1,59 @@
+{
+ "version": "3.5.10",
+ "stage": 4,
+ "n": 512,
+ "banks": [
+  451100,
+  451101
+ ],
+ "parents": [
+  "a07/step0020.pt",
+  "b03/step0040.pt",
+  "c04/step0019.pt"
+ ],
+ "horizon": 850,
+ "seed": 456001,
+ "until": 1797252675.815248,
+ "period": 3,
+ "steps": 18,
+ "lr": 0.00068,
+ "sigma": 0.5,
+ "rest_fraction": 0.12,
+ "style": "settle",
+ "offset": [
+  0.09,
+  0.52,
+  0,
+  0,
+  0.58,
+  -0.18
+ ],
+ "scale": [
+  0.054,
+  0.34,
+  0.009,
+  0.45,
+  0.34,
+  0.46
+ ],
+ "settle_controls": [
+  "distance_m",
+  "damping",
+  "grip_m",
+  "xy_trim",
+  "arm_smoothing",
+  "rotation_trim"
+ ],
+ "sources": {
+  "harbor\\runs\\teacher-v35-local01\\a07\\step0020.pt": "26116e7de85a413869cbb565947f611d91bf032d1025574dd79d49ed7bbfdbd6",
+  "harbor\\runs\\teacher-v35-local01\\b03\\step0040.pt": "e8d7993a605c7cffd0ab3d01e1ff38992a760ec7371f9995c832113b8a77ac3a",
+  "harbor\\runs\\teacher-v35-local01\\c04\\step0019.pt": "6606b12505930b25f4d65d9c95e79c3523887797a495a1d2be969e5e2af83ce9",
+  "harbor\\runs\\teacher-v35-local01\\dock-451102.pt": "bd5d58d91499b54236ef6f655bae525336785b5dbe2b1625591eae87a13dbaef",
+  "<local>/bank.py": "5d08c3a67738ff1787c722e44afa373686294067018b203b41102b74066e7ca3",
+  "<local>/train.py": "452a7d0a4cf9ff8a0e008cfe1c83d16dd88c802be4b2e9b58042717ce9517ab4",
+  "<local>/sim.py": "5a20aea8cbac0b88f0c6d0240c2ff11de346eca2b9cc2501ecefbaaced7cb17a",
+  "<local>/policy.py": "689ecfde6902654882c69bce761fc44b8ee3fad58872e2e2e5c2a08b3e4395bc",
+  "harbor\\teacher22\\edge_ppo.py": "5b2d585fb0a3f7527fa003bde8084c5327251126ec815a4bfa4c2b8039a4c3cc",
+  "harbor\\runs\\teacher22-loaded01\\303-F.pt": "ab7c77f3ede2323cd8615d5c1c3eaae7a8b4fc0130c1c1ec21fb6089a67d5ff0"
+ }
+}

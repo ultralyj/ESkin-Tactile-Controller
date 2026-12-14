@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="740" viewBox="0 0 1140 740">
+<rect width="1140" height="740" fill="#FBFCFD"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#20334A" font-size="14">
+<text x="38" y="39" font-size="22" font-weight="bold">标准箱体 · 独立重跑成本与目标跟踪</text>
+<circle cx="697" cy="32" r="5" fill="#00716F"/><text x="710" y="37">选用教师</text>
+<circle cx="837" cy="32" r="5" fill="#A44C10"/><text x="850" y="37">模仿学生</text>
+<circle cx="977" cy="32" r="5" fill="#4844AA"/><text x="990" y="37">微调学生</text>
+<text x="85" y="91" font-weight="bold">种子 101 · 首次达标率（%）</text>
+<path d="M85 299.0h442" stroke="#DDE4EB"/><text x="75" y="304.0" text-anchor="end">0</text><text x="85.0" y="323" text-anchor="middle">0</text>
+<path d="M85 251.25h442" stroke="#DDE4EB"/><text x="75" y="256.25" text-anchor="end">3</text><text x="195.5" y="323" text-anchor="middle">30</text>
+<path d="M85 203.5h442" stroke="#DDE4EB"/><text x="75" y="208.5" text-anchor="end">6</text><text x="306.0" y="323" text-anchor="middle">60</text>
+<path d="M85 155.75h442" stroke="#DDE4EB"/><text x="75" y="160.75" text-anchor="end">9</text><text x="416.5" y="323" text-anchor="middle">90</text>
+<path d="M85 108.0h442" stroke="#DDE4EB"/><text x="75" y="113.0" text-anchor="end">12</text><text x="527.0" y="323" text-anchor="middle">120</text>
+<text x="306.0" y="351" text-anchor="middle">完整训练成本（分钟）</text>
+<circle cx="211.32405594141397" cy="166.36111111111114" r="6.0" fill="#00716F"><title>S 选用教师 8.33</title></circle>
+<circle cx="336.6794304595443" cy="166.36111111111114" r="6.0" fill="#00716F"><title>M 选用教师 8.33</title></circle>
+<circle cx="524.1261065031513" cy="166.36111111111114" r="6.0" fill="#00716F"><title>L 选用教师 8.33</title></circle>
+<polyline points="211.32,166.36 336.68,166.36 524.13,166.36" stroke="#00716F" stroke-width="2" fill="none"/>
+<circle cx="211.32405594141397" cy="299.0" r="4.4" fill="#A44C10"><title>S 模仿学生 0.00</title></circle>
+<circle cx="336.6794304595443" cy="299.0" r="4.4" fill="#A44C10"><title>M 模仿学生 0.00</title></circle>
+<circle cx="524.1261065031513" cy="299.0" r="4.4" fill="#A44C10"><title>L 模仿学生 0.00</title></circle>
+<polyline points="211.32,299.00 336.68,299.00 524.13,299.00" stroke="#A44C10" stroke-width="2" fill="none"/>
+<circle cx="211.32405594141397" cy="299.0" r="2.8" fill="#4844AA"><title>S 微调学生 0.00</title></circle>
+<circle cx="336.6794304595443" cy="299.0" r="2.8" fill="#4844AA"><title>M 微调学生 0.00</title></circle>
+<circle cx="524.1261065031513" cy="299.0" r="2.8" fill="#4844AA"><title>L 微调学生 0.00</title></circle>
+<polyline points="211.32,299.00 336.68,299.00 524.13,299.00" stroke="#4844AA" stroke-width="2" fill="none"/>
+<text x="635" y="91" font-weight="bold">种子 101 · 平均最小点云误差（cm）</text>
+<path d="M635 299.0h442" stroke="#DDE4EB"/><text x="625" y="304.0" text-anchor="end">0</text><text x="635.0" y="323" text-anchor="middle">0</text>
+<path d="M635 251.25h442" stroke="#DDE4EB"/><text x="625" y="256.25" text-anchor="end">9</text><text x="745.5" y="323" text-anchor="middle">30</text>
+<path d="M635 203.5h442" stroke="#DDE4EB"/><text x="625" y="208.5" text-anchor="end">18</text><text x="856.0" y="323" text-anchor="middle">60</text>
+<path d="M635 155.75h442" stroke="#DDE4EB"/><text x="625" y="160.75" text-anchor="end">27</text><text x="966.5" y="323" text-anchor="middle">90</text>
+<path d="M635 108.0h442" stroke="#DDE4EB"/><text x="625" y="113.0" text-anchor="end">36</text><text x="1077.0" y="323" text-anchor="middle">120</text>
+<text x="856.0" y="351" text-anchor="middle">完整训练成本（分钟）</text>
+<circle cx="761.3240559414139" cy="184.1824385020235" r="6.0" fill="#00716F"><title>S 选用教师 21.64</title></circle>
+<circle cx="886.6794304595443" cy="184.1824385020235" r="6.0" fill="#00716F"><title>M 选用教师 21.64</title></circle>
+<circle cx="1074.1261065031513" cy="184.1824385020235" r="6.0" fill="#00716F"><title>L 选用教师 21.64</title></circle>
+<polyline points="761.32,184.18 886.68,184.18 1074.13,184.18" stroke="#00716F" stroke-width="2" fill="none"/>
+<circle cx="761.3240559414139" cy="112.05054175663155" r="4.4" fill="#A44C10"><title>S 模仿学生 35.24</title></circle>
+<circle cx="886.6794304595443" cy="111.89167644313744" r="4.4" fill="#A44C10"><title>M 模仿学生 35.27</title></circle>
+<circle cx="1074.1261065031513" cy="111.76001316922095" r="4.4" fill="#A44C10"><title>L 模仿学生 35.29</title></circle>
+<polyline points="761.32,112.05 886.68,111.89 1074.13,111.76" stroke="#A44C10" stroke-width="2" fill="none"/>
+<circle cx="761.3240559414139" cy="109.27201367283448" r="2.8" fill="#4844AA"><title>S 微调学生 35.76</title></circle>
+<circle cx="886.6794304595443" cy="109.64384420794708" r="2.8" fill="#4844AA"><title>M 微调学生 35.69</title></circle>
+<circle cx="1074.1261065031513" cy="110.62600361341093" r="2.8" fill="#4844AA"><title>L 微调学生 35.51</title></circle>
+<polyline points="761.32,109.27 886.68,109.64 1074.13,110.63" stroke="#4844AA" stroke-width="2" fill="none"/>
+<text x="85" y="401" font-weight="bold">种子 202 · 首次达标率（%）</text>
+<path d="M85 609.0h442" stroke="#DDE4EB"/><text x="75" y="614.0" text-anchor="end">0</text><text x="85.0" y="633" text-anchor="middle">0</text>
+<path d="M85 561.25h442" stroke="#DDE4EB"/><text x="75" y="566.25" text-anchor="end">3</text><text x="195.5" y="633" text-anchor="middle">30</text>
+<path d="M85 513.5h442" stroke="#DDE4EB"/><text x="75" y="518.5" text-anchor="end">6</text><text x="306.0" y="633" text-anchor="middle">60</text>
+<path d="M85 465.75h442" stroke="#DDE4EB"/><text x="75" y="470.75" text-anchor="end">9</text><text x="416.5" y="633" text-anchor="middle">90</text>
+<path d="M85 418.0h442" stroke="#DDE4EB"/><text x="75" y="423.0" text-anchor="end">12</text><text x="527.0" y="633" text-anchor="middle">120</text>
+<text x="306.0" y="661" text-anchor="middle">完整训练成本（分钟）</text>
+<circle cx="179.57705364899388" cy="459.78125" r="6.0" fill="#00716F"><title>S 选用教师 9.38</title></circle>
+<circle cx="276.91901266813545" cy="459.78125" r="6.0" fill="#00716F"><title>M 选用教师 9.38</title></circle>
+<circle cx="465.5706388899818" cy="459.78125" r="6.0" fill="#00716F"><title>L 选用教师 9.38</title></circle>
+<polyline points="179.58,459.78 276.92,459.78 465.57,459.78" stroke="#00716F" stroke-width="2" fill="none"/>
+<circle cx="179.57705364899388" cy="609.0" r="4.4" fill="#A44C10"><title>S 模仿学生 0.00</title></circle>
+<circle cx="276.91901266813545" cy="609.0" r="4.4" fill="#A44C10"><title>M 模仿学生 0.00</title></circle>
+<circle cx="465.5706388899818" cy="609.0" r="4.4" fill="#A44C10"><title>L 模仿学生 0.00</title></circle>
+<polyline points="179.58,609.00 276.92,609.00 465.57,609.00" stroke="#A44C10" stroke-width="2" fill="none"/>
+<circle cx="179.57705364899388" cy="609.0" r="2.8" fill="#4844AA"><title>S 微调学生 0.00</title></circle>
+<circle cx="276.91901266813545" cy="609.0" r="2.8" fill="#4844AA"><title>M 微调学生 0.00</title></circle>
+<circle cx="465.5706388899818" cy="609.0" r="2.8" fill="#4844AA"><title>L 微调学生 0.00</title></circle>
+<polyline points="179.58,609.00 276.92,609.00 465.57,609.00" stroke="#4844AA" stroke-width="2" fill="none"/>
+<text x="635" y="401" font-weight="bold">种子 202 · 平均最小点云误差（cm）</text>
+<path d="M635 609.0h442" stroke="#DDE4EB"/><text x="625" y="614.0" text-anchor="end">0</text><text x="635.0" y="633" text-anchor="middle">0</text>
+<path d="M635 561.25h442" stroke="#DDE4EB"/><text x="625" y="566.25" text-anchor="end">9</text><text x="745.5" y="633" text-anchor="middle">30</text>
+<path d="M635 513.5h442" stroke="#DDE4EB"/><text x="625" y="518.5" text-anchor="end">18</text><text x="856.0" y="633" text-anchor="middle">60</text>
+<path d="M635 465.75h442" stroke="#DDE4EB"/><text x="625" y="470.75" text-anchor="end">27</text><text x="966.5" y="633" text-anchor="middle">90</text>
+<path d="M635 418.0h442" stroke="#DDE4EB"/><text x="625" y="423.0" text-anchor="end">36</text><text x="1077.0" y="633" text-anchor="middle">120</text>
+<text x="856.0" y="661" text-anchor="middle">完整训练成本（分钟）</text>
+<circle cx="729.5770536489939" cy="491.0176056841134" r="6.0" fill="#00716F"><title>S 选用教师 22.24</title></circle>
+<circle cx="826.9190126681355" cy="491.0176056841134" r="6.0" fill="#00716F"><title>M 选用教师 22.24</title></circle>
+<circle cx="1015.5706388899819" cy="491.0176056841134" r="6.0" fill="#00716F"><title>L 选用教师 22.24</title></circle>
+<polyline points="729.58,491.02 826.92,491.02 1015.57,491.02" stroke="#00716F" stroke-width="2" fill="none"/>
+<circle cx="729.5770536489939" cy="420.7825314176217" r="4.4" fill="#A44C10"><title>S 模仿学生 35.48</title></circle>
+<circle cx="826.9190126681355" cy="423.05303236226445" r="4.4" fill="#A44C10"><title>M 模仿学生 35.05</title></circle>
+<circle cx="1015.5706388899819" cy="423.6038682284092" r="4.4" fill="#A44C10"><title>L 模仿学生 34.94</title></circle>
+<polyline points="729.58,420.78 826.92,423.05 1015.57,423.60" stroke="#A44C10" stroke-width="2" fill="none"/>
+<circle cx="729.5770536489939" cy="419.57884058984064" r="2.8" fill="#4844AA"><title>S 微调学生 35.70</title></circle>
+<circle cx="826.9190126681355" cy="420.47109503508545" r="2.8" fill="#4844AA"><title>M 微调学生 35.53</title></circle>
+<circle cx="1015.5706388899819" cy="419.55538297924045" r="2.8" fill="#4844AA"><title>L 微调学生 35.71</title></circle>
+<polyline points="729.58,419.58 826.92,420.47 1015.57,419.56" stroke="#4844AA" stroke-width="2" fill="none"/>
+</g></svg>

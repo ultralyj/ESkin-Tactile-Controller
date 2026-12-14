@@ -1,0 +1,83 @@
+{
+  "action": "stop",
+  "selected": null,
+  "missing": [],
+  "candidates": {
+    "R48": {
+      "mode": "R48",
+      "n": 192,
+      "clean": 2,
+      "clean_change": [
+        0,
+        0
+      ],
+      "gained_cases": [],
+      "lost_cases": [],
+      "common_air": 23,
+      "net_saved": 0,
+      "saved": [],
+      "lost": [],
+      "base_ok": false,
+      "safety_ok": true,
+      "extend": false,
+      "promote": false
+    },
+    "R96": {
+      "mode": "R96",
+      "n": 192,
+      "clean": 2,
+      "clean_change": [
+        0,
+        0
+      ],
+      "gained_cases": [],
+      "lost_cases": [],
+      "common_air": 23,
+      "net_saved": 0,
+      "saved": [],
+      "lost": [],
+      "base_ok": false,
+      "safety_ok": true,
+      "extend": false,
+      "promote": false
+    },
+    "E48": {
+      "mode": "E48",
+      "n": 192,
+      "clean": 2,
+      "clean_change": [
+        0,
+        0
+      ],
+      "gained_cases": [],
+      "lost_cases": [],
+      "common_air": 23,
+      "net_saved": 0,
+      "saved": [],
+      "lost": [],
+      "base_ok": false,
+      "safety_ok": true,
+      "extend": false,
+      "promote": false
+    },
+    "E96": {
+      "mode": "E96",
+      "n": 192,
+      "clean": 2,
+      "clean_change": [
+        0,
+        0
+      ],
+      "gained_cases": [],
+      "lost_cases": [],
+      "common_air": 23,
+      "net_saved": 0,
+      "saved": [],
+      "lost": [],
+      "base_ok": false,
+      "safety_ok": false,
+      "extend": false,
+      "promote": false
+    }
+  }
+}

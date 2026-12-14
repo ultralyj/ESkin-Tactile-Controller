@@ -1,0 +1,90 @@
+"""构建 RML63 地面抱箱场景及其执行器配置。"""
+
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+import mujoco
+import numpy as np
+
+ASSETS = Path(__file__).resolve().parents[1] / "assets"
+ARMS = [f"{side}_joint{i}" for side in ("l", "r") for i in range(1, 7)]
+NOMINAL = np.array([0.45, 0.35, 0.60])
+DIMENSIONS = {
+    "box": (0.45, 0.35, 0.60),
+    "cylinder": (0.40, 0.40, 0.60),
+    "sphere": (0.54,) * 3,
+}
+RADIUS, TRACK = 0.0845, 0.34375
+
+
+def build_model(native_pid=False, kind="box", randomize=False, sensors=False):
+    """编译自由底盘和箱子，返回模型与各关节的目标角速度上限（rad/s）。"""
+    robot = ET.parse(ASSETS / "robot_tactile.xml").getroot()
+    scene = ET.parse(ASSETS / "scene_tactile.xml").getroot()
+    robot.find("compiler").set("meshdir", str(ASSETS / "meshes"))
+    for mesh in robot.findall(".//mesh[@file]"):
+        mesh.set("file", Path(mesh.get("file")).name)
+    for geom in scene.find("worldbody"):
+        robot.find("worldbody").insert(0, geom)
+    robot.find("asset").extend(scene.find("asset"))
+    for tag in ("statistic", "visual"):
+        robot.append(scene.find(tag))
+    if sensors:
+        from .skin_sensors import attach_sensors
+
+        attach_sensors(robot)
+    box = ET.SubElement(robot.find("worldbody"), "body", name="box", pos="0 -0.8 0.3")
+    ET.SubElement(box, "freejoint", name="box_joint")
+    dims = np.asarray(DIMENSIONS[kind])
+    half = dims / 2
+    shape_size = (
+        half if kind == "box" else (half[[0, 2]] if kind == "cylinder" else half[:1])
+    )
+    inert = (np.sum(dims**2) - dims**2) / 12
+    if kind == "cylinder":
+        inert = np.array(
+            [(3 * half[0] ** 2 + dims[2] ** 2) / 12] * 2 + [half[0] ** 2 / 2]
+        )
+    elif kind == "sphere":
+        inert = np.repeat(0.4 * half[0] ** 2, 3)
+    ET.SubElement(
+        box, "inertial", pos="0 0 0", mass="1", diaginertia=" ".join(map(str, inert))
+    )
+    ET.SubElement(
+        box,
+        "geom",
+        name="carton",
+        # Bit 4 activates the screenshot model's pad spheres and rigid shell hulls.
+        contype="5",
+        conaffinity="1",
+        type=kind,
+        size=" ".join(map(str, shape_size)),
+        priority=str(int(randomize)),
+        friction=".8 .005 .0001",
+        rgba=".72 .41 .17 1",
+    )
+    rates = []
+    for actuator in robot.findall("actuator/pid"):
+        rates.append(float(actuator.attrib["slewmax"]))
+        if not native_pid:
+            actuator.tag = "position"
+            for key in ("input", "slewmax"):
+                del actuator.attrib[key]
+    model = mujoco.MjModel.from_xml_string(ET.tostring(robot, encoding="unicode"))
+    return model, np.array(rates)
+
+
+def wheels(v, w):
+    """将前向速度（m/s）与逆时针角速度（rad/s）转为左右轮目标角速度。"""
+    left, right = -(v - w * TRACK / 2) / RADIUS, (v + w * TRACK / 2) / RADIUS
+    scale = np.maximum(1.0, np.maximum(np.abs(left), np.abs(right)) / 10)
+    return left / scale, right / scale
+
+
+def action_targets(actions, home, limits):
+    """把 [B,14] 归一化动作转换为 12 个绝对角（rad）及底盘速度（m/s、rad/s）。"""
+    import torch
+
+    a = actions.clamp(-1, 1)
+    span = torch.where(a[:, :12] >= 0, limits[:, 1] - home, home - limits[:, 0])
+    return home + a[:, :12] * span, 0.35 * a[:, 12], 0.8 * a[:, 13]

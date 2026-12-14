@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "start_sha256": "44316227676bae2b133e7e5606d0b1611a6bd14a7d1ce812e4e4f7e27d59fe1d",
+  "readout_hz": 50,
+  "ppo_updates": 0,
+  "seed": 42,
+  "fixed_batch": 24,
+  "unseen_batch": 96,
+  "verification_batch": 96,
+  "repeat_count": 2,
+  "controls": "Independent fresh processes, original and grasp_profile[7]*0.8 only. All other profile entries are loaded from iter10.",
+  "candidate": "80% plus smooth terminal longitudinal trim-gain scaling from 0.5 at <=2 cm to 1 at >=6 cm horizontal box-centre error. Near trim is gated by the existing controller.",
+  "streak": "Longest run with online symmetric point-cloud error <2cm, box-bottom clearance >5cm and upright. Strict score additionally uses transport/hold, clean support and whole-episode load audit.",
+  "recommendation": "Consider 100-update paired trial only if both development targets pass twice, existing strict successes are retained, guard counts hold versus slow, and verification beats original while retaining slow successes."
+}

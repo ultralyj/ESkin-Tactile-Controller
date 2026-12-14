@@ -1,0 +1,1491 @@
+{
+  "eligible": false,
+  "models": {
+    "S": "harbor\\runs\\teacher-v32-night01\\P2\\S.pt"
+  },
+  "fit": {
+    "updates": 256,
+    "first": 1.469154715538025,
+    "last": 0.07969877123832703,
+    "correct_positive": 13,
+    "false_interventions": 27,
+    "seconds": 0.875
+  },
+  "updates": 0,
+  "status": "holdout_failed",
+  "passed": false,
+  "elapsed": 693.8280000000086,
+  "summary": {
+    "fixed_action": 5,
+    "F": 30,
+    "fixed": {
+      "gained": [],
+      "lost": [
+        [
+          3290000,
+          58
+        ],
+        [
+          3290000,
+          205
+        ],
+        [
+          3290000,
+          503
+        ],
+        [
+          3290000,
+          240
+        ],
+        [
+          3290000,
+          306
+        ],
+        [
+          3290000,
+          38
+        ],
+        [
+          3290000,
+          320
+        ],
+        [
+          3290000,
+          223
+        ],
+        [
+          3290000,
+          220
+        ],
+        [
+          3290000,
+          203
+        ],
+        [
+          3290000,
+          47
+        ],
+        [
+          3290000,
+          406
+        ],
+        [
+          3290000,
+          77
+        ],
+        [
+          3290000,
+          118
+        ],
+        [
+          3290000,
+          356
+        ],
+        [
+          3290000,
+          171
+        ],
+        [
+          3290000,
+          29
+        ],
+        [
+          3290000,
+          480
+        ],
+        [
+          3290000,
+          209
+        ],
+        [
+          3290000,
+          134
+        ]
+      ],
+      "stable_lost": [
+        [
+          3290000,
+          58
+        ],
+        [
+          3290000,
+          205
+        ],
+        [
+          3290000,
+          503
+        ],
+        [
+          3290000,
+          240
+        ],
+        [
+          3290000,
+          306
+        ],
+        [
+          3290000,
+          38
+        ],
+        [
+          3290000,
+          320
+        ],
+        [
+          3290000,
+          223
+        ],
+        [
+          3290000,
+          220
+        ],
+        [
+          3290000,
+          203
+        ],
+        [
+          3290000,
+          47
+        ],
+        [
+          3290000,
+          406
+        ],
+        [
+          3290000,
+          77
+        ],
+        [
+          3290000,
+          118
+        ],
+        [
+          3290000,
+          356
+        ],
+        [
+          3290000,
+          171
+        ],
+        [
+          3290000,
+          29
+        ],
+        [
+          3290000,
+          480
+        ],
+        [
+          3290000,
+          209
+        ],
+        [
+          3290000,
+          134
+        ]
+      ],
+      "net": -20,
+      "new_events": [
+        {
+          "scene": [
+            3290000,
+            223
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            47
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            77
+          ],
+          "added": [
+            "wrist",
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            118
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            312
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            171
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            29
+          ],
+          "added": [
+            "wrist",
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            480
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            134
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            336
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            315
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            291
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            506
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            150
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            120
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            444
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            63
+          ],
+          "added": [
+            "wrist"
+          ]
+        }
+      ],
+      "unresolved": [
+        {
+          "scene": [
+            3290000,
+            312
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            370
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            460
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            336
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            428
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            380
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            104
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            155
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            438
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            287
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            332
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            142
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            315
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            372
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            246
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            454
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            14
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            111
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            149
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            130
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            49
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            278
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            427
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            330
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            508
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            152
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            271
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            146
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            400
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            196
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            239
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            331
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            492
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            433
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            175
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            236
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            501
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            383
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            291
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            180
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            398
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            391
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            230
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            474
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            506
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            247
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            442
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            150
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            455
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            120
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            385
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            252
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            232
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            419
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            36
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            32
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            253
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            490
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            88
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            329
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            444
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            132
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            184
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            168
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            63
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            74
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        }
+      ],
+      "no_command_gain": [],
+      "eligible": false
+    },
+    "S": {
+      "gained": [],
+      "lost": [
+        [
+          3290000,
+          58
+        ],
+        [
+          3290000,
+          50
+        ],
+        [
+          3290000,
+          77
+        ],
+        [
+          3290000,
+          29
+        ],
+        [
+          3290000,
+          480
+        ]
+      ],
+      "stable_lost": [
+        [
+          3290000,
+          58
+        ],
+        [
+          3290000,
+          50
+        ],
+        [
+          3290000,
+          77
+        ],
+        [
+          3290000,
+          29
+        ],
+        [
+          3290000,
+          480
+        ]
+      ],
+      "net": -5,
+      "new_events": [
+        {
+          "scene": [
+            3290000,
+            29
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            149
+          ],
+          "added": [
+            "chassis"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            291
+          ],
+          "added": [
+            "wrist"
+          ]
+        },
+        {
+          "scene": [
+            3290000,
+            385
+          ],
+          "added": [
+            "chassis"
+          ]
+        }
+      ],
+      "unresolved": [
+        {
+          "scene": [
+            3290000,
+            460
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            336
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            428
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            380
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            104
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            155
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            438
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            287
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            332
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            142
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            315
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            372
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            246
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            454
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            14
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            111
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            149
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            130
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            49
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            278
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            427
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            330
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            508
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            152
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            271
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            146
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            400
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            196
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            239
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            331
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            492
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            433
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            175
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            236
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            501
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            383
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            291
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            180
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            398
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            391
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            230
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            474
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            506
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            247
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            442
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            150
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            455
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            120
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            385
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            252
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            232
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            419
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            36
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            32
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            253
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            490
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            88
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            329
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            444
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            132
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            184
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            168
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            63
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        },
+        {
+          "scene": [
+            3290000,
+            74
+          ],
+          "reason": "no_single_rescue",
+          "single_clean": []
+        }
+      ],
+      "no_command_gain": [
+        [
+          3290000,
+          312
+        ],
+        [
+          3290000,
+          370
+        ]
+      ],
+      "eligible": false
+    }
+  },
+  "version": "3.2.1"
+}

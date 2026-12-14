@@ -1,0 +1,316 @@
+{
+  "training": {
+    "303-R": {
+      "rounds": 96,
+      "env_steps": 147456,
+      "air_episodes": 54,
+      "air_steps": 12296,
+      "opened": 15424,
+      "unsaturated_air": 1878,
+      "fraction": 0.15273259596616787,
+      "grad": 42.783111572265625,
+      "leak": 0.0,
+      "passed": true,
+      "actor_steps": 648,
+      "critic_steps": 864,
+      "skipped": 216,
+      "seconds": 171.50504250003723,
+      "steps_s": 859.7764698374276,
+      "supported_s": 89.93321581198786,
+      "peak_used_mib": 2064,
+      "peak_torch_mib": 223,
+      "max_replay_error": 9.5367431640625e-07,
+      "valid_air": 11677,
+      "policy_edge_weights_max_change": 0.0,
+      "checkpoints": {
+        "303-R12": "ebf8946b3324a8c2b8708cd6c6bb1b9a248774cee0ddc676e51b212b33925ea3",
+        "303-R24": "c187d462f1647cccc204c6304479ff304318ae5e53d86189fd9fe6e0b827e2cf",
+        "303-R36": "c705705614d99aefe4a63e8038f173cb8d77f39a3c994288cf47ec9b8e373c41",
+        "303-R48": "ff30df4eedcc4d8bbf5ee062fa24966b51f73c0ce932b09604d1955b6fdb2bc1",
+        "303-R60": "f7161136a308809728c27923cfca1236caeb94e51d24e6ac92c667dfa206101e",
+        "303-R72": "5b2e7e74e347b7e84ff2f056b10d41bfe252f7eb3e6241cd818aa231e21498ce",
+        "303-R84": "31d7b778b64982dfd35afd08b35e6fcfb448b4c203385e54b6497808ce73470a",
+        "303-R96": "aa31b459ea99f0bf5d31de7708af1951c2190163679d287ecd161c9d29642061"
+      }
+    },
+    "303-E": {
+      "rounds": 96,
+      "env_steps": 147456,
+      "air_episodes": 54,
+      "air_steps": 12186,
+      "opened": 15120,
+      "unsaturated_air": 1872,
+      "fraction": 0.1536189069423929,
+      "grad": 53.45504379272461,
+      "leak": 0.0,
+      "passed": true,
+      "actor_steps": 644,
+      "critic_steps": 864,
+      "skipped": 220,
+      "seconds": 171.9554569000611,
+      "steps_s": 857.524399971209,
+      "supported_s": 87.9297480439228,
+      "peak_used_mib": 2066,
+      "peak_torch_mib": 223,
+      "max_replay_error": 1.430511474609375e-06,
+      "valid_air": 11575,
+      "policy_edge_weights_max_change": 0.0069627463817596436,
+      "checkpoints": {
+        "303-E12": "69eec2be2a68239dafcbc147095bfaa4bc6d538c8cba442c83948c99d028bffc",
+        "303-E24": "74fd13564ece2d861e548af9ebe6f703c83e69c4ad54a0f6ddeccff27bd32059",
+        "303-E36": "a7c8801be3c3f24134d1cf1b8f66ebd5afa6fb8005ca243789d9792ea8cffa06",
+        "303-E48": "bec07bf786a94110338048a701a3586e01543f8585f8212fcae39ac360144095",
+        "303-E60": "8f86d005557902231789cd34f8a6a413dabe4cf7b88655fc773df4676ce0075f",
+        "303-E72": "f1aeefdb1531a15993720354d0fd52b262a3b944617cefb8e305fff148bbfd0f",
+        "303-E84": "7813e715f0dd005d684563211a7a8994b346fb5654777967c07644c49ab80b4b",
+        "303-E96": "991cf13a0e7a7c62a7c9ac3a01caacbff77310ebffb43ff980ba7eb563ffe83b"
+      }
+    },
+    "404-E": {
+      "rounds": 96,
+      "env_steps": 147456,
+      "air_episodes": 62,
+      "air_steps": 11852,
+      "opened": 16722,
+      "unsaturated_air": 1923,
+      "fraction": 0.16225109686128925,
+      "grad": 21.069175720214844,
+      "leak": 0.0,
+      "passed": true,
+      "actor_steps": 654,
+      "critic_steps": 864,
+      "skipped": 210,
+      "seconds": 172.301916800061,
+      "steps_s": 855.8001137683675,
+      "supported_s": 97.05057442514811,
+      "peak_used_mib": 2068,
+      "peak_torch_mib": 223,
+      "max_replay_error": 1.9073486328125e-06,
+      "valid_air": 10778,
+      "policy_edge_weights_max_change": 0.007477395236492157,
+      "checkpoints": {
+        "404-E12": "2361ce6210c60cbc404e75f10c1c1f584b410625797bd2da09b03b7461dfb82b",
+        "404-E24": "7cf45a7ffd629f901f41b24e8d4b892894f4ff1caf1ec02741f8da7b3111c50a",
+        "404-E36": "691a075ef7413674600a81f999f6ef1f3e7efb64d50e5782106fe247cf886d7d",
+        "404-E48": "15d3e70c5f07932647ddffc8f84b9a84fb9d5480680ba243a260b6a443403925",
+        "404-E60": "28dbf9ca8e94e6216f5d445b432d9f551a4158d212179e1e4d3277a9dee28443",
+        "404-E72": "cd1a21246d088e772dd3b40d42f8682b346554f855fa7e19e5803278539d03d3",
+        "404-E84": "af0230e9728d46f86cf558cccf5d75ff9459a9bbcc1ec4c6638a482c373e7337",
+        "404-E96": "ed3c757ff95e3bdb4caa06472662c2301278d5d0a9f1a4c3f9fa53b2a672b867"
+      }
+    },
+    "404-R": {
+      "rounds": 96,
+      "env_steps": 147456,
+      "air_episodes": 63,
+      "air_steps": 11777,
+      "opened": 16603,
+      "unsaturated_air": 1907,
+      "fraction": 0.16192578755200815,
+      "grad": 36.38442611694336,
+      "leak": 0.0,
+      "passed": true,
+      "actor_steps": 638,
+      "critic_steps": 864,
+      "skipped": 226,
+      "seconds": 171.57293759993627,
+      "steps_s": 859.4362378047596,
+      "supported_s": 96.7693403881322,
+      "peak_used_mib": 2070,
+      "peak_torch_mib": 223,
+      "max_replay_error": 1.9073486328125e-06,
+      "valid_air": 10721,
+      "policy_edge_weights_max_change": 0.0,
+      "checkpoints": {
+        "404-R12": "d8689f58fcc23b309c9423bd472bb5646b6fb61f5811e273170a8afdafeed1a1",
+        "404-R24": "1fb25cc98ef5954252f3d5e34c2073a8a2b726fccd7d865f068597d95be1908d",
+        "404-R36": "c4e79f190db36132a24d8896e1ac3ec674e0ddc30f54fa356d28173bee271f2a",
+        "404-R48": "7eee911ab6d233cd22ee7f745bd28d9f1ac18beb11732a5c0027adf451948476",
+        "404-R60": "241a6431c67d00893d420a031a68c144c06d1b0f15050c26cb62487dccae16ed",
+        "404-R72": "7e0af627f658f1c5cac2280baa7fc77f1c2d61ca47a8424d592ec837ba4e5844",
+        "404-R84": "fc4f906c2f0b20319bb9f21646043bca05a70a885dd5f1f781fc13d40179e02f",
+        "404-R96": "73dde9742f405dc020dd4be240e963b30e9cb00634d565acf12fd2d203cc9523"
+      }
+    }
+  },
+  "replays": {
+    "303-E48": {
+      "closed": 83255,
+      "open": 10867,
+      "air_open": 1916,
+      "air_changed": 1916,
+      "median_abs_air_offset": [
+        0.18822958692908287,
+        0.13332980452105403
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "303-E96": {
+      "closed": 83344,
+      "open": 10960,
+      "air_open": 1966,
+      "air_changed": 1966,
+      "median_abs_air_offset": [
+        0.136184711009264,
+        0.9498964995145798
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "303-F": {
+      "closed": 82562,
+      "open": 10935,
+      "air_open": 1998,
+      "air_changed": 0,
+      "median_abs_air_offset": [
+        0.0,
+        0.0
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "303-R48": {
+      "closed": 83420,
+      "open": 10879,
+      "air_open": 1944,
+      "air_changed": 1944,
+      "median_abs_air_offset": [
+        0.41063323616981506,
+        1.563137024641037
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "303-R96": {
+      "closed": 83644,
+      "open": 10920,
+      "air_open": 1998,
+      "air_changed": 1998,
+      "median_abs_air_offset": [
+        0.6155600398778915,
+        2.036016248166561
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "303-repeat": {
+      "closed": 83138,
+      "open": 10991,
+      "air_open": 1995,
+      "air_changed": 0,
+      "median_abs_air_offset": [
+        0.0,
+        0.0
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-E48": {
+      "closed": 82813,
+      "open": 11167,
+      "air_open": 2188,
+      "air_changed": 2188,
+      "median_abs_air_offset": [
+        0.1794373244047165,
+        1.5781983733177185
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-E96": {
+      "closed": 83049,
+      "open": 10929,
+      "air_open": 2227,
+      "air_changed": 2227,
+      "median_abs_air_offset": [
+        0.03385963849723339,
+        0.9864374995231628
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-F": {
+      "closed": 83096,
+      "open": 10893,
+      "air_open": 2227,
+      "air_changed": 0,
+      "median_abs_air_offset": [
+        0.0,
+        0.0
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-R48": {
+      "closed": 82931,
+      "open": 11055,
+      "air_open": 2221,
+      "air_changed": 2221,
+      "median_abs_air_offset": [
+        0.445956215262413,
+        4.281667992472649
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-R96": {
+      "closed": 82998,
+      "open": 10984,
+      "air_open": 2194,
+      "air_changed": 2194,
+      "median_abs_air_offset": [
+        0.47101452946662903,
+        2.2471893578767776
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    },
+    "404-repeat": {
+      "closed": 82952,
+      "open": 11029,
+      "air_open": 2218,
+      "air_changed": 0,
+      "median_abs_air_offset": [
+        0.0,
+        0.0
+      ],
+      "offset_units": [
+        "mm",
+        "mrad"
+      ]
+    }
+  },
+  "totals": {
+    "rounds": 384,
+    "env_steps": 589824,
+    "opened": 63869,
+    "air_steps": 48111,
+    "actor_steps": 2584,
+    "critic_steps": 3456,
+    "skipped": 872,
+    "seconds": 687.3353538000956
+  }
+}

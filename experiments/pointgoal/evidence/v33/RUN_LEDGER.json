@@ -1,0 +1,1717 @@
+{
+  "version": "3.3.8",
+  "window_start": "2026-12-13T23:08:22+08:00",
+  "last_closed": "2026-12-14T08:48:13+08:00",
+  "cutoff": "2026-12-14T09:00:00+08:00",
+  "window_seconds": 34791.24358034134,
+  "closed_stage_seconds": 31838.396042585373,
+  "after_cutoff_s": 0.0,
+  "closed_count": 86,
+  "unfinished": [],
+  "without_lock": [],
+  "failed": [
+    "more04",
+    "full01",
+    "fallFault01"
+  ],
+  "stopped": [
+    "batch00"
+  ],
+  "no_source_copy": [],
+  "counts": {
+    "teacher_supervised": 16128,
+    "student_supervised": 67584,
+    "ppo": 0
+  },
+  "interpretation": "Closed stage union includes simulation, validation, monitoring and thermal pauses; no GPU kernel timing.",
+  "stages": [
+    {
+      "job": "batch00",
+      "start": 1797174502.0316422,
+      "finished": 1797175230.164348,
+      "start_cst": "2026-12-13T23:08:22+08:00",
+      "end_cst": "2026-12-13T23:20:30+08:00",
+      "seconds": 728.1327056884766,
+      "stage": "stopped",
+      "result": "deadline or local stop",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "1091b4b68268bbacf0114857486efd4c0e736a71fbe0d58e9b088a47636ad121",
+      "reports_sha": {
+        "spec.json": "f8f54967fec06e1f59443c4672afd48139925ae77c645290d1f05f8913a942a6",
+        "collected.json": "0bd83406be442d4e05462a52da42cdbb9cabec1cc0c3158775bc6730930f56d8"
+      },
+      "source_manifest": "7f271f42c299800f9cff10e8526f7a48fd26a17774288e4c5658c2d917ac11c3",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "resume",
+      "start": 1797175268.541774,
+      "finished": 1797177107.5385973,
+      "start_cst": "2026-12-13T23:21:08+08:00",
+      "end_cst": "2026-12-13T23:51:47+08:00",
+      "seconds": 1838.996823310852,
+      "stage": "finished",
+      "result": "probe_complete",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "48beb624e997d699a05df7bc692b8664c99364c07efa193c171605b3f8c5dce5",
+      "reports_sha": {},
+      "source_manifest": "72f62fc2bef297af805d421436c81cd023264c26ee802ea00cfc175dd41717c9",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "pilot00",
+      "start": 1797177125.405806,
+      "finished": 1797177508.2837338,
+      "start_cst": "2026-12-13T23:52:05+08:00",
+      "end_cst": "2026-12-13T23:58:28+08:00",
+      "seconds": 382.87792778015137,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "dbfbdefa3be85c4d41e4c4b27229ccb5e2aa748a3602fd5d7f75ae614f172a12",
+      "reports_sha": {
+        "summary.json": "71f8c8e2e5191378c6698176f041a4b3d091cd77b89b2df696c9220d7d7e5f9e"
+      },
+      "source_manifest": "3822063bca318dbcae986f7fdfa21f3d4cd0bcf3a1e6bf8ad3daf71e92b2bfeb",
+      "max_recorded_temperature_c": 89
+    },
+    {
+      "job": "short_stress",
+      "start": 1797177629.5055192,
+      "finished": 1797177718.6917582,
+      "start_cst": "2026-12-14T00:00:29+08:00",
+      "end_cst": "2026-12-14T00:01:58+08:00",
+      "seconds": 89.18623900413513,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "87c02d2ebf18f39b36c0689c02df3e69cdf926d05081240abc787218bb314e54",
+      "reports_sha": {
+        "summary.json": "4ca5820bfe1a9927fcfbc97adc054191758105d4b2c6c744cfc020c11853a960"
+      },
+      "source_manifest": "85e15d7f64e97ad2fcae34bac2f26a74249c927ebc6aced42b3a99354397d670",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "pilot_stress",
+      "start": 1797177743.190672,
+      "finished": 1797177833.4098978,
+      "start_cst": "2026-12-14T00:02:23+08:00",
+      "end_cst": "2026-12-14T00:03:53+08:00",
+      "seconds": 90.21922588348389,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "45738b185ee2411e4a781d22b866a1761b8b2f04e44a90dfc2705364ad731859",
+      "reports_sha": {
+        "summary.json": "3efa6af709551e6f02fae473e9a1c04a21933c34ee4c35176172d966dcc74129"
+      },
+      "source_manifest": "85e15d7f64e97ad2fcae34bac2f26a74249c927ebc6aced42b3a99354397d670",
+      "max_recorded_temperature_c": 84
+    },
+    {
+      "job": "hold00",
+      "start": 1797177910.3455663,
+      "finished": 1797178263.0774488,
+      "start_cst": "2026-12-14T00:05:10+08:00",
+      "end_cst": "2026-12-14T00:11:03+08:00",
+      "seconds": 352.7318825721741,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "08921b451adb062a9d276a1a5119b8dec22af8b85abbca970823e8900f3f8b24",
+      "reports_sha": {
+        "summary.json": "1793a7121adf9c545aee93391c97de5a40af60c529e28ad1e0c051a646e38f15"
+      },
+      "source_manifest": "2e92e882383eb506951a629a4094d9ae20f498322a001a421946daed79dd93d8",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "hold00_stress",
+      "start": 1797178325.4489555,
+      "finished": 1797178595.9205587,
+      "start_cst": "2026-12-14T00:12:05+08:00",
+      "end_cst": "2026-12-14T00:16:35+08:00",
+      "seconds": 270.4716031551361,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "3333189c1b5359165a91182e7bf0c602a40371dc8cd61f95462d76ca7298662a",
+      "reports_sha": {
+        "summary.json": "2c2e5bc9abf313755f67a6c812aada80ba3e56c075373734841d4ccbac40b3ed"
+      },
+      "source_manifest": "b2c9fa48e9d123c671a7a3baf2b61536cc0445fab68049c2729d80928306da33",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "hold01",
+      "start": 1797178631.4085858,
+      "finished": 1797179623.5909097,
+      "start_cst": "2026-12-14T00:17:11+08:00",
+      "end_cst": "2026-12-14T00:33:43+08:00",
+      "seconds": 992.1823239326477,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "4467b878bab570170b8d36c04f274ebffa26f65f45ffbac03b098c3b13f6b923",
+      "reports_sha": {
+        "summary.json": "c3dcffa32e58e57b3e3698d93e62867998694ab1b1a254144ea078301f714684"
+      },
+      "source_manifest": "525b9cd17489413bc417dfd485ca9c143db132d45b7684900d6e9848e04121d6",
+      "max_recorded_temperature_c": 85
+    },
+    {
+      "job": "hold01_stress",
+      "start": 1797179623.9769466,
+      "finished": 1797180236.40483,
+      "start_cst": "2026-12-14T00:33:43+08:00",
+      "end_cst": "2026-12-14T00:43:56+08:00",
+      "seconds": 612.4278833866119,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "9a086524953e03cafd7e83af6e06a72fa81246fb2db1d80e08e74bcc5b7c08bb",
+      "reports_sha": {
+        "summary.json": "035f312ea606afca10c66a8e8d6dab60ad90f3d1c8e73460f67572f223616bdf"
+      },
+      "source_manifest": "b2c9fa48e9d123c671a7a3baf2b61536cc0445fab68049c2729d80928306da33",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "motion01",
+      "start": 1797180320.0710337,
+      "finished": 1797180842.8969681,
+      "start_cst": "2026-12-14T00:45:20+08:00",
+      "end_cst": "2026-12-14T00:54:02+08:00",
+      "seconds": 522.8259344100952,
+      "stage": "finished",
+      "result": "collected",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "0ff4d175335e1805e7f70cfdb4d51d54d97a96002148cf1fe76cacefd630bf09",
+      "reports_sha": {
+        "spec.json": "10b2d359be8cb8f9bccced8f37b3630d058fb818b32b6c50a2f872aedefd3f3a",
+        "collected.json": "1848d12b43b5665f492b28d268d32ff996ca6f5456e58b55017abdb8b61bef9f"
+      },
+      "source_manifest": "23c792ab663ba0b358fb9b8951766fc20e8d7e9d235744e8a450e77431673714",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "valid01",
+      "start": 1797180843.103065,
+      "finished": 1797181947.6482966,
+      "start_cst": "2026-12-14T00:54:03+08:00",
+      "end_cst": "2026-12-14T01:12:27+08:00",
+      "seconds": 1104.5452315807343,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "da21298da0aca24e3524b5293425ce0cb55cbac24a3857e1269bf1ac9ad45f24",
+      "reports_sha": {
+        "summary.json": "36fbdbe5b904260fdfd6dcc0a98e5091fbe82d1f2b0fb919e3197cac8876da09"
+      },
+      "source_manifest": "525b9cd17489413bc417dfd485ca9c143db132d45b7684900d6e9848e04121d6",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "valid01_stress",
+      "start": 1797181947.8514986,
+      "finished": 1797182378.3021271,
+      "start_cst": "2026-12-14T01:12:27+08:00",
+      "end_cst": "2026-12-14T01:19:38+08:00",
+      "seconds": 430.4506285190582,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "1980e8f8b75e0bb71b250e120cdb755df3fecd5fd8ebd543d6b9c6845065fb44",
+      "reports_sha": {
+        "summary.json": "76080da4ecf56229ac4ceb2673d10126f5e44ce793faafae8aba12c89e0d14c8"
+      },
+      "source_manifest": "b2c9fa48e9d123c671a7a3baf2b61536cc0445fab68049c2729d80928306da33",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "gate01",
+      "start": 1797182422.2320719,
+      "finished": 1797182426.076665,
+      "start_cst": "2026-12-14T01:20:22+08:00",
+      "end_cst": "2026-12-14T01:20:26+08:00",
+      "seconds": 3.844593048095703,
+      "stage": "finished",
+      "result": "actions_rejected",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "28eccc2b4a91672b76198f55a04c721f023459a2b7cea9f6814e895d1d4bfc2c",
+      "reports_sha": {
+        "result.json": "4c939ebc157c7398e3e3021bcb39831f63c3a87fc8c6eb315c90eee9e1bff83a"
+      },
+      "source_manifest": "7e8c6f9360eb01ccd671f94ec67816c75bf55fa51914c8093f34f3a5ddc43c7a",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "motion02",
+      "start": 1797182444.5920982,
+      "finished": 1797183026.8383229,
+      "start_cst": "2026-12-14T01:20:44+08:00",
+      "end_cst": "2026-12-14T01:30:26+08:00",
+      "seconds": 582.2462246417999,
+      "stage": "finished",
+      "result": "collected",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "5ddf228ad3ffdca9cbad3ce2c586d6f7d68d5bff45aed93fef77079d8ca80037",
+      "reports_sha": {
+        "spec.json": "ae92b85beb63732490e334592a192496bffe9266d238d9da318a0c29e8458400",
+        "collected.json": "c63b095c477a4576a0a181ade6c0264d8689d71a1f361fe967380e5c8d8f2aa5"
+      },
+      "source_manifest": "23c792ab663ba0b358fb9b8951766fc20e8d7e9d235744e8a450e77431673714",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "valid02",
+      "start": 1797183027.0831754,
+      "finished": 1797183651.2117138,
+      "start_cst": "2026-12-14T01:30:27+08:00",
+      "end_cst": "2026-12-14T01:40:51+08:00",
+      "seconds": 624.1285383701324,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "bcab24cc3f963ca7432247106e6517db66ee4907605ea914a68238fcfca7b640",
+      "reports_sha": {
+        "summary.json": "9a4581a9bccf87aef3793e62bf8adf007c021ca3271f8f9530db6fc1029263fc"
+      },
+      "source_manifest": "3f99759dfb32705c90ec9c4825cc8802e0f15430d79aa004d4e52034ba19a545",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "valid02_stress",
+      "start": 1797183651.403218,
+      "finished": 1797184076.2350152,
+      "start_cst": "2026-12-14T01:40:51+08:00",
+      "end_cst": "2026-12-14T01:47:56+08:00",
+      "seconds": 424.8317971229553,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "efb3a836e67441aa652a4b3e2d06ae15a7258440afad710ff46f3f866b04d42e",
+      "reports_sha": {
+        "summary.json": "821f0ca017f544f2fb13c129d1048321e8f06d84c4feb28f98906143e6a1ff54"
+      },
+      "source_manifest": "2c31d2fe2a7f86578400bace141048353f6c683d043ff1bd4b8a7ab30e066c4b",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "gate02",
+      "start": 1797184149.0023186,
+      "finished": 1797184407.6970258,
+      "start_cst": "2026-12-14T01:49:09+08:00",
+      "end_cst": "2026-12-14T01:53:27+08:00",
+      "seconds": 258.69470715522766,
+      "stage": "finished",
+      "result": "actions_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "2cebe6e4db958300af301c0b034ec5b7b5478608f84af4626f5f863355ffa9d7",
+      "reports_sha": {
+        "result.json": "8d44190ea668cfe73496b8edbcee1982d7a76427484f0b3bde6c1daa879c8f7e"
+      },
+      "source_manifest": "7e8c6f9360eb01ccd671f94ec67816c75bf55fa51914c8093f34f3a5ddc43c7a",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "fit01",
+      "start": 1797184436.0776405,
+      "finished": 1797184443.2209773,
+      "start_cst": "2026-12-14T01:53:56+08:00",
+      "end_cst": "2026-12-14T01:54:03+08:00",
+      "seconds": 7.143336772918701,
+      "stage": "finished",
+      "result": "supervised_ready_for_policy_check",
+      "teacher_supervised": 2304,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "3f5760036f480ddaf484f84f720cb5cc7120b253e4b7bed62ed8f05399642b45",
+      "reports_sha": {
+        "fit.json": "37c4f5b9ca4051a729213612b734e5e5618a1ae2c8133a61eb8a9afefa46f0f9"
+      },
+      "source_manifest": "b9acd1cd7a8402bad66ba55231dc708979474f0b07774732689b15954982cd99",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "demos01",
+      "start": 1797184466.7206106,
+      "finished": 1797184676.8088765,
+      "start_cst": "2026-12-14T01:54:26+08:00",
+      "end_cst": "2026-12-14T01:57:56+08:00",
+      "seconds": 210.0882658958435,
+      "stage": "finished",
+      "result": "student_format_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "f6f74d19eaffc1c135d222ec0104a44dd6fb7114f19d39e92addea000f109c2e",
+      "reports_sha": {},
+      "source_manifest": "ded71e19ed573a235d1b1e1a9a7ad945f3d5cf63550da2683ff55a40236b4c94",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "turn00",
+      "start": 1797184694.5632734,
+      "finished": 1797185033.0484695,
+      "start_cst": "2026-12-14T01:58:14+08:00",
+      "end_cst": "2026-12-14T02:03:53+08:00",
+      "seconds": 338.4851961135864,
+      "stage": "finished",
+      "result": "timing_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "fa71b20e930488ab81384ea6d834ac08146563222d730572a645edac347231d7",
+      "reports_sha": {
+        "summary.json": "558d16239e63db45a1841cd11018af74e6b5d5870b84bcab9869f7c458081b7a"
+      },
+      "source_manifest": "f286156e2d980b5b6780d5703f369a8411aa1c2cb8b518dbfed2465e89dc2c20",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "parity01",
+      "start": 1797185112.5393167,
+      "finished": 1797185120.9404185,
+      "start_cst": "2026-12-14T02:05:12+08:00",
+      "end_cst": "2026-12-14T02:05:20+08:00",
+      "seconds": 8.40110182762146,
+      "stage": "finished",
+      "result": "parity_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "09594faa7cafe21de479bcf1d43c27df315afc37609e4ac00d76b5fd0f08d6a1",
+      "reports_sha": {
+        "result.json": "eb0196ac17754682bb567f50a5a257e9fecafe87249436f2093de8b5c0b295d0"
+      },
+      "source_manifest": "428dd14bfb82755ea3e2c5d630bedcfdfca284adc1fee8e3e7376e06b2ba6059",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "turn00b",
+      "start": 1797185139.077101,
+      "finished": 1797185422.7448869,
+      "start_cst": "2026-12-14T02:05:39+08:00",
+      "end_cst": "2026-12-14T02:10:22+08:00",
+      "seconds": 283.66778588294983,
+      "stage": "finished",
+      "result": "timing_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "afb8e11da87db7df1f7530084b582332c64236ae58f80b2e7f2131f58efbd788",
+      "reports_sha": {
+        "summary.json": "1024f4ac4caeba080643095be9d185eb89a708e77aaaa8daca1a902ac9ec2123"
+      },
+      "source_manifest": "33bc7b162a3ff71dab0b91424a5fa9121363f0668c90c1a8b81801937e84316d",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "fit02",
+      "start": 1797185489.1635792,
+      "finished": 1797185496.2790515,
+      "start_cst": "2026-12-14T02:11:29+08:00",
+      "end_cst": "2026-12-14T02:11:36+08:00",
+      "seconds": 7.115472316741943,
+      "stage": "finished",
+      "result": "supervised_ready_for_policy_check",
+      "teacher_supervised": 2304,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "70069b246092dcf2ef717bb9e6bad386f221e9dad70b88ff98e590d010e8f0c5",
+      "reports_sha": {
+        "fit.json": "c00cf0afe5a16a7c6e8a9e8566e50aa2853079807fda2617bc903b521724336f"
+      },
+      "source_manifest": "aee3e7fc0ba3263a2a4f84624ccb85ca54bb823c0d6aa3275a1b8819bd6c5d46",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "additional01",
+      "start": 1797185520.6276195,
+      "finished": 1797186192.1426857,
+      "start_cst": "2026-12-14T02:12:00+08:00",
+      "end_cst": "2026-12-14T02:23:12+08:00",
+      "seconds": 671.5150661468506,
+      "stage": "finished",
+      "result": "collected",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "712e204794b3cc78189169fcb2cdac110fe7ac519757577d4106d15eab3df63c",
+      "reports_sha": {
+        "spec.json": "126f6c8ad146eddae8fa09b5be81f7d530f326f1390d00129bbec789acfe8661",
+        "collected.json": "b106162bf2d956e3e84301d603317a42caa4266c1f6913242d9ae64b54834620"
+      },
+      "source_manifest": "0eb608fd82f3838065399aa7209d73c2eb37d39cc1b5fe00f5ebda9232f8f1df",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "train01",
+      "start": 1797186192.3563085,
+      "finished": 1797186838.4965088,
+      "start_cst": "2026-12-14T02:23:12+08:00",
+      "end_cst": "2026-12-14T02:33:58+08:00",
+      "seconds": 646.1402003765106,
+      "stage": "finished",
+      "result": "pilot_finished",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "e770fd2e3dce6220cc379df3783aa96093130a4127b900e834e410f22ffaef7d",
+      "reports_sha": {
+        "summary.json": "e819c27b6a7cfd5359be285c8d1c91a1445463de32ba38ece65cfb07cd1fbb26"
+      },
+      "source_manifest": "5afb5cfab8959575931ac4cff09ccb46d704b5c7226a10c03af3bf2e72934e26",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "train01_stress",
+      "start": 1797186838.6828718,
+      "finished": 1797187153.2200074,
+      "start_cst": "2026-12-14T02:33:58+08:00",
+      "end_cst": "2026-12-14T02:39:13+08:00",
+      "seconds": 314.5371356010437,
+      "stage": "finished",
+      "result": "diagnosed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "eff3b0431c3971f633cbbbee936679a8e2f1a7c15dc4d28e6017fe6e98c45d69",
+      "reports_sha": {
+        "summary.json": "11442d204ecb3b9ae34162040b34a9a4a8c8f942ada314c84af1ba7cda5d8f57"
+      },
+      "source_manifest": "eed755060e2d250dc4ec846f225a42af0972692298894c419f60ab8468fad13b",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "turn01",
+      "start": 1797187262.0103357,
+      "finished": 1797187523.7169363,
+      "start_cst": "2026-12-14T02:41:02+08:00",
+      "end_cst": "2026-12-14T02:45:23+08:00",
+      "seconds": 261.70660066604614,
+      "stage": "finished",
+      "result": "timing_review",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "4c5bb88327a8cbd0e9c1fb5e811f90e2e15bbd2f37afb0af375de0ec85cec12c",
+      "reports_sha": {
+        "summary.json": "d62426a5f82c72fd41b629b23e0906529e7943427016344902a1fe38cee6eb2e"
+      },
+      "source_manifest": "acb2826421acb91cb7029b96b237276ed3695faeece13525f133ea85828ef703",
+      "max_recorded_temperature_c": 85
+    },
+    {
+      "job": "fault01",
+      "start": 1797187761.8931496,
+      "finished": 1797187830.2411606,
+      "start_cst": "2026-12-14T02:49:21+08:00",
+      "end_cst": "2026-12-14T02:50:30+08:00",
+      "seconds": 68.3480110168457,
+      "stage": "finished",
+      "result": "brake_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "4fc9d740da3639f8313d36d715854f82e78552b5ce0a049459c5c4e80fd24278",
+      "reports_sha": {
+        "result.json": "7a93d75dd72268bfa0b3ffcd1df63039b4b103d810dc47a1912f8d1cadf08e64",
+        "protocol.json": "e5c0aec8a94282254db9e6f0cd820dce0a8f33b2e6dd9e488b9f9b1557077367"
+      },
+      "source_manifest": "eb14895b3e7f2fcf7fa222f7aebea07e2d9681998e37600a5c3425936ef9c215",
+      "max_recorded_temperature_c": 70
+    },
+    {
+      "job": "fault02",
+      "start": 1797187863.0445833,
+      "finished": 1797187963.6808367,
+      "start_cst": "2026-12-14T02:51:03+08:00",
+      "end_cst": "2026-12-14T02:52:43+08:00",
+      "seconds": 100.6362533569336,
+      "stage": "finished",
+      "result": "brake_needs_review",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "db456befa6ba773dce792a50231402e7f9b518d99c8f1d7c20fb3866ba94d3c7",
+      "reports_sha": {
+        "result.json": "9a4aa055b7e026ffcdec8fe334cfe4cad12c41981746897d209cffd58c18d7a5",
+        "protocol.json": "db3635b512333bf3095823b7452b5c867945b1e8a86e83d52d6468fbca44e7b4"
+      },
+      "source_manifest": "ac6954869bd5faecd34273278aebc4bd219951a8cd8c4b3f811f3c2b674d3f08",
+      "max_recorded_temperature_c": 79
+    },
+    {
+      "job": "fault03",
+      "start": 1797188066.117931,
+      "finished": 1797188155.370499,
+      "start_cst": "2026-12-14T02:54:26+08:00",
+      "end_cst": "2026-12-14T02:55:55+08:00",
+      "seconds": 89.2525680065155,
+      "stage": "finished",
+      "result": "brake_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "6d9374061d87fecf3bd0888828f5a6124f66f55ec2e6b47edb8ad8bd4177f3e4",
+      "reports_sha": {
+        "result.json": "a1a67a064c72c4944d0939a0962aab6c46d64d18641a73b22a650ba7395046dd",
+        "protocol.json": "5d50c222fcb27980bdb62580af369c9cba36de9c73329fada72f19025ed140e4"
+      },
+      "source_manifest": "5d7cf370d1792c6ced7e4773b2f3e92d9ec173e608d3478181907de694aed7e5",
+      "max_recorded_temperature_c": 81
+    },
+    {
+      "job": "fault04",
+      "start": 1797188183.2019732,
+      "finished": 1797188239.6286662,
+      "start_cst": "2026-12-14T02:56:23+08:00",
+      "end_cst": "2026-12-14T02:57:19+08:00",
+      "seconds": 56.426692962646484,
+      "stage": "finished",
+      "result": "brake_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "1bc714a6cb8233ae3427dd4ce82d3cdb737451e2d7c68c6d5fb037f3b6463204",
+      "reports_sha": {
+        "result.json": "c308bb551f12b032f87295a0090621c013522749c6a826958e201b06b570824e",
+        "protocol.json": "4d00594490696a29bd73aa46f4f9b93f246c15a4c4211335d6b29dd94dbec7fb"
+      },
+      "source_manifest": "5d7cf370d1792c6ced7e4773b2f3e92d9ec173e608d3478181907de694aed7e5",
+      "max_recorded_temperature_c": 76
+    },
+    {
+      "job": "bound00",
+      "start": 1797188257.391398,
+      "finished": 1797188640.175598,
+      "start_cst": "2026-12-14T02:57:37+08:00",
+      "end_cst": "2026-12-14T03:04:00+08:00",
+      "seconds": 382.7841999530792,
+      "stage": "finished",
+      "result": "training_responses_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "ce256462a7d7b05be3233f65aef0575ae643c5155ec723ac2330c4a58752bb48",
+      "reports_sha": {
+        "result.json": "d31f5d33f326e9676867839ece3ee6d25b3dabe75bd54f9253edb5df53d2c28d",
+        "protocol.json": "4142162b15660c21d1e648de2e407601131aba56467be64d028fa13b3416ef67"
+      },
+      "source_manifest": "e2412a9aec99c59af25fe91c67f168e226e451c17f7903497102e52b0340f17b",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "bound01",
+      "start": 1797188693.7065973,
+      "finished": 1797188995.5874217,
+      "start_cst": "2026-12-14T03:04:53+08:00",
+      "end_cst": "2026-12-14T03:09:55+08:00",
+      "seconds": 301.8808243274689,
+      "stage": "finished",
+      "result": "training_responses_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "bee70e91033ce0e3abb66aecede10866b73752b3e709fdc83f28b262f6322b77",
+      "reports_sha": {
+        "result.json": "c1b2a935efefb34e2b1342fb4a37b54ca14a6fe03d8777793c2b47508ce8c180",
+        "protocol.json": "86fe6249252965bf38350852898bb41d4960939cdefa63df913752b522ffa49b"
+      },
+      "source_manifest": "e2412a9aec99c59af25fe91c67f168e226e451c17f7903497102e52b0340f17b",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "motion04",
+      "start": 1797189024.1332257,
+      "finished": 1797189723.3248053,
+      "start_cst": "2026-12-14T03:10:24+08:00",
+      "end_cst": "2026-12-14T03:22:03+08:00",
+      "seconds": 699.191579580307,
+      "stage": "finished",
+      "result": "collected",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "ffbfbdae53eb625a3c8824e5db139d92eeca49c1dd91086e3581fdc4b6ce7c1a",
+      "reports_sha": {
+        "spec.json": "cd140cb370b95b34aae800770d80697a95abbe12a609dbf9b397fdc761b6d860",
+        "collected.json": "faeef5524c9e79dfcc72da11534a996a6e473b78e8692016ff6886a958c382ba"
+      },
+      "source_manifest": "0eb608fd82f3838065399aa7209d73c2eb37d39cc1b5fe00f5ebda9232f8f1df",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "gate04",
+      "start": 1797189723.3278058,
+      "finished": 1797191282.3430572,
+      "start_cst": "2026-12-14T03:22:03+08:00",
+      "end_cst": "2026-12-14T03:48:02+08:00",
+      "seconds": 1559.0152513980865,
+      "stage": "finished",
+      "result": "bounded_action_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "368fe8c92b4721be4598fe3702cfa1ed1f47a6b3e3699a82a1050ac0472e2859",
+      "reports_sha": {
+        "result.json": "c8d60b86b19967c194aac3d8c303cc0db0ac6621681fe1051814a50c83d7fbaa"
+      },
+      "source_manifest": "13909a5b6f3360428e67e91cf433b0b2dc3961a89a34162a3224116e719eb0fd",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "fit04",
+      "start": 1797191323.3050117,
+      "finished": 1797191328.9318705,
+      "start_cst": "2026-12-14T03:48:43+08:00",
+      "end_cst": "2026-12-14T03:48:48+08:00",
+      "seconds": 5.626858711242676,
+      "stage": "finished",
+      "result": "bounded_models_saved",
+      "teacher_supervised": 2304,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "0f5dc4f55661ec5a7c975f02dde97eb5c1c1980d118ca8a27ce0e449bac1e7a7",
+      "reports_sha": {
+        "fit.json": "681a7adb833a915c8f908fd04cbf7650f4f23506afdb63de72e7d57cc1a072e9"
+      },
+      "source_manifest": "4c5ae29c1404d7a011e45f4dedc1b805d76b05e72408521b0ef098c9ae09bb78",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "policy01",
+      "start": 1797191347.557313,
+      "finished": 1797192727.7054265,
+      "start_cst": "2026-12-14T03:49:07+08:00",
+      "end_cst": "2026-12-14T04:12:07+08:00",
+      "seconds": 1380.148113489151,
+      "stage": "finished",
+      "result": "policy_sample_ready",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "71a00249e2a00e8611c91bc6c05983d54b29b26b9297b92a667be64a6b9d0ba9",
+      "reports_sha": {
+        "sample.json": "d9accfa55f7db732a308d416c78378fc0eca6ffa61fa2cbe92a2058eb5d101a4"
+      },
+      "source_manifest": "aa8e9918393011f50914fd3576ce5af2de09d003cae543eb71daa8139e59454f",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "check04",
+      "start": 1797192748.8668196,
+      "finished": 1797193124.788537,
+      "start_cst": "2026-12-14T04:12:28+08:00",
+      "end_cst": "2026-12-14T04:18:44+08:00",
+      "seconds": 375.9217174053192,
+      "stage": "finished",
+      "result": "policy_gate_failed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "dd5bed1a5480e3073f2cec246e432a99d987c61568a591dd03c282bed84e01bf",
+      "reports_sha": {
+        "result.json": "e077d71689c05612f81e632d7ae34e72dbd5043b1314363981082e7f9c735227"
+      },
+      "source_manifest": "4083c1596a3f9f645af9fdc7934d96947efb8ff85baca944037f44d30b2129e1",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "ground01",
+      "start": 1797193153.299209,
+      "finished": 1797193606.3269362,
+      "start_cst": "2026-12-14T04:19:13+08:00",
+      "end_cst": "2026-12-14T04:26:46+08:00",
+      "seconds": 453.0277271270752,
+      "stage": "finished",
+      "result": "diagnostic_only",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "b10182269d206e685ee4469f3e03db2dee01f79c225ffafd8edd9395463f006e",
+      "reports_sha": {
+        "result.json": "d4c1f3ebf32ee0c6ba4a79b80d1bb762bd0cea84372cfc2aa82cde9ad5306caf"
+      },
+      "source_manifest": "271438af9d128d3e1513ce4329f969490be15d1887f216cbe778afcecab260e5",
+      "max_recorded_temperature_c": 83
+    },
+    {
+      "job": "shift01",
+      "start": 1797193623.1977868,
+      "finished": 1797193818.1770673,
+      "start_cst": "2026-12-14T04:27:03+08:00",
+      "end_cst": "2026-12-14T04:30:18+08:00",
+      "seconds": 194.97928047180176,
+      "stage": "finished",
+      "result": "insufficient_robust_gain",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "1094e9c41bd241b2ea2943ef08dff32ec2d0b5ee6db812aac6286a61ac274067",
+      "reports_sha": {
+        "result.json": "19a8d8bb96a723de6733ec63a649e5df31063b287c4f437b679779cc5a8b378f",
+        "plan.json": "2de66e429a7573d47d977123432bf78951c3d521691f1f7580948b1c4021cce6"
+      },
+      "source_manifest": "4fbc73fb5230a91dbe815c5b51237a39274cbb101b7009e046c26d761bdf5061",
+      "max_recorded_temperature_c": 82
+    },
+    {
+      "job": "air01",
+      "start": 1797193841.9060533,
+      "finished": 1797194141.705468,
+      "start_cst": "2026-12-14T04:30:41+08:00",
+      "end_cst": "2026-12-14T04:35:41+08:00",
+      "seconds": 299.7994146347046,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "bf2cd43c81bc81e19948d440c06c42e67c7da2f1c3891a3b9b80cfe2924b2315",
+      "reports_sha": {
+        "result.json": "38012788c726efeccb75f151a1309163c1375c58c4c2ddd3a5a4af67d1e291ba",
+        "spec.json": "1589fd74a3b33c0f38ec9298236cd146a662bdd5c137e392397f1f7ef3052def"
+      },
+      "source_manifest": "2892bee710753dfd90cabe59d75107929814b495ee8c7f021816482ecb238ad7",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "shift02",
+      "start": 1797194166.4385219,
+      "finished": 1797194365.1921856,
+      "start_cst": "2026-12-14T04:36:06+08:00",
+      "end_cst": "2026-12-14T04:39:25+08:00",
+      "seconds": 198.75366377830505,
+      "stage": "finished",
+      "result": "unsuitable_for_expansion",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "c47ad507579249b7c91f22ae36eacd58253f75563ecd418e1ee51fe9da7ae69a",
+      "reports_sha": {
+        "result.json": "d6d304e9c8745c1a7d129b72e3458f4a32804993a66ec8dd401030340f1c31d8",
+        "plan.json": "178b0a21ee8a801a93a7042fdd3e9565307df590b90655a4fa49006eae3eb17d"
+      },
+      "source_manifest": "66a2d4e20f04d0564cb5bf78a5dda3ef7b0df3fb75fa666f52ba9e4b8bf38ca4",
+      "max_recorded_temperature_c": 82
+    },
+    {
+      "job": "points04a",
+      "start": 1797194394.2712443,
+      "finished": 1797194629.9135497,
+      "start_cst": "2026-12-14T04:39:54+08:00",
+      "end_cst": "2026-12-14T04:43:49+08:00",
+      "seconds": 235.6423053741455,
+      "stage": "finished",
+      "result": "student_50hz_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "c0cc3715b77cf435c80e052b2768b44d81ad3ca9f2b656e75389d443bfece431",
+      "reports_sha": {
+        "summary.json": "3b1a718ffb310eb5dcc9a800f69040551db0a506f9b4b1370d62e802ee6287f3",
+        "plan.json": "64e3642e659108b665946c8676f3a46e6b13c26a49c4fca8861378f3d0b920e3"
+      },
+      "source_manifest": "073ccead7a6ba6d8ac69c860f06ebc194ff0ebbd9f5dd971abb6a672cb9ed370",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "points04b",
+      "start": 1797194648.6936433,
+      "finished": 1797194876.4936297,
+      "start_cst": "2026-12-14T04:44:08+08:00",
+      "end_cst": "2026-12-14T04:47:56+08:00",
+      "seconds": 227.79998636245728,
+      "stage": "finished",
+      "result": "student_50hz_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "3db995380f670fa37bf6230d591cd306424d883ba5697e284f6dddcab8571999",
+      "reports_sha": {
+        "summary.json": "5d014f44d893321a0eea106e533c9b8913d3dd658059ff65ca24ed76040dc4eb",
+        "plan.json": "fc78dd91d264361e02a3d5d7bcfeadf7a9bba6500738f74191bed14a7d7e8cda"
+      },
+      "source_manifest": "073ccead7a6ba6d8ac69c860f06ebc194ff0ebbd9f5dd971abb6a672cb9ed370",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "bc01",
+      "start": 1797194898.8159966,
+      "finished": 1797195102.953319,
+      "start_cst": "2026-12-14T04:48:18+08:00",
+      "end_cst": "2026-12-14T04:51:42+08:00",
+      "seconds": 204.13732242584229,
+      "stage": "finished",
+      "result": "student_probe_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 8192,
+      "ppo": 0,
+      "status_sha": "4b466644fd3b4032c3f3fc12ff0d04734ba82ccd05a01b4fc94364ee6f0ec31e",
+      "reports_sha": {
+        "fitted.json": "3e1a76329b0d12c202e15d73da30ac395d416551e81782ba9f147e9661b61c73",
+        "result.json": "f93519ac4fd5988aa3f60b8d495b3b21ace0f2c33b18f73714ab8ab3282617e2",
+        "protocol.json": "86a5acce7d2d5018f5cf63a885d36a574240f2d44ebbf5702a2b60231f641d96"
+      },
+      "source_manifest": "3669dad5d9d1b6ca9911a81cecddf9753b859dead0306c89b9f9bd6caea385ab",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "air02",
+      "start": 1797195126.2707715,
+      "finished": 1797195448.9159539,
+      "start_cst": "2026-12-14T04:52:06+08:00",
+      "end_cst": "2026-12-14T04:57:28+08:00",
+      "seconds": 322.6451823711395,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "dd28dc018e188d3ca45f10aaa56bd4ade91b96233f971ae439d5b2a76457f4ed",
+      "reports_sha": {
+        "result.json": "d34000acae19f3663a086468a207825d4c40e67fe8bc644d2473492b631e99a5",
+        "spec.json": "1ae771eef5cb977294344dd466b621d1738faf361bdb0584391aa2b3dbe969d2"
+      },
+      "source_manifest": "704cdb67e6252d7ebaaa28b640bc846b26e0ccb759e440c3007f27eea1ba10e6",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "handoff01",
+      "start": 1797195471.2002034,
+      "finished": 1797195534.9383667,
+      "start_cst": "2026-12-14T04:57:51+08:00",
+      "end_cst": "2026-12-14T04:58:54+08:00",
+      "seconds": 63.738163232803345,
+      "stage": "finished",
+      "result": "turn_handoff_measured",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "54f692f26b58e1f3f5e011fb50653d9bbd8061a7985c40b265e54f3c1b0a756b",
+      "reports_sha": {
+        "result.json": "d0831ad1f2ce1c8fc6d9d8c95b08e293324ee733afbf4c7488641b960b06d329",
+        "protocol.json": "d74101a57056b1825b4601a12c9132ed011c701bed11f1b117917968a74bfd40"
+      },
+      "source_manifest": "4de6c05905c826ebbc35346f339fde0fdb6b96d4b7148a23c0ea16ceefe4c341",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "bc02",
+      "start": 1797195558.9934497,
+      "finished": 1797195847.0418587,
+      "start_cst": "2026-12-14T04:59:18+08:00",
+      "end_cst": "2026-12-14T05:04:07+08:00",
+      "seconds": 288.04840898513794,
+      "stage": "finished",
+      "result": "recorded_servo_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 8192,
+      "ppo": 0,
+      "status_sha": "d1f3d8ba016cad95b9b75c4e3e2ee39ad2d81144e931e32eb18945ee9447b10f",
+      "reports_sha": {
+        "fitted.json": "a51e07242dd3da6ec17dcba71ab7015b33962772c407434edc66f83f91819ff2",
+        "result.json": "5e21b214532f929570d8370f780aae07734df1a1f70d3efcbfbdff28cb9e20c4",
+        "protocol.json": "67e28020d4b5e32c7b2e0cd4353a8e03a6a9ec88d4a7d8215d47c30eb54d765d"
+      },
+      "source_manifest": "0378feac41b15319eef49fb333a245856755e8a314b0d18fdf0f403eb141072c",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "speed01",
+      "start": 1797195870.1929297,
+      "finished": 1797196435.7983499,
+      "start_cst": "2026-12-14T05:04:30+08:00",
+      "end_cst": "2026-12-14T05:13:55+08:00",
+      "seconds": 565.6054201126099,
+      "stage": "finished",
+      "result": "turn_sources_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "1522167de006f2a561af3fef6cd922344078a27b05693f4ed157b64de10cbb70",
+      "reports_sha": {
+        "result.json": "1169dc402b8edf1e2f87d97ad785292f9948551c9c6e610aed1121ea4c675b43",
+        "protocol.json": "b270a409efdf1e5df1c320b35571de064c7a66c683db63cb7c79dcb9dc9bf02f"
+      },
+      "source_manifest": "dae40b5a8f5dddf8b8bda73d3c73b34944f84de008374eeac52d23a22c06dddd",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "more01",
+      "start": 1797196476.711196,
+      "finished": 1797197008.4703913,
+      "start_cst": "2026-12-14T05:14:36+08:00",
+      "end_cst": "2026-12-14T05:23:28+08:00",
+      "seconds": 531.7591953277588,
+      "stage": "finished",
+      "result": "turn_sources_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "8b77a7e4e0edc1c35c17f8273e8bffbaa10fde2bd9da4936e04dbe144823c486",
+      "reports_sha": {
+        "result.json": "7a0dd96f91c1bd1b58d2d57a71f8de2ba41c8051259ec7b20796f838d09dd6a9",
+        "protocol.json": "a050dcd8b67a0d7d7f5148970086cb3fc4767e4b9d5ce02524ed33ffd35f0478"
+      },
+      "source_manifest": "5e827b83878db77ce6e30fecce2d26b4687f7c92fe18da5976022a130e69d06e",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "more02",
+      "start": 1797197033.8372586,
+      "finished": 1797197544.7291658,
+      "start_cst": "2026-12-14T05:23:53+08:00",
+      "end_cst": "2026-12-14T05:32:24+08:00",
+      "seconds": 510.8919072151184,
+      "stage": "finished",
+      "result": "turn_sources_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "02d3883b08f2929e333a7e5d96385e2b2d0c659e0aa215213bda65b9246dc442",
+      "reports_sha": {
+        "result.json": "f7ccf7a7bc6a6bce251d364731f2ab53b0068a95b6c2497d5f5ffb83a65829cf",
+        "protocol.json": "8f01f5b22f0988e487e4f5b9720572a17123a26f41334dfd2e1eb85080820447"
+      },
+      "source_manifest": "53e8eb7e83871191ef0592d22f09c854c2d27de6b99897dcc6f353b1be643762",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "more03",
+      "start": 1797197588.5135918,
+      "finished": 1797198007.9756875,
+      "start_cst": "2026-12-14T05:33:08+08:00",
+      "end_cst": "2026-12-14T05:40:07+08:00",
+      "seconds": 419.4620957374573,
+      "stage": "finished",
+      "result": "turn_sources_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "39acee3b06041a7c908feddd49b51bbc35808ce80ebc816e2068fe3e9026490c",
+      "reports_sha": {
+        "result.json": "1902fbd735223ab43218a6c999661386fc0b93abbb336ead99c331e16f7cd2e4",
+        "protocol.json": "6a785bf04395527d19a8ef930a1b994edf57853d5ff3aef7f4858a7c620c6cd5"
+      },
+      "source_manifest": "53e8eb7e83871191ef0592d22f09c854c2d27de6b99897dcc6f353b1be643762",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "more04",
+      "start": 1797198035.1950407,
+      "finished": 1797198259.880718,
+      "start_cst": "2026-12-14T05:40:35+08:00",
+      "end_cst": "2026-12-14T05:44:19+08:00",
+      "seconds": 224.68567728996277,
+      "stage": "failed",
+      "result": "AssertionError('Tensor-likes are not close!\\n\\nMismatched elements: 1 / 1760 (0.1%)\\nGreatest absolute difference: 1.0728836059570312e-06 at index (13, 29) (up to 1e-06 allowed)\\nGreatest relative difference: 0.0001162685512099415 at index (13, 29) (up to 0 allowed)')",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "a72e029dae3f9b467e7b45e8f300b444737a4b37c2370609c1e847e9ea8efb0a",
+      "reports_sha": {
+        "protocol.json": "c747c01864a088e48e585f3f23394779bacd192f4fdc7468512b8ed1a800ca6f"
+      },
+      "source_manifest": "53e8eb7e83871191ef0592d22f09c854c2d27de6b99897dcc6f353b1be643762",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "air03",
+      "start": 1797198323.080415,
+      "finished": 1797198619.500316,
+      "start_cst": "2026-12-14T05:45:23+08:00",
+      "end_cst": "2026-12-14T05:50:19+08:00",
+      "seconds": 296.41990089416504,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "3a477451baf3fbc9463c25dad31a87e8716d8324a960c69b0829189cc191e882",
+      "reports_sha": {
+        "result.json": "98fade4efb5b9cddf517f26b503b37e7de29c3650483b0521c3e61824338944a",
+        "spec.json": "976d9c8c9eb6a12eb518bd836bd0a697c422d35ee3a9ebe828b0d3d8f44761c9"
+      },
+      "source_manifest": "bec98d4c6f4b4ec663578d1ad20584b9e45be62fc56490d6314f68d86f3aceeb",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "resume04",
+      "start": 1797198651.9303741,
+      "finished": 1797198930.3416803,
+      "start_cst": "2026-12-14T05:50:51+08:00",
+      "end_cst": "2026-12-14T05:55:30+08:00",
+      "seconds": 278.411306142807,
+      "stage": "finished",
+      "result": "turn_sources_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "87fc11a663a878fcf0bc4b17f79b1468dfb81c9882ebbc0e08a0468af42bcc87",
+      "reports_sha": {
+        "result.json": "5baf03f69a28dd322538d31e70abbe223c5e1d519db943a084a59dc76dee45d4",
+        "protocol.json": "c747c01864a088e48e585f3f23394779bacd192f4fdc7468512b8ed1a800ca6f"
+      },
+      "source_manifest": "7c57ca67d3e8c6e898355df8610aa0ed05e1301917fef9d75093beb23a2445f1",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "verify06",
+      "start": 1797198962.3253982,
+      "finished": 1797199486.2059846,
+      "start_cst": "2026-12-14T05:56:02+08:00",
+      "end_cst": "2026-12-14T06:04:46+08:00",
+      "seconds": 523.8805863857269,
+      "stage": "finished",
+      "result": "turn_action_verified",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "fdc5fb8f607c518aa52b2caf2014d7ef131a32ee245f66ece01edbcac90282b3",
+      "reports_sha": {
+        "result.json": "dd972d7c76c18c0e0999936ffa71f3de92c277f4e879d9c150cfa0d789b70403",
+        "protocol.json": "2780d1466119e0deab5d8575ae53476157dce6db71cac155b4917ecc65635d3a"
+      },
+      "source_manifest": "b1c95e6e7f4d6fbc2e4230530b13e670e938b49140427b02f655ae710ddf0dff",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "fit06",
+      "start": 1797199513.2370152,
+      "finished": 1797199537.755734,
+      "start_cst": "2026-12-14T06:05:13+08:00",
+      "end_cst": "2026-12-14T06:05:37+08:00",
+      "seconds": 24.518718719482422,
+      "stage": "finished",
+      "result": "expanded_fit_selected",
+      "teacher_supervised": 4608,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "4c479d1f8d0985f565f0d1636f763c3e0f755c3e30dffef40853a7bc0fa2757c",
+      "reports_sha": {
+        "fit.json": "bd1387eb7e50e091d417cb3419df851f95f7690793ac3f22070b78de29f0bfe3",
+        "protocol.json": "82286342f0af4670d59b2ca6c2b3d225f20331a3adcdd6d413064d0b089bb414"
+      },
+      "source_manifest": "1a26bfab3d8e1f2cfc91b16d618f907bcab0ac9c3e1c5193db5e3c3fc0069f6b",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "policy02",
+      "start": 1797199552.9076006,
+      "finished": 1797200233.2040324,
+      "start_cst": "2026-12-14T06:05:52+08:00",
+      "end_cst": "2026-12-14T06:17:13+08:00",
+      "seconds": 680.2964317798615,
+      "stage": "finished",
+      "result": "policy_sample_ready",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "9f647c4af04e53bb35ab7f4b129e03a0f66b916b13b7c50d05e23b86fec91561",
+      "reports_sha": {
+        "sample.json": "e5d4bf1cf3046a5dc63a538201d338bc9f33ba77dd3a872b8e9b2d772fac588d"
+      },
+      "source_manifest": "1fa471e8448d283584982a15fa2b93675eec8d356b01bd7c91ebf878674ba2a7",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "check06",
+      "start": 1797200262.2677205,
+      "finished": 1797200602.9005313,
+      "start_cst": "2026-12-14T06:17:42+08:00",
+      "end_cst": "2026-12-14T06:23:22+08:00",
+      "seconds": 340.63281083106995,
+      "stage": "finished",
+      "result": "policy_gate_failed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "244f046a232fec0ade84640fa78ad9cc73b1070b2aedb502e14e1db0a9a9098c",
+      "reports_sha": {
+        "result.json": "0d7f31992f28641af4ac9c606e281196e8c8ba7b2f0691a4b42315c8a9d11e10"
+      },
+      "source_manifest": "6e4a5ac79b119c2e6bad59238820f0bb04cbbf2799f1b98afa9e2aceee8a8828",
+      "max_recorded_temperature_c": 88
+    },
+    {
+      "job": "ground02",
+      "start": 1797200625.52995,
+      "finished": 1797201099.4875948,
+      "start_cst": "2026-12-14T06:23:45+08:00",
+      "end_cst": "2026-12-14T06:31:39+08:00",
+      "seconds": 473.9576449394226,
+      "stage": "finished",
+      "result": "diagnostic_only",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "6dad5b851b40c3cc51c3a9ee3eb563b798bb73118ea83ccad63203ea32a664bb",
+      "reports_sha": {
+        "result.json": "1f349d2c40bee4c77995eecc34f41b26ce709b9d4e9fc2a4009f78e3543164cf"
+      },
+      "source_manifest": "3b0aa83d656f0f5dbe7b84e07e06851cca3d2841cd5a5f4b64918483dc938209",
+      "max_recorded_temperature_c": 84
+    },
+    {
+      "job": "corner53",
+      "start": 1797201125.1650083,
+      "finished": 1797201214.1995914,
+      "start_cst": "2026-12-14T06:32:05+08:00",
+      "end_cst": "2026-12-14T06:33:34+08:00",
+      "seconds": 89.03458309173584,
+      "stage": "finished",
+      "result": "known_fault_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "6a0a35f6a16ce04ff6ee2698b5a7534d8e3866aba5e7da7c06f3016649c8f996",
+      "reports_sha": {
+        "result.json": "fbda51ca8748565b73c90fdee6071cf5bad845bd10fe5dfb3c6e24c2e619432f",
+        "protocol.json": "84e7e0de50e32e34483d6c28d2b0fef0c353dd978ae230ea82881191769b05ce"
+      },
+      "source_manifest": "fd64f0b26603caa6f845f95fb39d81aede583da26737e8fc84a3f804b5db8d25",
+      "max_recorded_temperature_c": 83
+    },
+    {
+      "job": "learn01",
+      "start": 1797201272.984819,
+      "finished": 1797201554.6900795,
+      "start_cst": "2026-12-14T06:34:32+08:00",
+      "end_cst": "2026-12-14T06:39:14+08:00",
+      "seconds": 281.705260515213,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "2c0d1da31f5919e293d02f975a73f7be2d8121b554be08e5e8c769b363657241",
+      "reports_sha": {
+        "result.json": "57decd62e27ad81c96a926b63c52e7ce2b2b88d042b52dc5524bb4edafb496be",
+        "spec.json": "acb13473b1d4fce794ae32a9e09720a92ecfbaa7b040c9b835ad53bd143aacc4"
+      },
+      "source_manifest": "5206ab1114793f13083e4ac853e7c2db0dd30535b7e4fcb159bc848e485ec18e",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "learn02",
+      "start": 1797201583.6132607,
+      "finished": 1797201906.200559,
+      "start_cst": "2026-12-14T06:39:43+08:00",
+      "end_cst": "2026-12-14T06:45:06+08:00",
+      "seconds": 322.58729815483093,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "5227a9146c554898e2ea8d8a90d9babf61e74c635c4ed4ee66934a82c6b56c35",
+      "reports_sha": {
+        "result.json": "aee5edd65833b65ce447f5df73a4e7a69955fdb2ab7ecad20d366411591ab052",
+        "spec.json": "e5189d1087ad851122dd84a8b6c8b79c9daee420036b097be4b1adad1bbe51f3"
+      },
+      "source_manifest": "ec45d2de2fd0db834a79c32113e24db74dd63fc6610b709a0d610157d0122b9e",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "learn03",
+      "start": 1797201934.2149,
+      "finished": 1797202243.032207,
+      "start_cst": "2026-12-14T06:45:34+08:00",
+      "end_cst": "2026-12-14T06:50:43+08:00",
+      "seconds": 308.81730699539185,
+      "stage": "finished",
+      "result": "paired_forks_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "ad7400715fc010b515266d6001367730aaa42fc38731247bd1092b7530e4e8d5",
+      "reports_sha": {
+        "result.json": "7f3bea76e3abe6ae919efe9f9139fc7677e5063d6dea05975483a6a5a9dab473",
+        "spec.json": "3a28f7cd06b4eee2a2d06f536aae8a8088f351f90721ea3b7d39e14896f59c21"
+      },
+      "source_manifest": "ec45d2de2fd0db834a79c32113e24db74dd63fc6610b709a0d610157d0122b9e",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "fit10",
+      "start": 1797202267.4746265,
+      "finished": 1797202305.970206,
+      "start_cst": "2026-12-14T06:51:07+08:00",
+      "end_cst": "2026-12-14T06:51:45+08:00",
+      "seconds": 38.49557948112488,
+      "stage": "finished",
+      "result": "aux_declined",
+      "teacher_supervised": 4608,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "3f81d579ffc4f0ad426dd919ee4d686057f8b82852488f867aa7af72d7c55ddc",
+      "reports_sha": {
+        "fit.json": "2464acc2551e8359ea3d3d80419b2715e4cc15141cdb033b3313fe3c3d9bb7e1",
+        "protocol.json": "5ffb5fa550f3f463384cda2dbca203ccedab56f7e9b1fb9428ba2aa71cdddf17"
+      },
+      "source_manifest": "8fcf5347544dd302b004b07b9f0ca4cc215aebb8d3346d912ccbcbf9cffe7abc",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "bc03",
+      "start": 1797202324.3455508,
+      "finished": 1797202747.7397597,
+      "start_cst": "2026-12-14T06:52:04+08:00",
+      "end_cst": "2026-12-14T06:59:07+08:00",
+      "seconds": 423.39420890808105,
+      "stage": "finished",
+      "result": "recorded_lift_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 8192,
+      "ppo": 0,
+      "status_sha": "8d577f654eae552fac59a793dd0b055c98c1baee67f72669bf981d4a108ac2bf",
+      "reports_sha": {
+        "fitted.json": "c9158635dc19e4648b886930f2706bbaad3db1dbe16915b2616b8906138a4f0e",
+        "result.json": "80af245e32222526d19630db1784358ead5b27fea3b11e40deda90ffbb0a4139",
+        "protocol.json": "2b20b4ff4610872773e9dfea93276d28f8a9315d0e0586d073017439487a4954"
+      },
+      "source_manifest": "c9081bb973d0c6bf928460b9d8602018bd703fc1288c4271b52049fe0b2484c8",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "bc04",
+      "start": 1797202766.6666942,
+      "finished": 1797203152.9780028,
+      "start_cst": "2026-12-14T06:59:26+08:00",
+      "end_cst": "2026-12-14T07:05:52+08:00",
+      "seconds": 386.31130862236023,
+      "stage": "finished",
+      "result": "recorded_drive_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 8192,
+      "ppo": 0,
+      "status_sha": "2c37d4ee63ddfb1aad88111ccf235018c978866f1b3f1efa0c5ef0593c3d64f9",
+      "reports_sha": {
+        "fitted.json": "833285a50576a26d4ad969bde2f6a5dc782eff7c757c1c3b15fb5f846d4383fc",
+        "result.json": "d551818f2177cfb6290f50a2580388a46310f21466e1615c906430d2fc8f57d5",
+        "protocol.json": "1847ad38c1f04b3bf64280c2efdf6038ff138d24511372f77122ae1d991c1624"
+      },
+      "source_manifest": "d238217be2c7ad82c001a87e95d432c4e80fda042818c1a8de2a45ce083474d4",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "bc06",
+      "start": 1797203190.064652,
+      "finished": 1797203512.1842163,
+      "start_cst": "2026-12-14T07:06:30+08:00",
+      "end_cst": "2026-12-14T07:11:52+08:00",
+      "seconds": 322.11956429481506,
+      "stage": "finished",
+      "result": "recorded_face_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 16384,
+      "ppo": 0,
+      "status_sha": "a814c073daad44eeafbffc8dd1ea0f3da690767fee42ae7185f550e06ff703de",
+      "reports_sha": {
+        "fitted.json": "54eb868153133fbf205d28a1763a651bdbf4ebdccdba1153ae863937ec093db7",
+        "result.json": "2afd7800042b12403db05af7413050217480fc880f1145aaad1242d041f435ed",
+        "protocol.json": "adb3075fc022244566795f46f13ea98d2a7895c618282f7838c29f2db7f4b01c"
+      },
+      "source_manifest": "861ba9ea7aa666c2381ef7a8903286d01e08346d39df766d988fd5e9be443402",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "bc07",
+      "start": 1797203539.510092,
+      "finished": 1797203898.389632,
+      "start_cst": "2026-12-14T07:12:19+08:00",
+      "end_cst": "2026-12-14T07:18:18+08:00",
+      "seconds": 358.87953996658325,
+      "stage": "finished",
+      "result": "recorded_phase_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "8b083c044be79c6d9f112101601846756af52f9d613d1bd7eec6ca93bdeb43b0",
+      "reports_sha": {
+        "result.json": "0aab44a53bf905683bc646578ed3a9e928492e504fbeec680e0d79beb06d5cff",
+        "protocol.json": "595d142ffdc54c4e191f3e818ebf0244be9b4bd394a1515e3fd33369ce0790a0"
+      },
+      "source_manifest": "f76d21dc7975008f7f43dea4420e7984fa93d727370644a831c092ad9ddeecea",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "full01",
+      "start": 1797203918.231444,
+      "finished": 1797204196.2659278,
+      "start_cst": "2026-12-14T07:18:38+08:00",
+      "end_cst": "2026-12-14T07:23:16+08:00",
+      "seconds": 278.03448390960693,
+      "stage": "failed",
+      "result": "RuntimeError('Intervention affected a protected or unauthorized channel')",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "213430247f166abd8409f3d27d530417bdc60d6b99400bbbb1192434844a401b",
+      "reports_sha": {
+        "plan.json": "6fbfeaf7b32fc8b381332785f01aedc70e8a091f47ceb2fb72fbb256d9e07af0"
+      },
+      "source_manifest": "c383ecda8584d93bbbae9eba0d39b0ad25e0b50cae636152c77761710882a305",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "bc08",
+      "start": 1797204224.156374,
+      "finished": 1797204581.3708746,
+      "start_cst": "2026-12-14T07:23:44+08:00",
+      "end_cst": "2026-12-14T07:29:41+08:00",
+      "seconds": 357.2145006656647,
+      "stage": "finished",
+      "result": "student_hold_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "e4d02c58b11f1999b0020c01be6da186b12c66e18cadc0c2eeaccdf033da745c",
+      "reports_sha": {
+        "result.json": "f8e221586633f48e121d1f1746cf80c313aa1a039ec0b54c20e9bf8843b5855d",
+        "protocol.json": "176e24dc5b44a6ecbaf0e167901d510c32e426fb3f49f1182bfbdc6932e8c9d1"
+      },
+      "source_manifest": "30439bb2fef4ab6273c88f0bbc46a5ee858ec16609fcd4b7d5b51aec5458744b",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "full01b",
+      "start": 1797204605.7492132,
+      "finished": 1797204897.825179,
+      "start_cst": "2026-12-14T07:30:05+08:00",
+      "end_cst": "2026-12-14T07:34:57+08:00",
+      "seconds": 292.07596588134766,
+      "stage": "finished",
+      "result": "verified_paired_demos",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "fe0d842d6d69874e0ddf4e6ba3ae1b9d83ce2e6b6bd7b9126531a852b6347837",
+      "reports_sha": {
+        "summary.json": "554a5d6a6e616014dee0221b6d94972d94fb41c7f34caf9d3571424b636abde1",
+        "plan.json": "fae57284a029df8f804c8a61ad753664ec560431f126d338ce791b896a16a387"
+      },
+      "source_manifest": "4454dc017483cfeda443fd757bf6361108fc332f6e7fa7d3d9b55a0476f54e16",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "full02",
+      "start": 1797204914.411885,
+      "finished": 1797205202.8094685,
+      "start_cst": "2026-12-14T07:35:14+08:00",
+      "end_cst": "2026-12-14T07:40:02+08:00",
+      "seconds": 288.39758348464966,
+      "stage": "finished",
+      "result": "verified_paired_demos",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "c1e27e16fa19714a103f994d713fa702915b0eff319597277dc5abc7f0a18d98",
+      "reports_sha": {
+        "summary.json": "e9623d6aa5117354ac01e4b367ed209228e45b6ec588459d969608e22d1d40d9",
+        "plan.json": "0d20eb3cb755bb79a8641db2a0249bef75d01b457accc499f586ef8e8a7edc68"
+      },
+      "source_manifest": "f9582b98e80fa6bdd7f17fdad8dde5326ce3e32fa6e4070f50a938fbc2568c11",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "full03",
+      "start": 1797205275.0563765,
+      "finished": 1797205547.8745313,
+      "start_cst": "2026-12-14T07:41:15+08:00",
+      "end_cst": "2026-12-14T07:45:47+08:00",
+      "seconds": 272.81815481185913,
+      "stage": "finished",
+      "result": "verified_paired_demos",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "4c69916f7dcc09bd70b96a40672a2ef0e6511169bd24a59b12f0d399c70859bd",
+      "reports_sha": {
+        "summary.json": "8b91ffe48d411f340c4f3f098bd996ded8b175b070f8007ff6bd3a66ce327a0b",
+        "plan.json": "2dff976065f5a0d4f6304ea8c6d759736603eeec6a66df73624690594a01ae20"
+      },
+      "source_manifest": "d92f149d59aab420d4f41893ec2037fd7a0f246f07831cdee643e132bf5528bb",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "full04",
+      "start": 1797205574.3880286,
+      "finished": 1797205880.55121,
+      "start_cst": "2026-12-14T07:46:14+08:00",
+      "end_cst": "2026-12-14T07:51:20+08:00",
+      "seconds": 306.16318130493164,
+      "stage": "finished",
+      "result": "verified_paired_demos",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "a88d42fb2e186fcad156d78738d15348daffdd5266937c644861282294e1ab0c",
+      "reports_sha": {
+        "summary.json": "9234871e619852f3379bbb23bf8cac080776201d02f0295cb84c2022f0f2802a",
+        "plan.json": "082c784db208f13eeb2d5ea6da35fd2b69f9cf11eca6c6db3947c61668b2249c"
+      },
+      "source_manifest": "f58cfd1127ea4db92ac35760f24ca2c1cd0f926a624fd28330a807fbb062d164",
+      "max_recorded_temperature_c": 87
+    },
+    {
+      "job": "fallFault01",
+      "start": 1797205900.143316,
+      "finished": 1797206053.1095266,
+      "start_cst": "2026-12-14T07:51:40+08:00",
+      "end_cst": "2026-12-14T07:54:13+08:00",
+      "seconds": 152.966210603714,
+      "stage": "failed",
+      "result": "PermissionError(13, '拒绝访问。')",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "ee53d2aab84cae795d2759ce8af912330bc1d8daf1ca96e1751ac9bcf87490a8",
+      "reports_sha": {
+        "result.json": "29aa6acfd989ce6bebf71eb6e8f626d5fdd3a1759055e8ddd9e076ae2eed8dfd"
+      },
+      "source_manifest": "309da15295ba9e712e97fc79d1be2d81bc31914991230b1eba5e1087425757f7",
+      "max_recorded_temperature_c": 85
+    },
+    {
+      "job": "bc05",
+      "start": 1797206087.68081,
+      "finished": 1797206494.4398453,
+      "start_cst": "2026-12-14T07:54:47+08:00",
+      "end_cst": "2026-12-14T08:01:34+08:00",
+      "seconds": 406.7590353488922,
+      "stage": "finished",
+      "result": "recorded_full_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 8192,
+      "ppo": 0,
+      "status_sha": "ef839d507cf8a72ae2fe8e0f3fb01c9855258513c17f7a5a66ca2fd92d3b9a9b",
+      "reports_sha": {
+        "fitted.json": "4eb69856b227ee85ec41c9b27e8702b894dde0f670f0c0da215482dffdd55d76",
+        "result.json": "e6ea57584ee2656da0218fe234051519d22072871d9c7dc70999e65c409f5920",
+        "protocol.json": "f116d25b2f941dbe7a37dbc1394b33346a4d8744125276566f32f948d53a77fa"
+      },
+      "source_manifest": "2c023e13869673d26bd89b40fcb3271a5e45c88b41ccd6f1c81d328eaae0551d",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "handoff02",
+      "start": 1797206518.3319159,
+      "finished": 1797206612.076115,
+      "start_cst": "2026-12-14T08:01:58+08:00",
+      "end_cst": "2026-12-14T08:03:32+08:00",
+      "seconds": 93.74419903755188,
+      "stage": "finished",
+      "result": "turn_handoff_measured",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "06d42553f3790cb89762854da02c4fcf150b40340f9cc177e394b8b1d617a30e",
+      "reports_sha": {
+        "result.json": "11524c44242e80b9f8bad2de91698ccff92ca48dc9798cc84e2343ff1b998b1f",
+        "protocol.json": "76ac92123fc095b01b5a6ad859a93cbec410111b5220097b46a8561ed11e862a"
+      },
+      "source_manifest": "07a53307475c36877133005a6e5826de3dc24476fee6d4c22fedfed5f7394427",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "fallFault02",
+      "start": 1797206636.7027297,
+      "finished": 1797206928.924734,
+      "start_cst": "2026-12-14T08:03:56+08:00",
+      "end_cst": "2026-12-14T08:08:48+08:00",
+      "seconds": 292.22200441360474,
+      "stage": "finished",
+      "result": "exit_regression_passed",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "6500bb1c204a905216fde25793f2d1de0705735bf4ca4933efc97528624bfcc9",
+      "reports_sha": {
+        "result.json": "a1bb98a75d9c37a6f64d9b855dbddd52bc90c554795df68a33a698ed45cb5b39"
+      },
+      "source_manifest": "4f08ead493e7b9045915539d1ac59c8031e7174ec057067c219bbcc4616048ad",
+      "max_recorded_temperature_c": 76
+    },
+    {
+      "job": "transportFit01",
+      "start": 1797206953.8431418,
+      "finished": 1797207003.2236505,
+      "start_cst": "2026-12-14T08:09:13+08:00",
+      "end_cst": "2026-12-14T08:10:03+08:00",
+      "seconds": 49.38050866127014,
+      "stage": "finished",
+      "result": "transport_models_ready",
+      "teacher_supervised": 0,
+      "student_supervised": 10240,
+      "ppo": 0,
+      "status_sha": "34fe80cfb0f1d7946a6605ae8ebebc18b96e6ac808a2d2392b8f332640a9b47e",
+      "reports_sha": {
+        "result.json": "86e421d4fbf4bb096f9ea80bd4153f7df112a440c1359c44613b2b50c1954bdc",
+        "protocol.json": "3873a0fafba73622ca710ea7cdedf65953e167b1e92f6dcb9c15d2ab8776e4a4"
+      },
+      "source_manifest": "dbd5691b996f874c4f8b669c1694738a466556531f4bd4e681859e231510d8b3",
+      "max_recorded_temperature_c": null
+    },
+    {
+      "job": "bc09",
+      "start": 1797207025.9788878,
+      "finished": 1797207181.72282,
+      "start_cst": "2026-12-14T08:10:25+08:00",
+      "end_cst": "2026-12-14T08:13:01+08:00",
+      "seconds": 155.74393224716187,
+      "stage": "finished",
+      "result": "student_width_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "df922fa2f9ce658bcc3551ef5e5b870da93c733710c84594f1042ca6f0adfa16",
+      "reports_sha": {
+        "result.json": "cc1fc8684465866899cfdfb08981b0012b7fdea2b7cc9607a5422b366f5b13f3",
+        "protocol.json": "cc80ee7da0f96512995d83a625c45ae8a5f588768784a2436f52169fd6f36a0d"
+      },
+      "source_manifest": "262f3281f1c5dbe9599177f68a8ecbdde0523786fd9a2ba0f54c2bf49a068bad",
+      "max_recorded_temperature_c": 83
+    },
+    {
+      "job": "bc10",
+      "start": 1797207250.9950852,
+      "finished": 1797207714.0797253,
+      "start_cst": "2026-12-14T08:14:10+08:00",
+      "end_cst": "2026-12-14T08:21:54+08:00",
+      "seconds": 463.08464002609253,
+      "stage": "finished",
+      "result": "student_transport_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "7d933c9644f481b610af0cbe85eabe1a0cae8502840c8b6b4102e232c9d539fc",
+      "reports_sha": {
+        "result.json": "1bcf3af68989cefdf5ecf023e02143e32922eeee85c19d8d3ad9947599f2e39e",
+        "protocol.json": "0e2a3f3fb8d37cd944f9b69abbe6d6f65d52e9d8a16f3cd64e9469b7e1981bf0"
+      },
+      "source_manifest": "05ec46a170c47104e4c475ffecf4c3cdcc8498c942d3914d86ac138afda982b9",
+      "max_recorded_temperature_c": 79
+    },
+    {
+      "job": "fall01",
+      "start": 1797207739.9617257,
+      "finished": 1797208246.7764227,
+      "start_cst": "2026-12-14T08:22:19+08:00",
+      "end_cst": "2026-12-14T08:30:46+08:00",
+      "seconds": 506.8146970272064,
+      "stage": "finished",
+      "result": "exit_panel_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "ef9c9026b622ae0d08e82baef165be2c4b24ba9bcfb6f328f8634b92db252a06",
+      "reports_sha": {
+        "result.json": "3ee27c7c5232a27e04bb3f5067279f0e34ea97e09afdc3c900ca708416426c10",
+        "spec.json": "417a31b466db5aa2d0857978c060790054c4b8c99c848377425cf8fde7ac0435"
+      },
+      "source_manifest": "f5eb2897ad8bb73978a81ae8f28e85b1959e52356e5b32988eaacbf1ed1de048",
+      "max_recorded_temperature_c": 85
+    },
+    {
+      "job": "bc11",
+      "start": 1797208272.6133292,
+      "finished": 1797208495.854339,
+      "start_cst": "2026-12-14T08:31:12+08:00",
+      "end_cst": "2026-12-14T08:34:55+08:00",
+      "seconds": 223.24100971221924,
+      "stage": "finished",
+      "result": "paired_motion_checked",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "e5cc282681497bd30f4266a66d28c06b8a7ee4cc872b2a6677f996c672179fd6",
+      "reports_sha": {
+        "result.json": "1a87fe1d927590fa04459fb9673a80c0cb929512c87def9522c66d3ec81b36be",
+        "protocol.json": "769a52328ccda4697a3cd61ce4f506917103bb47a5487b7c9b48c79666ddd3aa"
+      },
+      "source_manifest": "8e129efda95ef6bcc08361e502ad2281cd17c54ffa5407b8b00c055ba731fd7b",
+      "max_recorded_temperature_c": 84
+    },
+    {
+      "job": "fall02",
+      "start": 1797208519.5229018,
+      "finished": 1797209045.3991356,
+      "start_cst": "2026-12-14T08:35:19+08:00",
+      "end_cst": "2026-12-14T08:44:05+08:00",
+      "seconds": 525.8762338161469,
+      "stage": "finished",
+      "result": "exit_panel_recorded",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "d92ebe80eee6687bc55c6ed1d3b87543d27faca9df6b50a110e41b6040defa2f",
+      "reports_sha": {
+        "result.json": "f703a6ead2a8ae7e762e6ea246e86abf95155402388bb48e98504045e90ea71d",
+        "spec.json": "d6ada03fb7109a4f01b64b666b1ff65400deea13cf3a27535ae01bd6b7bbb4cd"
+      },
+      "source_manifest": "949117f8c1e0f0c486149c4daa9bb64089e6acb2b2cfc114b39b9631130672ee",
+      "max_recorded_temperature_c": 86
+    },
+    {
+      "job": "bc12",
+      "start": 1797209086.6798224,
+      "finished": 1797209293.2752225,
+      "start_cst": "2026-12-14T08:44:46+08:00",
+      "end_cst": "2026-12-14T08:48:13+08:00",
+      "seconds": 206.59540009498596,
+      "stage": "finished",
+      "result": "rise_diagnostic",
+      "teacher_supervised": 0,
+      "student_supervised": 0,
+      "ppo": 0,
+      "status_sha": "64b6083902786ee3b996818435e45e937bd37c0ce55255db9e31b4dc2d6b1094",
+      "reports_sha": {
+        "result.json": "4fbf460866a1f7e77fef0ea6ab97f304b5d1e250e4466e61490bc654f6f69992",
+        "protocol.json": "41d9a41b1f3863cf18dd507e2731563faa5096107054a7ed9f38efae690ac897"
+      },
+      "source_manifest": "d0fba1fe6bf6c427b30fc779dc9e8c3d16a24c732a71fc3ec40a86ad18554ecf",
+      "max_recorded_temperature_c": 84
+    }
+  ],
+  "missing_links": []
+}

@@ -1,0 +1,4 @@
+[
+  {"name":"cloud","extra":true,"goal_weight":1.6,"load_weight":2.1,"pressure_limit":16.0,"surface_weight":0.45,"path_weight":0.5,"depth_weight":1.0,"traction_weight":1.8,"rotation_weight":0.0},
+  {"name":"pose","extra":true,"goal_weight":1.6,"load_weight":2.1,"pressure_limit":16.0,"surface_weight":0.45,"path_weight":0.5,"depth_weight":1.0,"traction_weight":1.8,"rotation_weight":1.5}
+]

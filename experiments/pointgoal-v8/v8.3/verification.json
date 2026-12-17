@@ -1,0 +1,88 @@
+{
+  "version": "8.3",
+  "iteration": 48,
+  "total": 17368,
+  "hash": "7ff7ea47e79679e26dbee9ca83ec6422c49e5a42b425ccf2c0b1e02905b1203a",
+  "extra": false,
+  "source": "joint83a\\surface\\round0048.pt",
+  "evaluation": "dev83wide",
+  "control_step_s": 0.02,
+  "max_delta_rad": 0.006,
+  "checks": {
+    "box": {
+      "max_error_rad": 3.0486262403428555e-09,
+      "decisions": 48000
+    },
+    "cylinder": {
+      "max_error_rad": 3.2014213502407074e-09,
+      "decisions": 48000
+    },
+    "sphere": {
+      "max_error_rad": 2.764863893389702e-09,
+      "decisions": 48000
+    }
+  },
+  "home": [
+    -0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.9859999418258667,
+    0.0,
+    0.0,
+    0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.156000018119812,
+    0.0,
+    0.0
+  ],
+  "inputs": {
+    "now": [
+      128,
+      3
+    ],
+    "goal": [
+      128,
+      3
+    ],
+    "q": [
+      12
+    ],
+    "dq": [
+      12
+    ],
+    "target": [
+      12
+    ],
+    "last_delta": [
+      12
+    ],
+    "twist": [
+      6
+    ],
+    "gap": [
+      2
+    ],
+    "prev_gap": [
+      2
+    ],
+    "taxels": [
+      2,
+      7,
+      16
+    ],
+    "prev_total": [
+      2
+    ]
+  },
+  "sha256": {
+    "actor.ts": "a8ccdc69ad19b3e0c18401f887e95e51825ac7eeab688ef1a03a532772477291",
+    "teacher.pt": "a959f278a13323f170ea05713a23e1edc4110f219a70a94f286bfd4b352dedfe",
+    "examples.npz": "8ade952a014b69d2b8c49eda96121cf1b8178956b2df3e5d88858debc0a38d6e"
+  },
+  "original_sha256": {
+    "actor.ts": "eaf10de2f80a77da91cb6ecbb7999f61c5117dc79a818171042a4f5bb2aef909",
+    "teacher.pt": "55050854d5cd1e64ee7db19bfaa2279a91ac92351eac349502e96d8ebd82d464",
+    "examples.npz": "8ade952a014b69d2b8c49eda96121cf1b8178956b2df3e5d88858debc0a38d6e"
+  }
+}

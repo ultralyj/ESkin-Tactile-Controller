@@ -1,0 +1,530 @@
+{
+  "box": {
+    "normal": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 128,
+        "stable": 128,
+        "long": 128,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 128,
+        "cloud5": 128,
+        "success": 128,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 20.0,
+        "fraction": 1.0,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 1.9600210189819336,
+        "cloud_mm": 1.985666036605835,
+        "mm_max": 2.0367202758789062,
+        "cloud_max": 2.0642952919006348,
+        "angle_deg": 0.095404714345932,
+        "gap_mm": 0.0,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          0.8279000520706177,
+          -0.35797998309135437,
+          -0.2046835720539093
+        ],
+        "along_mm": 0.0,
+        "pressure": 1.4031203985214233,
+        "peak": 2.4555177688598633,
+        "support_N": 1.9081732034683228,
+        "p95_mm": 3.907245397567749,
+        "p95_peak_N": 2.905398368835449
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.011316168121993542,
+        "limited": 0,
+        "network_max": 1.341104507446289e-07
+      },
+      "changed": 0,
+      "better": 0,
+      "worse": 0
+    },
+    "zero": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 128,
+        "stable": 128,
+        "long": 128,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 91,
+        "cloud5": 90,
+        "success": 90,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 20.0,
+        "fraction": 1.0,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 3.103248119354248,
+        "cloud_mm": 3.2837820053100586,
+        "mm_max": 3.4558157920837402,
+        "cloud_max": 3.637906074523926,
+        "angle_deg": 0.21906006336212158,
+        "gap_mm": 0.0,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          2.5819578170776367,
+          -0.14429578185081482,
+          -0.17038773000240326
+        ],
+        "along_mm": 0.0,
+        "pressure": 21.92578125,
+        "peak": 23.670581817626953,
+        "support_N": 2.084505558013916,
+        "p95_mm": 6.654074192047119,
+        "p95_peak_N": 24.934368133544922
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.013918338343501091,
+        "limited": 0,
+        "network_max": 1.1920928955078125e-07
+      },
+      "changed": 128,
+      "better": 89,
+      "worse": 38
+    },
+    "shuffle": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 126,
+        "valid": 128,
+        "stable": 52,
+        "long": 28,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 119,
+        "cloud5": 119,
+        "success": 45,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 10.296875,
+        "fraction": 0.5154687499999999,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 2.1582040786743164,
+        "cloud_mm": 2.271393060684204,
+        "mm_max": 2.3359737396240234,
+        "cloud_max": 2.4954397678375244,
+        "angle_deg": 0.15316414833068848,
+        "gap_mm": 5.7480340003967285,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          0.9658348560333252,
+          -0.28881362080574036,
+          -0.19130317866802216
+        ],
+        "along_mm": 0.0,
+        "pressure": 10.289084434509277,
+        "peak": 18.82718276977539,
+        "support_N": 1.93697988986969,
+        "p95_mm": 4.973962306976318,
+        "p95_peak_N": 24.695974349975586
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.01243671029806137,
+        "limited": 0,
+        "network_max": 1.1920928955078125e-07
+      },
+      "changed": 128,
+      "better": 67,
+      "worse": 50
+    }
+  },
+  "cylinder": {
+    "normal": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 128,
+        "stable": 128,
+        "long": 128,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 123,
+        "cloud5": 122,
+        "success": 122,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 20.0,
+        "fraction": 1.0,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 4.199985504150391,
+        "cloud_mm": 4.201879501342773,
+        "mm_max": 4.535500526428223,
+        "cloud_max": 4.537308216094971,
+        "angle_deg": 0.04744375869631767,
+        "gap_mm": 0.0,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          2.227308988571167,
+          -3.554641008377075,
+          -0.23456311225891113
+        ],
+        "along_mm": 0.0,
+        "pressure": 1.1288447380065918,
+        "peak": 1.908170223236084,
+        "support_N": 1.9285776615142822,
+        "p95_mm": 4.643543243408203,
+        "p95_peak_N": 2.0105340480804443
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 5.960464477539063e-08,
+        "servo_error_rad": 5.960464477539063e-08,
+        "actual_tracking_rms_rad": 0.011550845578312874,
+        "limited": 0,
+        "network_max": 1.1920928955078125e-07
+      },
+      "changed": 0,
+      "better": 0,
+      "worse": 0
+    },
+    "zero": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 0,
+        "stable": 0,
+        "long": 0,
+        "hard": 128,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 0,
+        "cloud5": 0,
+        "success": 0,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 0.0,
+        "fraction": 1.0,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 45.36903381347656,
+        "cloud_mm": 46.15837860107422,
+        "mm_max": 49.71712875366211,
+        "cloud_max": 50.479522705078125,
+        "angle_deg": 2.5892105102539062,
+        "gap_mm": 0.0,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          6.993828773498535,
+          -43.96894836425781,
+          8.606985092163086
+        ],
+        "along_mm": 0.0,
+        "pressure": 8.242415428161621,
+        "peak": 15.649354934692383,
+        "support_N": 6.096649169921875,
+        "p95_mm": 46.185508728027344,
+        "p95_peak_N": 15.810195922851562
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.014482064172625542,
+        "limited": 0,
+        "network_max": 1.1920928955078125e-07
+      },
+      "changed": 128,
+      "better": 128,
+      "worse": 0
+    },
+    "shuffle": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 52,
+        "stable": 6,
+        "long": 0,
+        "hard": 76,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 36,
+        "cloud5": 36,
+        "success": 0,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 1.5859375,
+        "fraction": 0.5410937499999999,
+        "initial_mm": 1.3205863069742918e-05,
+        "mm": 19.894771575927734,
+        "cloud_mm": 20.30643081665039,
+        "mm_max": 22.621225357055664,
+        "cloud_max": 23.08218765258789,
+        "angle_deg": 1.1461777687072754,
+        "gap_mm": 4.960478782653809,
+        "target_mm": [
+          0.0,
+          0.0,
+          1.3205886716605164e-05
+        ],
+        "actual_mm": [
+          4.860372066497803,
+          -18.6387939453125,
+          3.647735357284546
+        ],
+        "along_mm": 0.0,
+        "pressure": 6.050661087036133,
+        "peak": 11.842835426330566,
+        "support_N": 3.2988407611846924,
+        "p95_mm": 38.71866989135742,
+        "p95_peak_N": 17.640329360961914
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 1.1920928955078125e-07,
+        "servo_error_rad": 1.1920928955078125e-07,
+        "actual_tracking_rms_rad": 0.012407030910253525,
+        "limited": 0,
+        "network_max": 1.1920928955078125e-07
+      },
+      "changed": 128,
+      "better": 91,
+      "worse": 36
+    }
+  },
+  "sphere": {
+    "normal": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 128,
+        "stable": 128,
+        "long": 128,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 0,
+        "cloud5": 0,
+        "success": 0,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 20.0,
+        "fraction": 1.0,
+        "initial_mm": 1.6596459317952394e-05,
+        "mm": 16.560182571411133,
+        "cloud_mm": 16.560182571411133,
+        "mm_max": 21.20848274230957,
+        "cloud_max": 21.20848274230957,
+        "angle_deg": 0.0,
+        "gap_mm": 0.0,
+        "target_mm": [
+          0.0,
+          0.0,
+          -1.6596428395132534e-05
+        ],
+        "actual_mm": [
+          -0.2567874789237976,
+          -16.5505313873291,
+          -0.4561329782009125
+        ],
+        "along_mm": 0.0,
+        "pressure": 1.1816439628601074,
+        "peak": 1.398190975189209,
+        "support_N": 1.88478684425354,
+        "p95_mm": 18.133041381835938,
+        "p95_peak_N": 1.4482700824737549
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.010495913214981556,
+        "limited": 0,
+        "network_max": 8.940696716308594e-08
+      },
+      "changed": 0,
+      "better": 0,
+      "worse": 0
+    },
+    "zero": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 0,
+        "stable": 0,
+        "long": 0,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 0,
+        "cloud5": 0,
+        "success": 0,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 0.0,
+        "fraction": 0.0,
+        "initial_mm": 1.6596459317952394e-05,
+        "mm": 142.40655517578125,
+        "cloud_mm": 142.40655517578125,
+        "mm_max": 159.64108276367188,
+        "cloud_max": 159.64108276367188,
+        "angle_deg": 0.0,
+        "gap_mm": 40.538692474365234,
+        "target_mm": [
+          0.0,
+          0.0,
+          -1.6596428395132534e-05
+        ],
+        "actual_mm": [
+          -15.814108848571777,
+          -141.4938507080078,
+          -0.4672769010066986
+        ],
+        "along_mm": 0.0,
+        "pressure": 0.0,
+        "peak": 14.361603736877441,
+        "support_N": 1.9620000123977661,
+        "p95_mm": 144.3483123779297,
+        "p95_peak_N": 14.475025177001953
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 2.384185791015625e-07,
+        "servo_error_rad": 2.384185791015625e-07,
+        "actual_tracking_rms_rad": 0.011503017507493496,
+        "limited": 0,
+        "network_max": 1.341104507446289e-07
+      },
+      "changed": 128,
+      "better": 128,
+      "worse": 0
+    },
+    "shuffle": {
+      "all": {
+        "n": 128,
+        "free": 128,
+        "dual": 128,
+        "valid": 72,
+        "stable": 37,
+        "long": 0,
+        "hard": 0,
+        "off": 0,
+        "drop": 0,
+        "raised": 0,
+        "supported": 0,
+        "within5": 1,
+        "cloud5": 1,
+        "success": 0,
+        "active": 0,
+        "improve": 0,
+        "fresh_count": 10.46875,
+        "fraction": 0.52296875,
+        "initial_mm": 1.6596459317952394e-05,
+        "mm": 57.175804138183594,
+        "cloud_mm": 57.175804138183594,
+        "mm_max": 69.86714935302734,
+        "cloud_max": 69.86714935302734,
+        "angle_deg": 0.0,
+        "gap_mm": 5.802853584289551,
+        "target_mm": [
+          0.0,
+          0.0,
+          -1.6596428395132534e-05
+        ],
+        "actual_mm": [
+          -3.4095277786254883,
+          -55.85027313232422,
+          -0.4285094141960144
+        ],
+        "along_mm": 0.0,
+        "pressure": 3.8284080028533936,
+        "peak": 13.229419708251953,
+        "support_N": 1.7337751388549805,
+        "p95_mm": 121.41839599609375,
+        "p95_peak_N": 14.823775291442871
+      },
+      "moving": {
+        "n": 0
+      },
+      "chain": {
+        "target_error_rad": 5.960464477539063e-08,
+        "servo_error_rad": 5.960464477539063e-08,
+        "actual_tracking_rms_rad": 0.010752204805612564,
+        "limited": 0,
+        "network_max": 1.043081283569336e-07
+      },
+      "changed": 128,
+      "better": 86,
+      "worse": 42
+    }
+  }
+}

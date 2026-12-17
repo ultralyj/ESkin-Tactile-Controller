@@ -1,0 +1,42 @@
+{
+  "version": "8.0.1",
+  "checkpoint": "joint80a\\round0016.pt",
+  "hash": "f985f0c5aa2743e478a04aabccf15e9f72ea3557f8d69763af728909109a46f1",
+  "iteration": 16,
+  "actor_steps": 1216,
+  "config": {
+    "task": "contact",
+    "seed": 801000,
+    "n": 128,
+    "rounds": 64,
+    "length": 250,
+    "batch": 2048,
+    "epochs": 4,
+    "every": 8,
+    "step": 0.006,
+    "sigma": 0.15,
+    "end_sigma": 0.07,
+    "goal_weight": 0.0,
+    "distance": 0.01,
+    "jitter": 1.0,
+    "dr": 0.0,
+    "lr": 0.00025,
+    "v_lr": 0.0015,
+    "max_kl": 0.025,
+    "gamma": 0.975,
+    "lam": 0.92,
+    "version": "8.0",
+    "kinds": [
+      "box",
+      "cylinder",
+      "sphere"
+    ],
+    "init": null
+  },
+  "modes": [
+    "normal",
+    "zero",
+    "shuffle"
+  ],
+  "seed": 808001
+}

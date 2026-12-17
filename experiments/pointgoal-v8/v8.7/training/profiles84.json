@@ -1,0 +1,4 @@
+[
+  {"name":"base","extra":false,"goal_weight":1.6,"load_weight":2.1,"pressure_limit":12.0,"surface_weight":0.45,"path_weight":0.5},
+  {"name":"extended","extra":true,"goal_weight":1.6,"load_weight":2.1,"pressure_limit":12.0,"surface_weight":0.45,"path_weight":0.5}
+]

@@ -1,0 +1,15 @@
+{
+  "hash": "7ff7ea47e79679e26dbee9ca83ec6422c49e5a42b425ccf2c0b1e02905b1203a",
+  "kinds": [
+    "box",
+    "cylinder",
+    "sphere"
+  ],
+  "modes": [
+    "normal",
+    "wrong",
+    "zero",
+    "shuffle",
+    "opposite_touch"
+  ]
+}

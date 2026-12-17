@@ -1,0 +1,128 @@
+"""V8.0 Fully learned common actor, analytic geometric observations, no grasp planner."""
+import torch
+from torch import nn
+from plant import DT, transform, objects
+
+
+def paired_features(now, goal):
+    # Mean displacement, angular moment of point displacements and cloud dimensions.
+    center = now.mean(1)
+    local = now-center[:,None]
+    diff = goal-now
+    rot = torch.linalg.cross(local,diff).mean(1)
+    extent = local.square().mean(1).sqrt()
+    return torch.cat((diff.mean(1)*100, rot*300, extent*5,
+                      center*center.new_tensor([50.,2.,2.])),1)
+
+
+def observe(a,mode='normal'):
+    p = a.p
+    xyz = p.pos[:,p.box]
+    rot = p.rot[:,p.box]
+    now = transform(a.template,xyz,rot)
+    goal = a.goal_cloud
+    if mode == 'wrong':
+        # Counterfactual goal uses the next lane's displacement on the same start/template.
+        goal = goal+(a.offset.roll(1,0)-a.offset)[:,None]
+    if mode == 'stay':
+        goal = goal-a.offset[:,None]
+    point = paired_features(now,goal)
+    q = p.q.index_select(1,a.qidx)
+    v = p.v.index_select(1,a.vidx)
+    gap = a.current_gap
+    body = torch.cat(((q-a.home)*25, v*4, (p.targets-q)*60,
+                      a.last_delta*200, p.v[:,-6:-3]*15,p.v[:,-3:]*3),1)
+    geom = torch.cat((gap*140, (gap-a.prev_gap)*800),1)
+    if mode == 'no_geom':
+        geom = geom*0
+    force = a.forces.clamp_min(0).sum(-1)
+    total = force.sum(-1)
+    sense = torch.cat(((force.flatten(1)*3).log1p(),(total*8).log1p(),
+                       ((total-a.previous_force)*2).tanh()),1)
+    a.previous_force = total
+    if mode == 'zero':
+        sense = sense*0
+    if mode == 'shuffle':
+        sense = sense.roll(1,0)
+    return torch.cat((point,body,geom,sense),1).clamp(-5,5)
+
+
+OBS = 12+54+4+18
+
+
+def network(dim,out,final):
+    net = nn.Sequential(nn.Linear(dim,128),nn.Tanh(),nn.Linear(128,96),nn.Tanh(),
+                        nn.Linear(96,out))
+    for layer in (net[0],net[2],net[4]):
+        nn.init.orthogonal_(layer.weight, final if layer is net[4] else 1.414)
+        nn.init.zeros_(layer.bias)
+    return net
+
+
+class Teacher(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.actor = network(OBS,12,.01)
+        self.critic = network(OBS,1,1.)
+
+    def forward(self,x):
+        return self.actor(x), self.critic(x).squeeze(-1)
+
+
+def record(a):
+    p = a.p
+    pos, rot = p.pos[:,p.box],p.rot[:,p.box]
+    clearance = pos[:,2]-objects.support_height(a.kind,a.size,rot)-a.table
+    pad,shell = p.armor.split[:,:,:,0].unbind(1)
+    other = p.armor.tensor[:,2:8,0].sum(1)
+    fresh = (a.ticks % p.skin.layout.period)<10
+    off = (pos[:,0].abs()>.24) | ((pos[:,1]+.57).abs()>.19) if a.table else a.zero.bool()
+    return dict(gap=a.current_gap, force=a.forces.sum((-2,-1)), pad=pad/DT,
+                shell=shell/DT, other=other/DT, hit=p.armor.hit_t.bool(), fresh=fresh,
+                ground=p.armor.tensor[:,8,0]>0, clearance=clearance, off=off,
+                err=pos-a.goal, move=pos-a.start, height=pos[:,2], velocity=p.v[:,-6:].clone(),
+                delta=a.last_delta.clone(), qobj=p.q[:,-7:].clone())
+
+
+def score(d,a,goal_weight):
+    g = d['gap'].clamp_min(0)
+    hit = d['hit'] | (d['shell']>.001).any(2) | (d['other']>.001)
+    bad = (hit | d['off'] | (d['clearance']<-.010) | (d['move'].norm(dim=2)>.080))
+    bad = bad.cummax(0).values
+    alive = torch.cat((torch.ones_like(bad[:1]),~bad[:-1]),0)
+    release = ~bad
+    pad = d['pad']
+    sensor = d['force']
+    both = (pad>.001).all(2)
+    sensed = (sensor>.015).all(2)
+    good = both & d['fresh'] & sensed & ~hit
+    # Bounded continuous progress from free space, plus pressure-balanced contact.
+    dist = .55*g.mean(2)+.45*g.amax(2)
+    dist0 = .55*a.first_gap.mean(1)+.45*a.first_gap.amax(1)
+    approach = (torch.cat((dist0[None],dist[:-1]),0)-dist).clamp(-.004,.004)*140
+    close = (-dist/.009).exp()
+    strength = (1-(-pad/.18).exp())*(-(pad-1.8).clamp_min(0)/2.).exp()
+    balance = strength.amin(2)
+    cont = .14*both.float()+.08*(both & sensed)+.12*balance+.05*strength.mean(2)
+    excess = ((pad.amax(2)-3).clamp_min(0)/4.).clamp_max(1)
+    err = d['err'].norm(dim=2)
+    track = (-err/.009).exp()
+    vel = (d['velocity'][:,:,:3].norm(dim=2)/.09).clamp_max(1)
+    reward = (approach+.13*close+cont-.26*excess-.06*vel
+              -.08*(err/.025).clamp_max(2)-.015*(d['delta']/.002).square().mean(2)
+              +goal_weight*both*track)
+    reward = torch.where(bad,-1.5*alive.float(),reward)
+    tail = slice(-50,None)
+    stable = (a.initial_free & release[-1] & ~both[0] &
+              both[tail].all(0) & (good[tail].sum(0)>=12))
+    lift = (d['clearance']>.005)&~d['ground']
+    held = lift.cummax(0).values
+    stats = dict(free=a.initial_free,touch=both.any(0),fresh=good.any(0),stable=stable,
+                 rigid=hit.any(0),off=d['off'].any(0),lost=bad[-1],
+                 lifted=lift.any(0),drop=(held & (d['ground'] | (d['clearance']<.001))).any(0),
+                 bilateral=both[tail].float().mean(0), gap_mm=g[tail].mean((0,2))*1000,
+                 err_mm=err[tail].mean(0)*1000, start_mm=a.offset.norm(dim=1)*1000,
+                 moved_mm=d['move'][tail].mean(0).norm(dim=1)*1000,
+                 force_N=sensor[tail].mean((0,2)), peak_N=sensor.amax((0,2)),
+                 success=stable&(err[tail].amax(0)<.005), reward=reward.sum(0))
+    return reward, alive, stats

@@ -1,0 +1,182 @@
+{
+  "checkpoint": "joint87a\\pose\\round0072.pt",
+  "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+  "seed": 809720,
+  "task": "turn",
+  "delay_steps": 0,
+  "modes": {
+    "normal": {
+      "box": {
+        "positive": {
+          "n": 36,
+          "goal": 2.750197410583496,
+          "response": 2.7920310497283936,
+          "success": 36,
+          "stable": 36,
+          "angular_error_deg": 0.09326422959566116,
+          "cloud_mm": 1.0864673852920532
+        },
+        "negative": {
+          "n": 36,
+          "goal": -2.750197410583496,
+          "response": -2.7569684982299805,
+          "success": 36,
+          "stable": 36,
+          "angular_error_deg": 0.158052459359169,
+          "cloud_mm": 0.9255864024162292
+        },
+        "units": "deg",
+        "n": 72,
+        "median_gain": 1.0140907764434814,
+        "correct_sign": 72,
+        "both_directions": 36,
+        "success": 72,
+        "stable": 72,
+        "turn_strict": 72
+      },
+      "cylinder": {
+        "positive": {
+          "n": 36,
+          "goal": 2.750197410583496,
+          "response": 2.8772225379943848,
+          "success": 36,
+          "stable": 36,
+          "angular_error_deg": 0.2640766203403473,
+          "cloud_mm": 1.8028512001037598
+        },
+        "negative": {
+          "n": 36,
+          "goal": -2.750197410583496,
+          "response": 0.12050362676382065,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 2.8721508979797363,
+          "cloud_mm": 15.430862426757812
+        },
+        "units": "deg",
+        "n": 72,
+        "median_gain": 0.4964084029197693,
+        "correct_sign": 36,
+        "both_directions": 0,
+        "success": 36,
+        "stable": 72,
+        "turn_strict": 36
+      },
+      "sphere": {
+        "positive": {
+          "n": 36,
+          "goal": 9.999991416931152,
+          "response": 9.60971450805664,
+          "success": 36,
+          "stable": 36,
+          "angular_error_deg": 0.0,
+          "cloud_mm": 0.71407550573349
+        },
+        "negative": {
+          "n": 36,
+          "goal": -9.999991416931152,
+          "response": -10.17330551147461,
+          "success": 36,
+          "stable": 36,
+          "angular_error_deg": 0.0,
+          "cloud_mm": 0.5122390985488892
+        },
+        "units": "mm",
+        "n": 72,
+        "median_gain": 0.9911091327667236,
+        "correct_sign": 72,
+        "both_directions": 36,
+        "success": 72,
+        "stable": 72,
+        "turn_strict": null
+      }
+    },
+    "wrong": {
+      "box": {
+        "positive": {
+          "n": 36,
+          "goal": 2.750197410583496,
+          "response": -2.7569780349731445,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 5.5084333419799805,
+          "cloud_mm": 23.092557907104492
+        },
+        "negative": {
+          "n": 36,
+          "goal": -2.750197410583496,
+          "response": 2.7919890880584717,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 5.542210102081299,
+          "cloud_mm": 23.239450454711914
+        },
+        "units": "deg",
+        "n": 72,
+        "median_gain": -1.0140907764434814,
+        "correct_sign": 0,
+        "both_directions": 0,
+        "success": 0,
+        "stable": 72,
+        "turn_strict": 0
+      },
+      "cylinder": {
+        "positive": {
+          "n": 36,
+          "goal": 2.750197410583496,
+          "response": 0.11924392729997635,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 2.6325230598449707,
+          "cloud_mm": 14.601329803466797
+        },
+        "negative": {
+          "n": 36,
+          "goal": -2.750197410583496,
+          "response": 2.877106189727783,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 5.630534648895264,
+          "cloud_mm": 25.189071655273438
+        },
+        "units": "deg",
+        "n": 72,
+        "median_gain": -0.4978051483631134,
+        "correct_sign": 36,
+        "both_directions": 0,
+        "success": 0,
+        "stable": 72,
+        "turn_strict": 0
+      },
+      "sphere": {
+        "positive": {
+          "n": 36,
+          "goal": 9.999991416931152,
+          "response": -10.173274040222168,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 0.0,
+          "cloud_mm": 20.17868995666504
+        },
+        "negative": {
+          "n": 36,
+          "goal": -9.999991416931152,
+          "response": 9.609703063964844,
+          "success": 0,
+          "stable": 36,
+          "angular_error_deg": 0.0,
+          "cloud_mm": 19.61736297607422
+        },
+        "units": "mm",
+        "n": 72,
+        "median_gain": -0.9910989999771118,
+        "correct_sign": 0,
+        "both_directions": 0,
+        "success": 0,
+        "stable": 72,
+        "turn_strict": null
+      }
+    }
+  },
+  "separation": {}
+}

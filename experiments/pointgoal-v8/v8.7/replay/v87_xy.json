@@ -1,0 +1,56 @@
+{
+  "checkpoint": "joint87a\\pose\\round0072.pt",
+  "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+  "run": [
+    "bench87a/farther",
+    "V8.7",
+    "随机水平方向",
+    "12–18 mm",
+    272,
+    288
+  ],
+  "cases": [
+    {
+      "kind": "box",
+      "index": 53,
+      "passed": true,
+      "successes": 88,
+      "count": 96,
+      "target_mm": [
+        -12.865792274475098,
+        11.599004745483398,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 2.3733251094818115,
+      "last_second_mean": 16.980256057714183
+    },
+    {
+      "kind": "cylinder",
+      "index": 48,
+      "passed": true,
+      "successes": 90,
+      "count": 96,
+      "target_mm": [
+        15.79578971862793,
+        8.277713775634766,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 2.274200677871704,
+      "last_second_mean": 16.49517487392819
+    },
+    {
+      "kind": "sphere",
+      "index": 64,
+      "passed": true,
+      "successes": 94,
+      "count": 96,
+      "target_mm": [
+        -9.20977783203125,
+        -14.478683471679688,
+        -1.6596459317952394e-05
+      ],
+      "end_cloud_error_mm": 0.8580487966537476,
+      "last_second_mean": 17.93797663004177
+    }
+  ]
+}

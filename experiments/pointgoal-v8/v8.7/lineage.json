@@ -1,0 +1,280 @@
+{
+  "chain": [
+    {
+      "folder": "joint80a",
+      "checkpoint": "round0024.pt",
+      "version": "8.0",
+      "actor": 1824,
+      "critic": 1824,
+      "total_actor": 1824,
+      "rounds": 24,
+      "n_each": 3072,
+      "valid_decisions": [
+        307200,
+        307200,
+        307200
+      ],
+      "hash": "2f8ab289341d8a3b7362999551c0da299d2c3a7beb7694f180b147e63b64df0c",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        801000,
+        801071
+      ]
+    },
+    {
+      "folder": "joint81a",
+      "checkpoint": "round0048.pt",
+      "version": "8.1",
+      "actor": 4608,
+      "critic": 4608,
+      "total_actor": 6432,
+      "rounds": 48,
+      "n_each": 6144,
+      "valid_decisions": [
+        768000,
+        768000,
+        768000
+      ],
+      "hash": "2b00354b3dd003cdeeab827b29e8ed5aa435bf3c9c08adca2ef237e38f8b5e10",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        811000,
+        811143
+      ]
+    },
+    {
+      "folder": "joint811a",
+      "checkpoint": "round0024.pt",
+      "version": "8.1.1",
+      "actor": 2304,
+      "critic": 2304,
+      "total_actor": 8736,
+      "rounds": 24,
+      "n_each": 3072,
+      "valid_decisions": [
+        384000,
+        384000,
+        384000
+      ],
+      "hash": "641cf3f31ed84ca18797188bf9f49cb39b01aaa1dba92d72939f4ad0d149a43c",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        811144,
+        811215
+      ]
+    },
+    {
+      "folder": "moderate",
+      "checkpoint": "round0064.pt",
+      "version": "8.2",
+      "actor": 4518,
+      "critic": 4608,
+      "total_actor": 13254,
+      "rounds": 64,
+      "n_each": 6144,
+      "valid_decisions": [
+        768000,
+        768000,
+        768000
+      ],
+      "hash": "99e7fcadb29edf01bca3cf7fab92a7e0717a648cbfb4414cb3c3015939bb69d8",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        821000,
+        821191
+      ]
+    },
+    {
+      "folder": "surface",
+      "checkpoint": "round0048.pt",
+      "version": "8.3",
+      "actor": 4114,
+      "critic": 4224,
+      "total_actor": 17368,
+      "rounds": 48,
+      "n_each": 4608,
+      "valid_decisions": [
+        691200,
+        691116,
+        691200
+      ],
+      "hash": "7ff7ea47e79679e26dbee9ca83ec6422c49e5a42b425ccf2c0b1e02905b1203a",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        831000,
+        831143
+      ]
+    },
+    {
+      "folder": "extended",
+      "checkpoint": "round0064.pt",
+      "version": "8.4",
+      "actor": 6275,
+      "critic": 6400,
+      "total_actor": 23643,
+      "rounds": 64,
+      "n_each": 6144,
+      "valid_decisions": [
+        1075200,
+        1075144,
+        1075200
+      ],
+      "hash": "dac0e33a417c4c2517f10dc39b8551b57ee9a5252bbccd35b9a3d43103f2457c",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        841000,
+        841191
+      ]
+    },
+    {
+      "folder": "traction",
+      "checkpoint": "round0064.pt",
+      "version": "8.5",
+      "actor": 5967,
+      "critic": 6912,
+      "total_actor": 29610,
+      "rounds": 64,
+      "n_each": 4608,
+      "valid_decisions": [
+        1150743,
+        1150565,
+        1152000
+      ],
+      "hash": "2a341cb8ba73acfa20d742a7afa9cbc17892bdc897536685adb38d1269f86b40",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202
+      ],
+      "training_range": [
+        851000,
+        851191
+      ]
+    },
+    {
+      "folder": "pose",
+      "checkpoint": "round0072.pt",
+      "version": "8.7",
+      "actor": 7351,
+      "critic": 7756,
+      "total_actor": 36961,
+      "rounds": 72,
+      "n_each": 5184,
+      "valid_decisions": [
+        1295449,
+        1287642,
+        1296000
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+      "dev_seeds": [
+        809200,
+        809201,
+        809202,
+        809210,
+        809211,
+        809212
+      ],
+      "training_range": [
+        871000,
+        871215
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "folder": "turn87",
+      "seed": 809720,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "axes",
+      "seed": 809660,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "ring",
+      "seed": 809670,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "late",
+      "seed": 809680,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "farther",
+      "seed": 809690,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "turn",
+      "seed": 809720,
+      "modes": [
+        "normal",
+        "wrong"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "contact1kg",
+      "seed": 809700,
+      "modes": [
+        "normal",
+        "zero_all"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    },
+    {
+      "folder": "span",
+      "seed": 809730,
+      "modes": [
+        "normal"
+      ],
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7"
+    }
+  ]
+}

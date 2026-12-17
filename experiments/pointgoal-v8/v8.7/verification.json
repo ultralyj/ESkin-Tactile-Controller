@@ -1,0 +1,108 @@
+{
+  "version": "8.7",
+  "iteration": 72,
+  "total": 36961,
+  "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+  "extra": true,
+  "source": "joint87a\\pose\\round0072.pt",
+  "evaluation": "bench87a\\axes",
+  "control_step_s": 0.02,
+  "max_delta_rad": 0.006,
+  "checks": {
+    "box": {
+      "max_error_rad": 3.725290298461914e-09,
+      "decisions": 24000
+    },
+    "cylinder": {
+      "max_error_rad": 3.4924596548080444e-09,
+      "decisions": 24000
+    },
+    "sphere": {
+      "max_error_rad": 2.764863893389702e-09,
+      "decisions": 24000
+    }
+  },
+  "home": [
+    -0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.9859999418258667,
+    0.0,
+    0.0,
+    0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.156000018119812,
+    0.0,
+    0.0
+  ],
+  "inputs": {
+    "now": [
+      128,
+      3
+    ],
+    "goal": [
+      128,
+      3
+    ],
+    "q": [
+      12
+    ],
+    "dq": [
+      12
+    ],
+    "target": [
+      12
+    ],
+    "last_delta": [
+      12
+    ],
+    "twist": [
+      6
+    ],
+    "gap": [
+      2
+    ],
+    "prev_gap": [
+      2
+    ],
+    "taxels": [
+      2,
+      7,
+      16
+    ],
+    "prev_total": [
+      2
+    ],
+    "start_cloud": [
+      128,
+      3
+    ],
+    "pad_delta": [
+      2,
+      3
+    ],
+    "midpoint": [
+      3
+    ],
+    "clearance": [
+      1
+    ],
+    "mass": [
+      1
+    ],
+    "pad_up_N": [
+      2
+    ]
+  },
+  "sha256": {
+    "actor.ts": "ef3f454bf7d6b935aee42b3f735c9b0534a15184d4e31e92cc72321528dff802",
+    "teacher.pt": "a4cb0e02d99b38c79cfa13dba0430e42ee984f649997f44f9532e1655ed003ee",
+    "examples.npz": "38f052c006c85753eaee228db77dcaf002c40505868f2a055cd846e2f6e17155"
+  },
+  "original_sha256": {
+    "actor.ts": "e6580861e4b4a832e9ea0b095dbaec48665f7a74dfb1bfe4a131cb0a6d892c19",
+    "teacher.pt": "68f3377860cb6387d041915618da4a670b3f00a19ae31bef29d21955edfccf0a",
+    "examples.npz": "38f052c006c85753eaee228db77dcaf002c40505868f2a055cd846e2f6e17155"
+  }
+}

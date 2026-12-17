@@ -1,0 +1,981 @@
+{
+  "archive": "1.0",
+  "date": "2026-12-17",
+  "device": "RTX 4060 Laptop GPU",
+  "runs": {
+    "v8.0/results/contact": {
+      "hash": "f985f0c5aa2743e478a04aabccf15e9f72ea3557f8d69763af728909109a46f1",
+      "seed": 808001,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 5.960464477539063e-08,
+              "servo_error_rad": 5.960464477539063e-08,
+              "actual_tracking_rms_rad": 0.011316167190670967,
+              "limited": 0,
+              "network_max": 1.1920928955078125e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 5.960464477539063e-08,
+              "servo_error_rad": 5.960464477539063e-08,
+              "actual_tracking_rms_rad": 0.011550847440958023,
+              "limited": 0,
+              "network_max": 1.1920928955078125e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010495915077626705,
+              "limited": 0,
+              "network_max": 1.043081283569336e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            }
+          }
+        },
+        "zero": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01391834206879139,
+              "limited": 0,
+              "network_max": 1.1920928955078125e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 1.1920928955078125e-07,
+              "servo_error_rad": 1.1920928955078125e-07,
+              "actual_tracking_rms_rad": 0.01448180340230465,
+              "limited": 0,
+              "network_max": 1.1920928955078125e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011502998881042004,
+              "limited": 0,
+              "network_max": 1.341104507446289e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        },
+        "shuffle": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.012436705641448498,
+              "limited": 0,
+              "network_max": 1.341104507446289e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 28,
+              "rerun": 28,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 1.1920928955078125e-07,
+              "servo_error_rad": 1.1920928955078125e-07,
+              "actual_tracking_rms_rad": 0.012406798079609871,
+              "limited": 0,
+              "network_max": 1.1920928955078125e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010752268135547638,
+              "limited": 0,
+              "network_max": 1.043081283569336e-07
+            },
+            "contact_3s": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    },
+    "v8.3/results/axes": {
+      "hash": "7ff7ea47e79679e26dbee9ca83ec6422c49e5a42b425ccf2c0b1e02905b1203a",
+      "seed": 809620,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011461577378213406,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 127,
+              "rerun": 127,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 1.1920928955078125e-07,
+              "servo_error_rad": 1.1920928955078125e-07,
+              "actual_tracking_rms_rad": 0.011276920326054096,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 127,
+              "rerun": 127,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010192414745688438,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        },
+        "wrong": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011461573652923107,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.0112769128754735,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010192428715527058,
+              "limited": 0,
+              "network_max": 2.980232238769531e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        },
+        "zero": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.0115616824477911,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01010474469512701,
+              "limited": 0,
+              "network_max": 5.364418029785156e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 53,
+              "rerun": 53,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.00954514741897583,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 116,
+              "rerun": 116,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        },
+        "shuffle": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011439068242907524,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011247803457081318,
+              "limited": 0,
+              "network_max": 2.980232238769531e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 117,
+              "rerun": 118,
+              "changed_indices": [
+                67,
+                86,
+                93
+              ]
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010184042155742645,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 109,
+              "rerun": 109,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        },
+        "opposite_touch": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011389425955712795,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 128,
+              "rerun": 128,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010754006914794445,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 77,
+              "rerun": 76,
+              "changed_indices": [
+                68
+              ]
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.0101097347214818,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 128,
+              "original": 87,
+              "rerun": 87,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 32,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    },
+    "v8.7/results/axes": {
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+      "seed": 809660,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01192073617130518,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 64,
+              "rerun": 64,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "load_share_last_second": 0.8401623368263245,
+            "ground_contact_frames": 4000
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011579042300581932,
+              "limited": 0,
+              "network_max": 7.152557373046875e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 64,
+              "rerun": 64,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "load_share_last_second": 0.8298620581626892,
+            "ground_contact_frames": 4000
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010487722232937813,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 64,
+              "rerun": 64,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "load_share_last_second": 0.05057818442583084,
+            "ground_contact_frames": 4000
+          }
+        },
+        "wrong": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011920732446014881,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011579104699194431,
+              "limited": 0,
+              "network_max": 7.152557373046875e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010487713851034641,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 64,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "vertical": {
+              "n": 16,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    },
+    "v8.7/results/turn": {
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+      "seed": 809720,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011756193824112415,
+              "limited": 0,
+              "network_max": 4.172325134277344e-07
+            },
+            "turn_strict": {
+              "n": 72,
+              "original": 72,
+              "rerun": 72,
+              "changed_indices": []
+            },
+            "positive": {
+              "n": 36,
+              "original": 36,
+              "rerun": 36,
+              "changed_indices": []
+            },
+            "negative": {
+              "n": 36,
+              "original": 36,
+              "rerun": 36,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.012376339174807072,
+              "limited": 0,
+              "network_max": 8.344650268554688e-07
+            },
+            "turn_strict": {
+              "n": 72,
+              "original": 36,
+              "rerun": 36,
+              "changed_indices": []
+            },
+            "positive": {
+              "n": 36,
+              "original": 36,
+              "rerun": 36,
+              "changed_indices": []
+            },
+            "negative": {
+              "n": 36,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010543896816670895,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 72,
+              "original": 72,
+              "rerun": 72,
+              "changed_indices": []
+            }
+          }
+        },
+        "wrong": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011756175197660923,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "turn_strict": {
+              "n": 72,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "positive": {
+              "n": 36,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "negative": {
+              "n": 36,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.012376256287097931,
+              "limited": 0,
+              "network_max": 7.152557373046875e-07
+            },
+            "turn_strict": {
+              "n": 72,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "positive": {
+              "n": 36,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            },
+            "negative": {
+              "n": 36,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01054389774799347,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 72,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    },
+    "v8.7/results/ring": {
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+      "seed": 809670,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011643679812550545,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 96,
+              "rerun": 96,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011215324513614178,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 93,
+              "rerun": 93,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010483934544026852,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 96,
+              "rerun": 96,
+              "changed_indices": []
+            }
+          }
+        },
+        "wrong": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01183116901665926,
+              "limited": 0,
+              "network_max": 7.152557373046875e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.01146933063864708,
+              "limited": 0,
+              "network_max": 3.5762786865234375e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010621226392686367,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    },
+    "v8.7/results/farther": {
+      "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+      "seed": 809690,
+      "modes": {
+        "normal": {
+          "box": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011592344380915165,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 88,
+              "rerun": 88,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011459833942353725,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 90,
+              "rerun": 90,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010453368537127972,
+              "limited": 0,
+              "network_max": 7.152557373046875e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 94,
+              "rerun": 94,
+              "changed_indices": []
+            }
+          }
+        },
+        "wrong": {
+          "box": {
+            "chain": {
+              "target_error_rad": 1.1920928955078125e-07,
+              "servo_error_rad": 1.1920928955078125e-07,
+              "actual_tracking_rms_rad": 0.011613598093390465,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "cylinder": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.011258024722337723,
+              "limited": 0,
+              "network_max": 4.76837158203125e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          },
+          "sphere": {
+            "chain": {
+              "target_error_rad": 2.384185791015625e-07,
+              "servo_error_rad": 2.384185791015625e-07,
+              "actual_tracking_rms_rad": 0.010577662847936153,
+              "limited": 0,
+              "network_max": 5.960464477539062e-07
+            },
+            "horizontal": {
+              "n": 96,
+              "original": 0,
+              "rerun": 0,
+              "changed_indices": []
+            }
+          }
+        }
+      }
+    }
+  }
+}

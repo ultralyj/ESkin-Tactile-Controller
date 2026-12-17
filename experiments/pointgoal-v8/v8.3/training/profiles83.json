@@ -1,0 +1,4 @@
+[
+  {"name":"load","goal_weight":1.6,"load_weight":1.65,"pressure_limit":8.0,"surface_weight":0.0,"path_weight":0.5},
+  {"name":"surface","goal_weight":1.6,"load_weight":1.65,"pressure_limit":8.0,"surface_weight":0.45,"path_weight":0.5}
+]

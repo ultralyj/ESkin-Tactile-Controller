@@ -1,0 +1,56 @@
+{
+  "checkpoint": "joint83a\\surface\\round0048.pt",
+  "hash": "7ff7ea47e79679e26dbee9ca83ec6422c49e5a42b425ccf2c0b1e02905b1203a",
+  "run": [
+    "dev83wide",
+    "V8.3",
+    "水平四向平移",
+    "10 mm",
+    382,
+    384
+  ],
+  "cases": [
+    {
+      "kind": "box",
+      "index": 7,
+      "passed": true,
+      "successes": 127,
+      "count": 128,
+      "target_mm": [
+        10.0,
+        0.0,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 1.2356853485107422,
+      "last_second_mean": 8.832117477431893
+    },
+    {
+      "kind": "cylinder",
+      "index": 94,
+      "passed": true,
+      "successes": 127,
+      "count": 128,
+      "target_mm": [
+        0.0,
+        9.999990463256836,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 2.6982674598693848,
+      "last_second_mean": 7.373250722885132
+    },
+    {
+      "kind": "sphere",
+      "index": 34,
+      "passed": true,
+      "successes": 128,
+      "count": 128,
+      "target_mm": [
+        -10.0,
+        0.0,
+        -1.6596459317952394e-05
+      ],
+      "end_cloud_error_mm": 0.630471408367157,
+      "last_second_mean": 9.998529602307826
+    }
+  ]
+}

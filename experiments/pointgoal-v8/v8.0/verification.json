@@ -1,0 +1,48 @@
+{
+  "version": "8.0",
+  "iteration": 16,
+  "total": 1216,
+  "hash": "f985f0c5aa2743e478a04aabccf15e9f72ea3557f8d69763af728909109a46f1",
+  "source": "joint80a\\round0016.pt",
+  "evaluation": "eval80r16b",
+  "control_step_s": 0.02,
+  "max_delta_rad": 0.006,
+  "checks": {
+    "box": {
+      "max_error_rad": 6.984919309616089e-10,
+      "decisions": 32000
+    },
+    "cylinder": {
+      "max_error_rad": 5.238689482212067e-10,
+      "decisions": 32000
+    },
+    "sphere": {
+      "max_error_rad": 6.402842700481415e-10,
+      "decisions": 32000
+    }
+  },
+  "home": [
+    -0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.9859999418258667,
+    0.0,
+    0.0,
+    0.5860000252723694,
+    -2.306999921798706,
+    0.10000000149011612,
+    -1.156000018119812,
+    0.0,
+    0.0
+  ],
+  "sha256": {
+    "actor.ts": "bca654a9076b1e24b8c8258090c1dd4a44c9dbe87cfd49ba7be25b3307deb6b1",
+    "teacher.pt": "300674dc75afdc95c54c02299c4a3f996fcb16f28800dad5e24bb3897ae5147c",
+    "examples.npz": "bac988e7f0199fa6896e5746d253444e1eb8e07bd38ab414c708c689cab48670"
+  },
+  "original_sha256": {
+    "actor.ts": "b118d07292abf450aafc31c9fbae761f9178600a3fc4f6a245033e4fa3f7d442",
+    "teacher.pt": "381b42a734f15bb2a88839ec384014fd929118818c26683c68461a2f81d4f5d4",
+    "examples.npz": "bac988e7f0199fa6896e5746d253444e1eb8e07bd38ab414c708c689cab48670"
+  }
+}

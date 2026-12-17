@@ -1,0 +1,13 @@
+{
+  "hash": "f985f0c5aa2743e478a04aabccf15e9f72ea3557f8d69763af728909109a46f1",
+  "kinds": [
+    "box",
+    "cylinder",
+    "sphere"
+  ],
+  "modes": [
+    "normal",
+    "zero",
+    "shuffle"
+  ]
+}

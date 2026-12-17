@@ -1,0 +1,59 @@
+{
+  "checkpoint": "joint87a\\pose\\round0072.pt",
+  "hash": "3c5270af23569ae65f223a63e8756e525bd89df8a17fa48b705ab710998320d7",
+  "run": [
+    "turn87",
+    "V8.7",
+    "箱子偏航与圆筒倾斜",
+    "±2.75°",
+    72,
+    72
+  ],
+  "cases": [
+    {
+      "kind": "box",
+      "index": 2,
+      "passed": true,
+      "successes": 72,
+      "count": 72,
+      "target_mm": [
+        0.0,
+        0.0,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 1.0688834190368652,
+      "target_deg": 2.750197172164917,
+      "last_second_mean": 2.8569177023708145
+    },
+    {
+      "kind": "box",
+      "index": 50,
+      "passed": true,
+      "successes": 72,
+      "count": 72,
+      "target_mm": [
+        0.0,
+        0.0,
+        1.3205863069742918e-05
+      ],
+      "end_cloud_error_mm": 0.6985628604888916,
+      "target_deg": -2.750197172164917,
+      "last_second_mean": -2.7191219300714904
+    },
+    {
+      "kind": "cylinder",
+      "index": 11,
+      "passed": true,
+      "successes": 36,
+      "count": 72,
+      "target_mm": [
+        0.0,
+        0.0,
+        9.946836471557617
+      ],
+      "end_cloud_error_mm": 1.8075056076049805,
+      "target_deg": 2.750197172164917,
+      "last_second_mean": 2.8876930131600154
+    }
+  ]
+}
